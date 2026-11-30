@@ -35,6 +35,12 @@ SEC = {  # section ids
 
 T = {
 "en": dict(
+  festive='Give warmth, not things',
+  greet='Merry Christmas!',
+  nudge='This Christmas, a small gift can mean a safer spring for a family in Ukraine.',
+  count='{n} days until Christmas Eve',
+  count1='1 day until Christmas Eve',
+  count0='Merry Christmas! Gifts are still open until 7 January.',
   seo_title="Christmas Gifts That Help Find Landmines | GMAH",
   desc="Give a Christmas gift from €5: a day of food, training or a whole puppy for a mine detection dog. A personal Christmas e-card is included.",
   og_title="Christmas gifts that help clear Ukraine's fields",
@@ -85,6 +91,12 @@ T = {
   privacy="Privacy policy", privacy_url="/privacy/",
 ),
 "fi": dict(
+  festive='Anna lämpöä, älä tavaraa',
+  greet='Hyvää joulua!',
+  nudge='Tänä jouluna pieni lahja voi tarkoittaa turvallisempaa kevättä perheelle Ukrainassa.',
+  count='Jouluaattoon {n} päivää',
+  count1='Jouluaattoon 1 päivä',
+  count0='Hyvää joulua! Lahjoja voi antaa vielä 7.1. asti.',
   seo_title="Joululahjat, jotka auttavat löytämään miinoja | GMAH",
   desc="Anna joululahja alkaen 5 €: päivän ruoat, koulutus tai kokonainen pentu miinakoiraohjelmaan. Henkilökohtainen e-joulukortti sisältyy.",
   og_title="Joululahjat, jotka auttavat raivaamaan Ukrainan pellot",
@@ -135,6 +147,12 @@ T = {
   privacy="Tietosuojaseloste", privacy_url="/fi/privacy/",
 ),
 "uk": dict(
+  festive='Даруйте тепло, а не речі',
+  greet='З Різдвом!',
+  nudge='Цього Різдва маленький подарунок може означати безпечнішу весну для родини в Україні.',
+  count='Днів до Святвечора: {n}',
+  count1='До Святвечора — 1 день',
+  count0='З Різдвом! Подарунки можна обрати до 7 січня.',
   seo_title="Різдвяні подарунки, що допомагають шукати міни | GMAH",
   desc="Різдвяний подарунок від 5 €: день харчування, тренування або ціле цуценя для собаки-міношукача. Персональна e-листівка в комплекті.",
   og_title="Різдвяні подарунки, що допомагають очистити поля України",
@@ -186,6 +204,19 @@ T = {
 ),
 }
 
+
+BOW = ('<svg class="bow" viewBox="0 0 92 60" aria-hidden="true"><path d="M46 30 C30 4 6 6 8 22 C10 36 34 34 46 30Z" fill="#B3261E"/>'
+       '<path d="M46 30 C62 4 86 6 84 22 C82 36 58 34 46 30Z" fill="#B3261E"/><path d="M46 30 C30 4 6 6 8 22" fill="none" stroke="#7E1A14" stroke-width="2"/>'
+       '<path d="M46 30 C62 4 86 6 84 22" fill="none" stroke="#7E1A14" stroke-width="2"/><path d="M42 32 L30 58 L38 54 L42 60 L46 34Z" fill="#9E211A"/>'
+       '<path d="M50 32 L62 58 L54 54 L50 60 L46 34Z" fill="#9E211A"/><circle cx="46" cy="30" r="7" fill="#D4A23A"/></svg>')
+TREE = ('<svg viewBox="0 0 34 40" aria-hidden="true"><path d="M17 2 L27 16 H22 L31 28 H3 L12 16 H7Z" fill="#2E5A3A"/><rect x="14.5" y="28" width="5" height="7" fill="#6B4A2B"/>'
+        '<circle cx="13" cy="20" r="1.8" fill="#B3261E"/><circle cx="21" cy="23" r="1.8" fill="#D4A23A"/><circle cx="18" cy="13" r="1.5" fill="#B3261E"/><path d="M17 0 l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#D4A23A"/></svg>')
+BIGTREE = ('<svg class="xmas-tree" viewBox="0 0 150 190" aria-hidden="true"><path d="M75 14 L112 66 H94 L128 112 H104 L142 160 H8 L46 112 H22 L56 66 H38Z" fill="#2E5A3A"/>'
+           '<rect x="66" y="160" width="18" height="24" fill="#6B4A2B"/><path d="M50 92 Q75 104 100 88 M36 136 Q75 152 116 132" fill="none" stroke="#D4A23A" stroke-width="2.5"/>'
+           '<circle cx="62" cy="80" r="5" fill="#B3261E"/><circle cx="92" cy="104" r="5" fill="#D4A23A"/><circle cx="54" cy="124" r="5" fill="#D4A23A"/><circle cx="100" cy="144" r="6" fill="#B3261E"/><circle cx="76" cy="118" r="4" fill="#F4F0E3"/>'
+           '<path d="M75 0 l4.4 9 9.9 1.4-7.2 7 1.7 9.9-8.8-4.7-8.8 4.7 1.7-9.9-7.2-7 9.9-1.4z" fill="#D4A23A"/></svg>')
+STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L1.3 7.2l6.1-.6z" fill="#D4A23A"/></svg>'
+
 def money(lang, n):
     s = f"{n:,}".replace(",", " " if lang != "en" else ",")
     return f"€{s}" if lang == "en" else f"{s} €"
@@ -221,6 +252,47 @@ form.order{display:grid;gap:14px;max-width:620px;margin-top:28px;background:var(
 .hp{position:absolute;left:-9999px}
 .faq dl{max-width:760px}.faq dt{font-weight:600;margin-top:18px}.faq dd{margin:6px 0 0;color:var(--muted)}
 @media (max-width:720px){.facts{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+
+/* ---------- Christmas decoration ---------- */
+:root{--xred:#B3261E;--gold:#D4A23A;--pine:#1F3526}
+.hero.xmas{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% -10%,#2E4A34 0%,var(--pine) 60%,#16271C 100%);color:#F4F0E3;padding-top:96px}
+.hero.xmas h1,.hero.xmas .lead,.hero.xmas .backhome{color:#F4F0E3}
+.hero.xmas .lead{opacity:.9}
+.hero.xmas .kicker{color:var(--gold)}
+.hero.xmas .btn{background:var(--xred);border-color:var(--xred);color:#fff}
+.hero.xmas .btn.ghost{background:transparent;border-color:#F4F0E3;color:#F4F0E3}
+.hero.xmas .facts div{background:rgba(244,240,227,.08);border:1px solid rgba(244,240,227,.18);border-top:2px solid var(--gold);color:#F4F0E3}
+.hero.xmas .facts b{color:var(--gold)}.hero.xmas .facts span{color:rgba(244,240,227,.8)}
+.garland{position:absolute;left:0;right:0;top:0;height:74px;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='74' viewBox='0 0 240 74'%3E%3Cpath d='M0 6 Q60 40 120 6 T240 6' fill='none' stroke='%23D4A23A' stroke-width='2'/%3E%3Cpath d='M0 4 Q60 34 120 4 T240 4' fill='none' stroke='%232E5A3A' stroke-width='9' stroke-linecap='round' opacity='.9'/%3E%3Cline x1='60' y1='23' x2='60' y2='40' stroke='%23D4A23A' stroke-width='1.5'/%3E%3Ccircle cx='60' cy='50' r='10' fill='%23B3261E'/%3E%3Ccircle cx='56' cy='46' r='3' fill='%23fff' opacity='.55'/%3E%3Crect x='56' y='38' width='8' height='4' rx='1' fill='%23D4A23A'/%3E%3Cline x1='180' y1='23' x2='180' y2='32' stroke='%23D4A23A' stroke-width='1.5'/%3E%3Ccircle cx='180' cy='41' r='8' fill='%23D4A23A'/%3E%3Ccircle cx='177' cy='38' r='2.5' fill='%23fff' opacity='.6'/%3E%3Crect x='177' y='31' width='6' height='3' rx='1' fill='%23F4F0E3'/%3E%3Ccircle cx='120' cy='9' r='4' fill='%23F4F0E3'/%3E%3Ccircle cx='20' cy='13' r='3' fill='%23D4A23A'/%3E%3Ccircle cx='220' cy='13' r='3' fill='%23D4A23A'/%3E%3C/svg%3E") repeat-x top left}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-24px;color:#fff;font-style:normal;opacity:.85;animation:fall linear infinite;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),110vh,0) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.hero.xmas .wrap{position:relative;z-index:3}
+.countdown{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 14px;border-radius:999px;background:rgba(212,162,58,.16);border:1px solid rgba(212,162,58,.5);color:#F4F0E3;font-weight:500;font-size:.95rem}
+.countdown svg{width:18px;height:18px}
+.photo-gift{position:relative;transform:rotate(2deg);background:#FBF8EF;padding:12px 12px 44px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.photo-gift img{display:block;width:100%;height:auto;border-radius:3px}
+.photo-gift .tag{position:absolute;left:18px;bottom:10px;font:600 1.25rem/1 Spectral,serif;color:var(--xred)}
+.photo-gift .bow{position:absolute;right:-18px;top:-26px;width:92px;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.hero.xmas .hero-img{border:0;overflow:visible}
+.sec-title{display:flex;align-items:center;gap:12px}
+.sec-title svg{width:34px;height:40px;flex:none}
+.nudge{font-family:Spectral,serif;font-style:italic;font-size:1.2rem;color:var(--xred);margin:.2em 0 0}
+#gifts-sec{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2335503A' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 78v20M80 88h20M83 81l14 14M97 81l-14 14'/%3E%3C/g%3E%3C/svg%3E")}
+.need.giftbox{position:relative;padding-top:34px;overflow:visible;border-top:4px solid var(--xred)}
+.need.giftbox::before{content:"";position:absolute;top:-4px;bottom:0;left:50%;width:10px;margin-left:-5px;background:linear-gradient(var(--xred),var(--xred)) no-repeat;opacity:.12;border-radius:2px}
+.need.giftbox .bow{position:absolute;top:-22px;left:50%;width:46px;margin-left:-23px}
+.need.giftbox .price{color:var(--xred)}
+.need.giftbox.is-selected,.need.giftbox:hover{box-shadow:0 0 0 2px var(--gold),0 10px 24px rgba(31,53,38,.12)}
+.need.giftbox.company{border-top-color:var(--gold)}
+.need.giftbox.company .price{color:var(--green-text)}
+.xmas-tree{float:right;width:150px;margin:0 0 16px 24px}
+@media (max-width:720px){.xmas-tree{width:96px}.photo-gift .bow{width:70px;right:-8px}}
+form.order{border-top:4px solid var(--xred)}
+form.order .btn{background:var(--xred);border-color:var(--xred)}
+.footer-garland{height:40px;background:inherit}
 """
 
 def inv_i18n(lang):
@@ -230,7 +302,7 @@ def inv_i18n(lang):
 def card(lang, key, t, company=False):
     title, text = t["items"][key]
     anchor = ANCHORS[lang].get(key, key.split("_")[1])
-    return (f'<button type="button" class="need{" company" if company else ""}" id="{anchor}" data-key="{key}">'
+    return (f'<button type="button" class="need giftbox{" company" if company else ""}" id="{anchor}" data-key="{key}">{BOW}'
             f'<h3>{e(title)}</h3><span class="price">{money(lang, PRICES[key])}</span>'
             f'<p>{e(text)}</p><span class="pick">{e(t["comp_pick"] if company else t["pick"])} →</span></button>')
 
@@ -252,7 +324,7 @@ def page(lang):
     copts = "".join(f'<option value="{k}">{e(t["items"][k][0])} — {money(lang, PRICES[k])}</option>' for k in COMPANY)
     comp_label = {"en": "For companies", "fi": "Yrityksille", "uk": "Для компаній"}[lang]
     gifts_label = t["gifts_h"]
-    L = json.dumps({"prices": PRICES, "lang": lang, "total": t["total"], "after": t["after_pay"]}, ensure_ascii=False)
+    L = json.dumps({"prices": PRICES, "lang": lang, "total": t["total"], "after": t["after_pay"], "count": t["count"], "count1": t["count1"], "count0": t["count0"]}, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -291,23 +363,27 @@ def page(lang):
   </div>
 </header>
 <main>
-<section class="hero">
+<section class="hero xmas">
+  <div class="garland" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div>
   <div class="wrap split">
     <div>
       <a class="backhome" href="{HOMES[lang]}">{e(t["home"])}</a><br><br>
-      <span class="kicker">{e(t["kicker"])}</span>
+      <span class="kicker">{e(t["kicker"])} · {e(t["festive"])}</span>
       <h1>{e(t["h1"])}</h1>
       <p class="lead">{e(t["lead"])}</p>
       <div class="actions"><a class="btn" href="#{s["gifts"]}">{e(t["cta1"])}</a><a class="btn ghost" href="#{s["companies"]}">{e(t["cta2"])}</a></div>
+      <p class="countdown" id="countdown" hidden>{STAR}<span></span></p>
       <div class="facts">{"".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in t["facts"])}</div>
     </div>
-    <div class="hero-img"><img src="/img/malinois-puppy-1200.webp" srcset="/img/malinois-puppy-640.webp 640w, /img/malinois-puppy-1200.webp 1200w" sizes="(max-width:920px) 100vw, 560px" width="1200" height="800" alt="{e(t["img_alt"])}"></div>
+    <div class="hero-img"><div class="photo-gift">{BOW}<img src="/img/malinois-puppy-1200.webp" srcset="/img/malinois-puppy-640.webp 640w, /img/malinois-puppy-1200.webp 1200w" sizes="(max-width:920px) 100vw, 560px" width="1200" height="800" alt="{e(t["img_alt"])}"><span class="tag">{e(t["greet"])}</span></div></div>
   </div>
 </section>
 
 <section id="{s["gifts"]}">
-  <div class="wrap">
-    <h2>{e(t["gifts_h"])}</h2>
+  <div class="wrap" id="gifts-sec">
+    <h2 class="sec-title">{TREE}{e(t["gifts_h"])}</h2>
+    <p class="nudge">{e(t["nudge"])}</p>
     <p class="lead">{e(t["gifts_p"])}</p>
     <div class="grid">{"".join(card(lang, k, t) for k in GIFTS)}</div>
   </div>
@@ -315,7 +391,7 @@ def page(lang):
 
 <section id="{s["how"]}">
   <div class="wrap">
-    <h2>{e(t["how_h"])}</h2>
+    {BIGTREE}<h2 class="sec-title">{TREE}{e(t["how_h"])}</h2>
     <ol class="steps-list">{"".join(f"<li>{e(x)}</li>" for x in t["steps"])}</ol>
     <p class="deadline">{e(t["deadline"])}</p>
     <form class="order" id="order" novalidate>
@@ -341,7 +417,7 @@ def page(lang):
 
 <section id="{s["companies"]}">
   <div class="wrap">
-    <h2>{e(t["comp_h"])}</h2>
+    <h2 class="sec-title">{TREE}{e(t["comp_h"])}</h2>
     <p class="lead">{e(t["comp_p"])}</p>
     <div class="grid">{"".join(card(lang, k, t, True) for k in COMPANY)}</div>
     <p style="margin-top:24px">{e(t["matching"])}</p>

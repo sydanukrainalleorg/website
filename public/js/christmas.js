@@ -1,6 +1,22 @@
 /* GMAH Christmas gift pages: choose a gift service → /api/notify returns an invoice
    (Holvi IBAN, reference, EPC QR code, Finnish virtual barcode) shown on screen and sent by email. */
 (function(){
+  /* falling snow in the hero (skipped when the visitor prefers reduced motion) */
+  var snow=document.querySelector('.snow');
+  if(snow&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var count=window.innerWidth<700?22:42;
+    for(var i=0;i<count;i++){var fl=document.createElement('i');fl.textContent=Math.random()<.5?'❄':'•';
+      fl.style.left=(Math.random()*100)+'%';fl.style.fontSize=(8+Math.random()*14)+'px';fl.style.opacity=(.35+Math.random()*.6).toFixed(2);
+      fl.style.animationDuration=(9+Math.random()*12)+'s';fl.style.animationDelay=(-Math.random()*20)+'s';
+      fl.style.setProperty('--dx',(Math.random()*80-40)+'px');snow.appendChild(fl)}
+  }
+  /* days until Christmas Eve */
+  var cd=document.getElementById('countdown');
+  if(cd){try{var X0=JSON.parse(document.getElementById('xm-i18n').textContent),now=new Date(),
+    eve=new Date(now.getFullYear(),11,24),days=Math.ceil((eve-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+    var txt=days>1?X0.count.replace('{n}',days):days===1?X0.count1:(now.getMonth()===11||now.getDate()<=7&&now.getMonth()===0?X0.count0:'');
+    if(txt){cd.querySelector('span').textContent=txt;cd.hidden=false}}catch(e){}}
+
   var f=document.getElementById('order'); if(!f)return;
   var T=JSON.parse(document.getElementById('inv-i18n').textContent);
   var X=JSON.parse(document.getElementById('xm-i18n').textContent);
