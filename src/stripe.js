@@ -60,7 +60,7 @@ export async function startCheckout(env, o) {
 async function fulfill(env, sessionId, needs, pay) {
   const s = await stripe(env, "GET", `checkout/sessions/${encodeURIComponent(sessionId)}?expand[]=payment_intent`);
   const m = s.metadata || {};
-  const res = { paid: s.payment_status === "paid", m, card: null };
+  const res = { paid: s.payment_status === "paid", m, card: null, eur: (s.amount_total || 0) / 100, live: !!s.livemode };
   if (!res.paid) return res;
   const pi = s.payment_intent;
   if (!pi || pi.metadata?.[DONE]) return { ...res, card: pi?.metadata?.[DONE] || "done" };
@@ -113,7 +113,7 @@ export async function handlePaid(request, env, needs, pay) {
   const t = THANKS[lang];
   const need = needs[r.m.k] || {};
   const msg = !r.paid ? t.wait : need.company ? t.comp : r.card === "sent" ? t.sent(esc(r.to || r.m.re || r.m.be || "")) : t.wait;
-  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${t.t} — Global Mine Action Hub</title></head>
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${t.t} — Global Mine Action Hub</title><script src="/js/consent.js"></script>${r.paid && r.live ? `<script>gtag('event','purchase',${JSON.stringify({ transaction_id: id, value: r.eur || 0, currency: "EUR", items: [{ item_id: String(r.m.k || "gift"), item_name: String(need.en || r.m.k || "Christmas gift"), quantity: Number(r.m.q) || 1 }] }).replace(/</g, "\\u003c")});</script>` : ""}</head>
 <body style="margin:0;background:#1F3526;font-family:Arial,sans-serif;color:#24302A">
 <div style="max-width:560px;margin:40px auto;background:#FBF8EF;border-radius:10px;overflow:hidden;border-top:6px solid #B3261E">
 <img src="/img/christmas-ecard-600.jpg" alt="" style="display:block;width:100%;height:auto">

@@ -2,7 +2,7 @@
    Nothing is stored and no ad cookies are set until the visitor clicks "Accept".
    Default for everyone: denied. The choice is kept in localStorage ("gmah-consent"). */
 (function(){
-  var GTM='GTM-M95BSHHF', KEY='gmah-consent';
+  var GTM='GTM-M95BSHHF', KEY='gmah-consent-v2'; // v2 (30.11.2026): consent now also covers Google Analytics, so everyone is asked again
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments)}
   window.gtag=window.gtag||gtag;
@@ -24,10 +24,15 @@
   (document.head||document.documentElement).appendChild(a);
   gtag('config',ADS);
 
+  // Google Analytics 4 (account "Sydän Ukrainalle ry (GMAH)", property sydanukrainalle.org,
+  // stream "GMAH website"). Same Consent Mode: without consent GA gets only cookieless pings.
+  var GA='G-8FQDNFZ226';
+  gtag('config',GA);
+
   // Google Ads conversion actions. "Анкета кинолога" = every lead form on the site:
   // handler talent pool, dog programme, callback request, supporting membership.
   var LEAD=ADS+'/KvVtCOLPzrIdEMuGopBF';
-  window.GMAH_ADS_SEND_TO=window.GMAH_ADS_SEND_TO||{reserve:LEAD,join:LEAD,callback:LEAD,member:LEAD,gift:LEAD};
+  window.GMAH_ADS_SEND_TO=window.GMAH_ADS_SEND_TO||{reserve:LEAD,join:LEAD,callback:LEAD,member:LEAD,gift:LEAD,video_call:LEAD};
   // conversion helper: call gmahConv('reserve'|'callback'|'join'|'member') after a form was sent successfully
   window.gmahConv=function(form){
     try{
@@ -37,10 +42,15 @@
     }catch(e){}
   };
 
+  // Calendly: a video call booked in the embedded calendar counts as a lead ("video_call").
+  window.addEventListener('message',function(e){
+    try{if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'){window.gmahConv('video_call')}}catch(x){}
+  });
+
   var T={
-    en:{t:'We use cookies only with your consent: to see which of our Google ads help people find us. Without consent the site works fully.',a:'Accept',d:'Decline',m:'Privacy policy',u:'/privacy/'},
-    fi:{t:'Käytämme evästeitä vain suostumuksellasi: näemme, mitkä Google-mainoksistamme auttavat ihmisiä löytämään meidät. Sivusto toimii täysin myös ilman suostumusta.',a:'Hyväksy',d:'Hylkää',m:'Tietosuojaseloste',u:'/fi/privacy/'},
-    uk:{t:'Ми використовуємо файли cookie лише з вашої згоди: щоб бачити, які наші оголошення Google допомагають людям знайти нас. Без згоди сайт працює повністю.',a:'Погоджуюсь',d:'Відхилити',m:'Політика конфіденційності',u:'/uk/privacy/'}
+    en:{t:'We use cookies only with your consent: to understand how visitors use the site (Google Analytics) and which of our Google ads help people find us. Without consent the site works fully.',a:'Accept',d:'Decline',m:'Privacy policy',u:'/privacy/'},
+    fi:{t:'Käytämme evästeitä vain suostumuksellasi: ymmärrämme, miten sivustoa käytetään (Google Analytics), ja näemme, mitkä Google-mainoksistamme auttavat ihmisiä löytämään meidät. Sivusto toimii täysin myös ilman suostumusta.',a:'Hyväksy',d:'Hylkää',m:'Tietosuojaseloste',u:'/fi/privacy/'},
+    uk:{t:'Ми використовуємо файли cookie лише з вашої згоди: щоб розуміти, як відвідувачі користуються сайтом (Google Analytics), і бачити, які наші оголошення Google допомагають людям знайти нас. Без згоди сайт працює повністю.',a:'Погоджуюсь',d:'Відхилити',m:'Політика конфіденційності',u:'/uk/privacy/'}
   };
   function banner(){
     if(store.get())return;
