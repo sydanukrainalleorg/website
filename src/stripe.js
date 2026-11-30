@@ -78,7 +78,7 @@ async function fulfill(env, sessionId, needs, pay) {
     const eur = (s.amount_total || 0) / 100;
     const test = s.livemode ? "" : " (ТЕСТОВЫЙ режим Stripe, деньги не списаны)";
     const text =
-      `💳 Оплачено картой${test} — ${m.n || ""}\n\n` +
+      `💳 Оплачено онлайн (карта / PayPal)${test} — ${m.n || ""}\n\n` +
       `Вариант: ${need.ru || m.k}${c.q > 1 ? ` × ${c.q}` : ""} (€${eur})\n` +
       (need.gift && !need.company
         ? `E-открытка: ${card.ok ? `✅ отправлена автоматически на ${card.to}${card.copy ? ` (копия покупателю ${card.copy})` : ""}` : "❌ не отправилась — нажмите кнопку ниже"}\n` +
