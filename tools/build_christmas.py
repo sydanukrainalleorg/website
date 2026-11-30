@@ -35,7 +35,8 @@ SEC = {  # section ids
 
 T = {
 "en": dict(
-  festive='Give warmth, not things',
+  f_rec_email="Recipient's email (optional — if empty, we send the e-card to you)",
+    festive='Give warmth, not things',
   greet='Merry Christmas!',
   nudge='This Christmas, a small gift can mean a safer spring for a family in Ukraine.',
   count='{n} days until Christmas Eve',
@@ -91,7 +92,8 @@ T = {
   privacy="Privacy policy", privacy_url="/privacy/",
 ),
 "fi": dict(
-  festive='Anna lämpöä, älä tavaraa',
+  f_rec_email="Lahjan saajan sähköposti (vapaaehtoinen – jos tyhjä, lähetämme e-kortin sinulle)",
+    festive='Anna lämpöä, älä tavaraa',
   greet='Hyvää joulua!',
   nudge='Tänä jouluna pieni lahja voi tarkoittaa turvallisempaa kevättä perheelle Ukrainassa.',
   count='Jouluaattoon {n} päivää',
@@ -147,7 +149,8 @@ T = {
   privacy="Tietosuojaseloste", privacy_url="/fi/privacy/",
 ),
 "uk": dict(
-  festive='Даруйте тепло, а не речі',
+  f_rec_email="Email отримувача (необов'язково — якщо порожньо, надішлемо e-листівку вам)",
+    festive='Даруйте тепло, а не речі',
   greet='З Різдвом!',
   nudge='Цього Різдва маленький подарунок може означати безпечнішу весну для родини в Україні.',
   count='Днів до Святвечора: {n}',
@@ -404,6 +407,7 @@ def page(lang):
       <label>{e(t["f_email"])}<input id="o-email" type="email" autocomplete="email" required></label>
       <label>{e(t["f_phone"])}<input id="o-phone" type="tel" autocomplete="tel"></label>
       <label>{e(t["f_rec"])}<input id="o-rec" maxlength="100"></label>
+      <label>{e(t["f_rec_email"])}<input id="o-rec-email" type="email" autocomplete="off" maxlength="120"></label>
       <label>{e(t["f_greet"])}<textarea id="o-greet" maxlength="300"></textarea></label>
       <label>{e(t["f_pay"])}<select id="o-pay"><option value="bank">{e(t["pay_bank"])}</option><option value="btc">Bitcoin</option><option value="evm">USDT / USDC / ETH / BNB</option></select></label>
       <label class="check"><input type="checkbox" id="o-consent"> {e(t["f_consent"])}</label>

@@ -10,6 +10,7 @@
 import { SYSTEM_PROMPT } from "./knowledge.js";
 import qrcode from "./qrcode.js";
 import { invoicePdf } from "./invoice-pdf.js";
+import { ecardButton, handleEcard } from "./ecard.js";
 
 const CLAUDE_MODEL = "claude-haiku-5-5";
 const WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -260,6 +261,8 @@ async function handleNotify(request, env) {
   const qty = need && need.gift && !need.company ? Math.min(365, Math.max(1, parseInt(data.qty, 10) || 1)) : 1;
   const recipient = clean(data.recipient, 100);
   const greeting = clean(data.greeting, 300);
+  const recipientEmail = clean(data.recipient_email, 120);
+  if (recipientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) return json({ ok: false, error: "invalid" }, 400);
   if (!need || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || data.consent !== true) {
     return json({ ok: false, error: "invalid" }, 400);
   }
@@ -293,18 +296,28 @@ async function handleNotify(request, env) {
   const text =
     (need.gift ? `🎄 Рождественский подарок — заказ с сайта sydanukrainalle.org\n\n` : `💛 Хочет поддержать проект — sydanukrainalle.org\n\n`) +
     `Вариант: ${need.ru}${qty > 1 ? ` × ${qty}` : ""}${need.eur ? ` (€${need.eur * qty})` : ""}\n` +
-    (need.gift ? `Получатель e-открытки: ${recipient || "сам покупатель"}\nПоздравление: ${greeting || "—"}\nНужно: после оплаты отправить e-открытку${need.company ? " и выполнить пакет (логотип, пост, фотоотчёты)" : ""}\n` : "") +
+    (need.gift ? `Получатель e-открытки: ${recipient || "сам покупатель"}${recipientEmail ? ` <${recipientEmail}>` : ""}\nПоздравление: ${greeting || "—"}\nНужно: после оплаты ${need.company ? "отправить e-открытку и выполнить пакет (логотип, пост, фотоотчёты)" : "нажать кнопку «Открытка» ниже"}\n` : "") +
     (inv ? `Счёт: ${inv.no}, оплата до ${inv.due}\nСпособ оплаты: ${METHODS[method]}\nРеференс: ${inv.ref}\nСчёт на почту: ${mailed ? "отправлен" : "не отправлен (почтовый сервис не подключён)"}\n` : `Без счёта: нужно связаться лично\n`) +
     `\nEmail: ${email}\nИмя: ${name}\nТелефон / WhatsApp: ${phone}\n` +
     `Язык сайта: ${LANGS[lang]}\n` +
     `Страна посетителя: ${request.cf?.country || "—"}\n` +
     `Время (Хельсинки): ${time}`;
 
-  const tg = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  const msg = { chat_id: env.TELEGRAM_CHAT_ID, text };
+  if (need.gift && !need.company && inv && env.TELEGRAM_WEBHOOK_SECRET) {
+    try {
+      msg.reply_markup = await ecardButton(env.TELEGRAM_WEBHOOK_SECRET, { k: clean(data.type, 20), q: qty, l: lang, r: recipient, re: recipientEmail, g: greeting, b: name, be: email, n: inv.no });
+    } catch (e) { console.log("ecard link failed", e); }
+  }
+  let tg = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text }),
+    body: JSON.stringify(msg),
   });
+  if (!tg.ok && msg.reply_markup) { // fall back to plain text if Telegram refuses the button
+    delete msg.reply_markup;
+    tg = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(msg) });
+  }
   if (!tg.ok) return json({ ok: false, error: "send_failed" }, 502);
   return json({ ok: true, invoice: inv, mailed, pay: inv ? PAY : null });
 }
@@ -619,6 +632,7 @@ export default {
     if (url.pathname === "/api/callback") return handleCallback(request, env);
     if (url.pathname === "/api/chat") return handleChat(request, env);
     if (url.pathname === "/api/notify") return handleNotify(request, env);
+    if (url.pathname === "/api/ecard") return handleEcard(request, env, NEEDS, PAY);
     if (url.pathname === "/api/join") return handleJoin(request, env);
     if (url.pathname === "/api/member") return handleMember(request, env);
     if (url.pathname === "/api/reserve") return handleReserve(request, env);

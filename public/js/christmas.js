@@ -95,10 +95,12 @@
     note.className='form-note err';
     if(!name){note.textContent=T.e_name;return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent=T.e_email;return}
+    var recEmail=v('o-rec-email');
+    if(recEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recEmail)){note.textContent=T.e_email;document.getElementById('o-rec-email').focus();return}
     if(!document.getElementById('o-consent').checked){note.textContent=T.e_consent;return}
     btn.disabled=true;note.className='form-note';note.textContent=T.sending;
     fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      type:sel.value,qty:n(),name:name,email:email,phone:v('o-phone'),recipient:v('o-rec'),greeting:v('o-greet'),
+      type:sel.value,qty:n(),name:name,email:email,phone:v('o-phone'),recipient:v('o-rec'),recipient_email:recEmail,greeting:v('o-greet'),
       method:v('o-pay'),consent:true,lang:document.documentElement.lang,website:v('o-website')
     })}).then(function(r){return r.json().catch(function(){return {ok:false}})}).then(function(d){
       if(d&&d.ok&&d.invoice){window.gmahConv&&gmahConv('gift');note.textContent='';render(d.invoice,d.pay,d.mailed,name,email)}
