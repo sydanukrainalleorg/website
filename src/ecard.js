@@ -2,9 +2,9 @@
 // Used by worker.js (handleNotify adds the link, /api/ecard shows and sends the card).
 
 const ECARD_T = {
-  en: { subj: (b) => `A Christmas gift for you from ${b}`, hi: (r) => (r ? `Merry Christmas, ${r}!` : "Merry Christmas!"), gave: (b) => `${b} has given you a special Christmas gift:`, why: "Your gift helps train mine detection dogs in Finland for humanitarian demining in Ukraine — so that families can safely return to their fields, schools and playgrounds.", sign: "With warm wishes,<br>Global Mine Action Hub", link: "See how our dogs are trained", url: "https://sydanukrainalle.org/christmas/" },
-  fi: { subj: (b) => `Joululahja sinulle – ${b}`, hi: (r) => (r ? `Hyvää joulua, ${r}!` : "Hyvää joulua!"), gave: (b) => `${b} on antanut sinulle erityisen joululahjan:`, why: "Lahjasi auttaa kouluttamaan Suomessa miinakoiria humanitaariseen miinanraivaukseen Ukrainassa – jotta perheet voivat turvallisesti palata pelloilleen, kouluihinsa ja leikkikentilleen.", sign: "Lämpimin terveisin<br>Global Mine Action Hub", link: "Katso, miten koiramme koulutetaan", url: "https://sydanukrainalle.org/fi/joulu/" },
-  uk: { subj: (b) => `Різдвяний подарунок для вас від ${b}`, hi: (r) => (r ? `З Різдвом, ${r}!` : "З Різдвом!"), gave: (b) => `${b} робить вам особливий різдвяний подарунок:`, why: "Ваш подарунок допомагає навчати у Фінляндії собак-міношукачів для гуманітарного розмінування в Україні — щоб родини могли безпечно повернутися до своїх полів, шкіл і дитячих майданчиків.", sign: "З теплими побажаннями,<br>Global Mine Action Hub", link: "Подивитися, як навчаються наші собаки", url: "https://sydanukrainalle.org/uk/rizdvo/" },
+  en: { subj: (b) => `Merry Christmas from ${b}!`, hi: (r) => (r ? `Merry Christmas, ${r}!` : "Merry Christmas!"), wish: (b) => `${b} sends you warm greetings for the coming Christmas and wishes you all the very best — health, joy, success in everything you do, and a peaceful sky for everyone.`, gave: "Along with this card, the Global Mine Action Hub project receives a Christmas gift in your name:", why: "It helps train mine detection dogs in Finland for humanitarian demining in Ukraine — so that families can safely return to their fields, schools and playgrounds.", sign: "With warm wishes,<br>Global Mine Action Hub", link: "See how our dogs are trained", url: "https://sydanukrainalle.org/christmas/" },
+  fi: { subj: (b) => `Hyvää joulua – ${b}`, hi: (r) => (r ? `Hyvää joulua, ${r}!` : "Hyvää joulua!"), wish: (b) => `${b} lähettää sinulle lämpimät terveiset lähestyvän joulun kunniaksi ja toivottaa kaikkea hyvää – terveyttä, iloa, menestystä kaikessa mitä teet ja rauhallista taivasta meille kaikille.`, gave: "Tämän kortin myötä Global Mine Action Hub -hanke saa nimissäsi joululahjan:", why: "Lahja auttaa kouluttamaan Suomessa miinakoiria humanitaariseen miinanraivaukseen Ukrainassa – jotta perheet voivat turvallisesti palata pelloilleen, kouluihinsa ja leikkikentilleen.", sign: "Lämpimin terveisin<br>Global Mine Action Hub", link: "Katso, miten koiramme koulutetaan", url: "https://sydanukrainalle.org/fi/joulu/" },
+  uk: { subj: (b) => `Вітання з Різдвом від ${b}`, hi: (r) => (r ? `З Різдвом, ${r}!` : "З Різдвом!"), wish: (b) => `${b} щиро вітає вас із прийдешнім Різдвом і бажає всього найкращого — здоров’я, радості, успіхів у всьому, що ви робите, і мирного неба для всіх.`, gave: "Разом із цією листівкою проєкт Global Mine Action Hub отримує від вашого імені різдвяний подарунок:", why: "Він допомагає навчати у Фінляндії собак-міношукачів для гуманітарного розмінування в Україні — щоб родини могли безпечно повернутися до своїх полів, шкіл і дитячих майданчиків.", sign: "З теплими побажаннями,<br>Global Mine Action Hub", link: "Подивитися, як навчаються наші собаки", url: "https://sydanukrainalle.org/uk/rizdvo/" },
 };
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -34,10 +34,13 @@ export function ecardHtml(c, needs, pay) {
 <img src="https://sydanukrainalle.org/img/christmas-ecard-600.jpg" width="560" alt="" style="display:block;width:100%;height:auto">
 <div style="padding:24px 28px;color:#24302A">
 <h1 style="margin:0 0 14px;font-size:28px;color:#B3261E">${esc(t.hi(c.r))}</h1>
-<p style="font-size:17px;margin:0 0 8px;font-family:Arial,sans-serif">${t.gave(buyer)}</p>
-<p style="font-size:20px;margin:0 0 16px"><b>${esc(item)}</b></p>
-${c.g ? `<p style="font-size:18px;font-style:italic;border-left:3px solid #D4A23A;padding:4px 0 4px 14px;margin:0 0 16px">“${esc(c.g)}”<br><span style="font-size:14px;font-style:normal">— ${buyer}</span></p>` : ""}
-<p style="font-size:15px;line-height:1.5;margin:0 0 18px;font-family:Arial,sans-serif">${t.why}</p>
+<p style="font-size:18px;line-height:1.5;margin:0 0 16px">${t.wish(buyer || "Global Mine Action Hub")}</p>
+${c.g ? `<p style="font-size:18px;font-style:italic;border-left:3px solid #D4A23A;padding:4px 0 4px 14px;margin:0 0 18px">“${esc(c.g)}”<br><span style="font-size:14px;font-style:normal">— ${buyer}</span></p>` : ""}
+<div style="background:#F3EBD3;border-radius:8px;padding:14px 16px;margin:0 0 18px;font-family:Arial,sans-serif">
+<p style="font-size:15px;margin:0 0 6px">🎁 ${t.gave}</p>
+<p style="font-size:17px;margin:0 0 8px"><b>${esc(item)}</b></p>
+<p style="font-size:14px;line-height:1.5;margin:0">${t.why}</p>
+</div>
 <p style="margin:0 0 22px"><a href="${t.url}" style="display:inline-block;background:#B3261E;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;font-family:Arial,sans-serif">${t.link}</a></p>
 <p style="font-size:15px;margin:0;font-family:Arial,sans-serif">${t.sign}</p>
 </div>
