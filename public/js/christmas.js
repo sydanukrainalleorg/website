@@ -24,7 +24,10 @@
   var totalEl=document.getElementById('o-total'), note=document.getElementById('o-note'), btn=f.querySelector('button[type="submit"]'), box=document.getElementById('invoice');
   function money(n){return X.lang==='en'?'€'+n.toLocaleString('en-GB'):n.toLocaleString('fi-FI')+' €'}
   function isCompany(k){return k.indexOf('c_')===0}
-  function n(){var v=parseInt(qty.value,10);return isCompany(sel.value)?1:Math.min(30,Math.max(1,isNaN(v)?1:v))}
+  var MAXQ=365;
+  function n(){var v=parseInt(qty.value,10);return isCompany(sel.value)?1:Math.min(MAXQ,Math.max(1,isNaN(v)?1:v))}
+  qty.addEventListener('blur',function(){if(!isCompany(sel.value))qty.value=n()});
+  qty.addEventListener('input',function(){var v=parseInt(qty.value,10);if(v>MAXQ)qty.value=MAXQ});
   function sync(){qtyRow.style.visibility=isCompany(sel.value)?'hidden':'visible';totalEl.textContent=money(X.prices[sel.value]*n());
     document.querySelectorAll('.need').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)})}
   sel.addEventListener('change',sync);qty.addEventListener('input',sync);

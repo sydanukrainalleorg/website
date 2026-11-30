@@ -397,7 +397,7 @@ def page(lang):
     <form class="order" id="order" novalidate>
       <div class="row2">
         <label>{e(t["f_gift"])}<select id="o-type"><optgroup label="{e(gifts_label)}">{opts}</optgroup><optgroup label="{e(comp_label)}">{copts}</optgroup></select></label>
-        <label id="o-qty-row">{e(t["f_qty"])}<input id="o-qty" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+        <label id="o-qty-row">{e(t["f_qty"])}<input id="o-qty" type="number" min="1" max="365" value="1" inputmode="numeric"></label>
       </div>
       <p class="total">{e(t["total"])}: <b id="o-total"></b></p>
       <label>{e(t["f_name"])}<input id="o-name" autocomplete="name" required></label>

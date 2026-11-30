@@ -493,7 +493,7 @@ form.order .btn{background:var(--xred);border-color:var(--xred)}
     <form class="order" id="order" novalidate>
       <div class="row2">
         <label>Подарунок<select id="o-type"><optgroup label="Оберіть подарунок"><option value="x_day">День харчування — 5 €</option><option value="x_treats">Ласощі-нагороди на тиждень — 10 €</option><option value="x_toys">Іграшки та набір запахів — 25 €</option><option value="x_month">Місяць харчування — 80 €</option><option value="x_vacc">Щеплення для цуценяти — 120 €</option><option value="x_train">День польового тренування — 250 €</option><option value="x_vest">Прототип розумного жилета — 500 €</option><option value="x_puppy">Майбутнє цуценя-міношукач — 2 500 €</option></optgroup><optgroup label="Для компаній"><option value="c_support">Прихильник — 500 €</option><option value="c_partner">Партнер — 2 500 €</option><option value="c_lead">Головний партнер — 5 000 €</option></optgroup></select></label>
-        <label id="o-qty-row">Кількість<input id="o-qty" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+        <label id="o-qty-row">Кількість<input id="o-qty" type="number" min="1" max="365" value="1" inputmode="numeric"></label>
       </div>
       <p class="total">Разом: <b id="o-total"></b></p>
       <label>Ваше ім&#x27;я<input id="o-name" autocomplete="name" required></label>

@@ -493,7 +493,7 @@ form.order .btn{background:var(--xred);border-color:var(--xred)}
     <form class="order" id="order" novalidate>
       <div class="row2">
         <label>Gift<select id="o-type"><optgroup label="Choose a gift"><option value="x_day">A day of food — €5</option><option value="x_treats">Training rewards for a week — €10</option><option value="x_toys">Toys and scent kit — €25</option><option value="x_month">A month of food — €80</option><option value="x_vacc">Puppy vaccinations — €120</option><option value="x_train">A day of field training — €250</option><option value="x_vest">Smart vest prototype — €500</option><option value="x_puppy">A future mine detection puppy — €2,500</option></optgroup><optgroup label="For companies"><option value="c_support">Supporter — €500</option><option value="c_partner">Partner — €2,500</option><option value="c_lead">Lead partner — €5,000</option></optgroup></select></label>
-        <label id="o-qty-row">Quantity<input id="o-qty" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+        <label id="o-qty-row">Quantity<input id="o-qty" type="number" min="1" max="365" value="1" inputmode="numeric"></label>
       </div>
       <p class="total">Total: <b id="o-total"></b></p>
       <label>Your name<input id="o-name" autocomplete="name" required></label>

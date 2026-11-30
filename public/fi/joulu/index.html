@@ -493,7 +493,7 @@ form.order .btn{background:var(--xred);border-color:var(--xred)}
     <form class="order" id="order" novalidate>
       <div class="row2">
         <label>Lahja<select id="o-type"><optgroup label="Valitse lahja"><option value="x_day">Päivän ruoat — 5 €</option><option value="x_treats">Palkkaherkut viikoksi — 10 €</option><option value="x_toys">Lelut ja hajusarja — 25 €</option><option value="x_month">Kuukauden ruoat — 80 €</option><option value="x_vacc">Pennun rokotukset — 120 €</option><option value="x_train">Maastokoulutuspäivä — 250 €</option><option value="x_vest">Älyliivin prototyyppi — 500 €</option><option value="x_puppy">Tuleva miinakoiranpentu — 2 500 €</option></optgroup><optgroup label="Yrityksille"><option value="c_support">Tukija — 500 €</option><option value="c_partner">Kumppani — 2 500 €</option><option value="c_lead">Pääkumppani — 5 000 €</option></optgroup></select></label>
-        <label id="o-qty-row">Määrä<input id="o-qty" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+        <label id="o-qty-row">Määrä<input id="o-qty" type="number" min="1" max="365" value="1" inputmode="numeric"></label>
       </div>
       <p class="total">Yhteensä: <b id="o-total"></b></p>
       <label>Nimesi<input id="o-name" autocomplete="name" required></label>

@@ -257,7 +257,7 @@ async function handleNotify(request, env) {
   const lang = ["en", "uk", "fi"].includes(clean(data.lang, 5)) ? clean(data.lang, 5) : "en";
   const need = NEEDS[clean(data.type, 20)];
   const method = METHODS[clean(data.method, 10)] ? clean(data.method, 10) : "bank";
-  const qty = need && need.gift && !need.company ? Math.min(30, Math.max(1, parseInt(data.qty, 10) || 1)) : 1;
+  const qty = need && need.gift && !need.company ? Math.min(365, Math.max(1, parseInt(data.qty, 10) || 1)) : 1;
   const recipient = clean(data.recipient, 100);
   const greeting = clean(data.greeting, 300);
   if (!need || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || data.consent !== true) {
