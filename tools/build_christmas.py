@@ -69,12 +69,12 @@ T = {
   },
   how_h="How it works",
   steps=["Choose a gift and fill in the form.",
-         "You get the invoice at once — on screen and by email. Pay by bank transfer to our Holvi account (IBAN, reference, QR code) or in crypto.",
-         "When the payment arrives, we send a personal Christmas e-card — to you or straight to the person you are giving it to — within 1 working day."],
+         "Pay online by card, Apple Pay or Google Pay — or get an invoice for a bank transfer to our Holvi account or a crypto payment.",
+         "After a card payment, the personal Christmas e-card goes out at once — to you or straight to the person you are giving it to. After a bank transfer, within 1 working day of the payment arriving."],
   deadline="To have the e-card by Christmas Eve, order and pay by 22 December.",
   f_gift="Gift", f_qty="Quantity", f_name="Your name", f_email="Email", f_phone="Phone or WhatsApp (optional)",
   f_rec="Who is the gift for? (name on the e-card, optional)", f_greet="Greeting for the e-card (optional)",
-  f_pay="Payment method", pay_bank="Bank transfer (SEPA)",
+  f_pay="Payment method", pay_bank="Bank transfer (SEPA), invoice", pay_card="Card, Apple Pay, Google Pay", f_submit_card="Pay securely", redirecting="Opening the secure payment page…",
   f_consent="I agree that Sydän Ukrainalle ry uses my details to send the invoice and the e-card.",
   f_submit="Get the invoice", total="Total",
   after_pay="After your payment arrives, we send the e-card within 1 working day.",
@@ -126,12 +126,12 @@ T = {
   },
   how_h="Näin se toimii",
   steps=["Valitse lahja ja täytä lomake.",
-         "Saat laskun heti näytölle ja sähköpostiin. Maksa tilisiirrolla Holvi-tilillemme (IBAN, viitenumero, QR-koodi) tai kryptovaluutalla.",
-         "Kun maksu on saapunut, lähetämme henkilökohtaisen e-joulukortin sinulle tai suoraan lahjan saajalle yhden arkipäivän kuluessa."],
+         "Maksa verkossa kortilla, Apple Paylla tai Google Paylla – tai hae lasku tilisiirtoa Holvi-tilillemme tai kryptomaksua varten.",
+         "Korttimaksun jälkeen henkilökohtainen e-joulukortti lähtee heti sinulle tai suoraan lahjan saajalle. Tilisiirron jälkeen yhden arkipäivän kuluessa maksun saapumisesta."],
   deadline="Jotta e-kortti ehtii jouluaatoksi, tilaa ja maksa viimeistään 22.12.",
   f_gift="Lahja", f_qty="Määrä", f_name="Nimesi", f_email="Sähköposti", f_phone="Puhelin tai WhatsApp (vapaaehtoinen)",
   f_rec="Kenelle lahja on? (nimi e-korttiin, vapaaehtoinen)", f_greet="Tervehdys e-korttiin (vapaaehtoinen)",
-  f_pay="Maksutapa", pay_bank="Tilisiirto (SEPA)",
+  f_pay="Maksutapa", pay_bank="Tilisiirto (SEPA), lasku", pay_card="Kortti, Apple Pay, Google Pay", f_submit_card="Maksa turvallisesti", redirecting="Avataan suojattu maksusivu…",
   f_consent="Hyväksyn, että Sydän Ukrainalle ry käyttää tietojani laskun ja e-kortin lähettämiseen.",
   f_submit="Hae lasku", total="Yhteensä",
   after_pay="Kun maksusi on saapunut, lähetämme e-kortin yhden arkipäivän kuluessa.",
@@ -183,12 +183,12 @@ T = {
   },
   how_h="Як це працює",
   steps=["Оберіть подарунок і заповніть форму.",
-         "Рахунок ви отримаєте одразу — на екрані та на пошту. Оплатіть переказом на наш рахунок Holvi (IBAN, референс, QR-код) або криптовалютою.",
-         "Коли оплата надійде, протягом одного робочого дня ми надішлемо персональну різдвяну e-листівку вам або одразу тому, кому ви даруєте."],
+         "Оплатіть онлайн карткою, Apple Pay або Google Pay — або отримайте рахунок для переказу на наш рахунок Holvi чи для криптоплатежу.",
+         "Після оплати карткою персональна різдвяна e-листівка надходить одразу — вам або тому, кому ви даруєте. Після банківського переказу — протягом одного робочого дня після надходження оплати."],
   deadline="Щоб e-листівка встигла до Святвечора, замовте й оплатіть до 22 грудня; до Різдва 7 січня — до 5 січня.",
   f_gift="Подарунок", f_qty="Кількість", f_name="Ваше ім'я", f_email="Email", f_phone="Телефон або WhatsApp (необов'язково)",
   f_rec="Кому подарунок? (ім'я на e-листівці, необов'язково)", f_greet="Привітання для e-листівки (необов'язково)",
-  f_pay="Спосіб оплати", pay_bank="Банківський переказ (SEPA)",
+  f_pay="Спосіб оплати", pay_bank="Банківський переказ (SEPA), рахунок", pay_card="Картка, Apple Pay, Google Pay", f_submit_card="Оплатити безпечно", redirecting="Відкриваємо захищену сторінку оплати…",
   f_consent="Я погоджуюся, що Sydän Ukrainalle ry використає мої дані, щоб надіслати рахунок і e-листівку.",
   f_submit="Отримати рахунок", total="Разом",
   after_pay="Після надходження оплати ми надішлемо e-листівку протягом одного робочого дня.",
@@ -327,7 +327,7 @@ def page(lang):
     copts = "".join(f'<option value="{k}">{e(t["items"][k][0])} — {money(lang, PRICES[k])}</option>' for k in COMPANY)
     comp_label = {"en": "For companies", "fi": "Yrityksille", "uk": "Для компаній"}[lang]
     gifts_label = t["gifts_h"]
-    L = json.dumps({"prices": PRICES, "lang": lang, "total": t["total"], "after": t["after_pay"], "count": t["count"], "count1": t["count1"], "count0": t["count0"]}, ensure_ascii=False)
+    L = json.dumps({"prices": PRICES, "lang": lang, "total": t["total"], "after": t["after_pay"], "count": t["count"], "count1": t["count1"], "count0": t["count0"], "submit_inv": t["f_submit"], "submit_card": t["f_submit_card"], "redirecting": t["redirecting"]}, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -409,10 +409,10 @@ def page(lang):
       <label>{e(t["f_rec"])}<input id="o-rec" maxlength="100"></label>
       <label>{e(t["f_rec_email"])}<input id="o-rec-email" type="email" autocomplete="off" maxlength="120"></label>
       <label>{e(t["f_greet"])}<textarea id="o-greet" maxlength="300"></textarea></label>
-      <label>{e(t["f_pay"])}<select id="o-pay"><option value="bank">{e(t["pay_bank"])}</option><option value="btc">Bitcoin</option><option value="evm">USDT / USDC / ETH / BNB</option></select></label>
+      <label>{e(t["f_pay"])}<select id="o-pay"><option value="card">{e(t["pay_card"])}</option><option value="bank">{e(t["pay_bank"])}</option><option value="btc">Bitcoin</option><option value="evm">USDT / USDC / ETH / BNB</option></select></label>
       <label class="check"><input type="checkbox" id="o-consent"> {e(t["f_consent"])}</label>
       <input class="hp" id="o-website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">{e(t["f_submit"])}</button>
+      <button class="btn" type="submit">{e(t["f_submit_card"])}</button>
       <p class="form-note" id="o-note" role="status"></p>
     </form>
     <div class="invoice" id="invoice" hidden></div>

@@ -31,11 +31,13 @@
   function sync(){qtyRow.style.visibility=isCompany(sel.value)?'hidden':'visible';totalEl.textContent=money(X.prices[sel.value]*n());
     document.querySelectorAll('.need').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)})}
   sel.addEventListener('change',sync);qty.addEventListener('input',sync);
+  var payEl=document.getElementById('o-pay');function syncPay(){btn.textContent=payEl.value==='card'?X.submit_card+' · '+totalEl.textContent:X.submit_inv}
+  payEl.addEventListener('change',syncPay);sel.addEventListener('change',syncPay);qty.addEventListener('input',syncPay);
   function choose(key,scroll){sel.value=key;sync();if(scroll){f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){document.getElementById('o-name').focus({preventScroll:true})},450)}}
   document.querySelectorAll('.need').forEach(function(c){c.addEventListener('click',function(){choose(c.dataset.key,true)})});
   var h=location.hash.slice(1), hc=h&&document.getElementById(h);
   if(hc&&hc.dataset&&hc.dataset.key)choose(hc.dataset.key,false);
-  sync();
+  sync();syncPay();
 
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function row(dl,k,v,cls){dl.appendChild(el('dt',null,k));dl.appendChild(el('dd',cls||null,v))}
@@ -84,7 +86,7 @@
     var act=el('div','inv-actions');
     var pr=el('button','primary',T.print);pr.type='button';pr.onclick=function(){window.print()};act.appendChild(pr);
     var wa=el('a',null,T.wa);wa.href='https://wa.me/?text='+encodeURIComponent(summary);wa.target='_blank';wa.rel='noopener';act.appendChild(wa);
-    var again=el('button',null,T.again);again.type='button';again.onclick=function(){box.hidden=true;f.hidden=false;f.reset();sync();note.textContent=''};act.appendChild(again);
+    var again=el('button',null,T.again);again.type='button';again.onclick=function(){box.hidden=true;f.hidden=false;f.reset();sync();syncPay();note.textContent=''};act.appendChild(again);
     box.appendChild(act);
     f.hidden=true;box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -98,11 +100,13 @@
     var recEmail=v('o-rec-email');
     if(recEmail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recEmail)){note.textContent=T.e_email;document.getElementById('o-rec-email').focus();return}
     if(!document.getElementById('o-consent').checked){note.textContent=T.e_consent;return}
-    btn.disabled=true;note.className='form-note';note.textContent=T.sending;
+    var card=v('o-pay')==='card';
+    btn.disabled=true;note.className='form-note';note.textContent=card?X.redirecting:T.sending;
     fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       type:sel.value,qty:n(),name:name,email:email,phone:v('o-phone'),recipient:v('o-rec'),recipient_email:recEmail,greeting:v('o-greet'),
       method:v('o-pay'),consent:true,lang:document.documentElement.lang,website:v('o-website')
     })}).then(function(r){return r.json().catch(function(){return {ok:false}})}).then(function(d){
+      if(d&&d.ok&&d.checkout){window.gmahConv&&gmahConv('gift');location.href=d.checkout;return}
       if(d&&d.ok&&d.invoice){window.gmahConv&&gmahConv('gift');note.textContent='';render(d.invoice,d.pay,d.mailed,name,email)}
       else{note.className='form-note err';note.textContent=T.e_gen}
     }).catch(function(){note.className='form-note err';note.textContent=T.e_net})

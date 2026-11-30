@@ -52,6 +52,22 @@ ${c.g ? `<p style="font-size:18px;font-style:italic;border-left:3px solid #D4A23
 </div></div>`;
 }
 
+// Sends the card by email: to the recipient (or the buyer), copy to the buyer, bcc the association.
+export async function sendEcard(env, c, needs, pay) {
+  const to = c.re || c.be;
+  const copy = c.re && c.be && c.re !== c.be ? c.be : "";
+  if (!env.RESEND_API_KEY || !to) return { ok: false, to, copy };
+  const t = ECARD_T[c.l] || ECARD_T.en;
+  const mail = { from: `Global Mine Action Hub <${pay.email}>`, to: [to], bcc: [pay.email], reply_to: pay.email, subject: t.subj(c.b || "Global Mine Action Hub"), html: ecardHtml(c, needs, pay) };
+  if (copy) mail.cc = [copy];
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify(mail),
+  });
+  return { ok: r.ok, to, copy };
+}
+
 // GET: preview + send button. POST: send the card (to recipient, copy to buyer, bcc the association).
 export async function handleEcard(request, env, needs, pay) {
   const page = (title, body) => new Response(`<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title></head><body style="margin:0;font-family:Arial,sans-serif;background:#eee">${body}</body></html>`, { headers: { "content-type": "text/html; charset=utf-8" } });
@@ -71,14 +87,7 @@ export async function handleEcard(request, env, needs, pay) {
   const card = ecardHtml(c, needs, pay);
   if (request.method === "POST") {
     if (!env.RESEND_API_KEY) return page("Почта не подключена", box("Почтовый сервис не подключён."));
-    const t = ECARD_T[c.l] || ECARD_T.en;
-    const mail = { from: `Global Mine Action Hub <${pay.email}>`, to: [to], bcc: [pay.email], reply_to: pay.email, subject: t.subj(c.b || "Global Mine Action Hub"), html: card };
-    if (copy) mail.cc = [copy];
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify(mail),
-    });
+    const r = await sendEcard(env, c, needs, pay);
     if (r.ok && env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
       await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: "POST", headers: { "content-type": "application/json" },
