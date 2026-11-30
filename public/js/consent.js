@@ -27,7 +27,7 @@
   // Google Ads conversion actions. "Анкета кинолога" = every lead form on the site:
   // handler talent pool, dog programme, callback request, supporting membership.
   var LEAD=ADS+'/KvVtCOLPzrIdEMuGopBF';
-  window.GMAH_ADS_SEND_TO=window.GMAH_ADS_SEND_TO||{reserve:LEAD,join:LEAD,callback:LEAD,member:LEAD};
+  window.GMAH_ADS_SEND_TO=window.GMAH_ADS_SEND_TO||{reserve:LEAD,join:LEAD,callback:LEAD,member:LEAD,gift:LEAD};
   // conversion helper: call gmahConv('reserve'|'callback'|'join'|'member') after a form was sent successfully
   window.gmahConv=function(form){
     try{

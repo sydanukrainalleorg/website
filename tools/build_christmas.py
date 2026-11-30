@@ -1,0 +1,382 @@
+#!/usr/bin/env python3
+"""Builds the Christmas 2026 gift pages: /christmas/ (EN), /fi/joulu/ (FI), /uk/rizdvo/ (UK).
+
+Visitors buy a gift service (a concrete item of the mine detection dog programme + a personal
+Christmas e-card). The order goes to /api/notify, which returns an invoice (Holvi IBAN, reference,
+QR code, virtual barcode), emails it as a PDF and notifies the team in Telegram.
+
+Run: python3 tools/build_christmas.py
+"""
+import json, re, html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / "public"
+SITE = "https://sydanukrainalle.org"
+URLS = {"en": "/christmas/", "fi": "/fi/joulu/", "uk": "/uk/rizdvo/"}
+HOMES = {"en": "/", "fi": "/fi/", "uk": "/uk/"}
+LOCALE = {"en": "en_GB", "fi": "fi_FI", "uk": "uk_UA"}
+CALENDLY = "https://calendly.com/aroi/gmah"
+
+GIFTS = ["x_day", "x_treats", "x_toys", "x_month", "x_vacc", "x_train", "x_vest", "x_puppy"]
+PRICES = {"x_day": 5, "x_treats": 10, "x_toys": 25, "x_month": 80, "x_vacc": 120, "x_train": 250,
+          "x_vest": 500, "x_puppy": 2500, "c_support": 500, "c_partner": 2500, "c_lead": 5000}
+COMPANY = ["c_support", "c_partner", "c_lead"]
+# card anchors used by Google Ads sitelinks
+ANCHORS = {
+    "en": {"x_day": "day", "x_month": "food", "x_puppy": "puppy"},
+    "fi": {"x_day": "paiva", "x_month": "ruoka", "x_puppy": "pentu"},
+    "uk": {"x_day": "den", "x_month": "korm", "x_puppy": "tsutsenia"},
+}
+SEC = {  # section ids
+    "en": {"gifts": "gifts", "how": "ecard", "companies": "companies", "faq": "faq"},
+    "fi": {"gifts": "lahjat", "how": "ekortti", "companies": "yritykset", "faq": "kysymykset"},
+    "uk": {"gifts": "podarunky", "how": "lystivka", "companies": "kompanii", "faq": "pytannia"},
+}
+
+T = {
+"en": dict(
+  seo_title="Christmas Gifts That Help Find Landmines | GMAH",
+  desc="Give a Christmas gift from €5: a day of food, training or a whole puppy for a mine detection dog. A personal Christmas e-card is included.",
+  og_title="Christmas gifts that help clear Ukraine's fields",
+  keywords="charity christmas gifts, christmas gift for dog lovers, mine detection dogs, humanitarian demining Ukraine, gifts that give back",
+  nav_btn="Choose a gift", home="← Home", kicker="Christmas 2026",
+  h1="Christmas gifts that help clear Ukraine's fields",
+  lead="Buy a gift service from our mine detection dog programme — from a day of food for €5 to a future mine detection puppy. We send a personal Christmas e-card to you or to the person you are giving it to.",
+  cta1="Choose a gift", cta2="For companies",
+  facts=[("From €5", "a day of food for a working dog"), ("1 working day", "e-card after your payment arrives"), ("Registered association", "Sydän Ukrainalle ry, Finland, Y-tunnus 3543515-1")],
+  img_alt="Malinois puppy in training",
+  gifts_h="Choose a gift", gifts_p="Every gift is a concrete thing in our dog programme. Prices include no VAT.",
+  pick="Choose this gift",
+  items={
+    "x_day": ("A day of food", "One day of food for a mine detection dog in training. You can choose several days."),
+    "x_treats": ("Training rewards for a week", "Treats the dog earns for every correct find during a week of training."),
+    "x_toys": ("Toys and scent kit", "Reward toys and safe scent training aids for a puppy's first search lessons."),
+    "x_month": ("A month of food", "A month of quality food for a working dog in training."),
+    "x_vacc": ("Puppy vaccinations", "A full set of vaccinations and a vet check for one puppy."),
+    "x_train": ("A day of field training", "A full training day in the field for a dog-and-handler team."),
+    "x_vest": ("Smart vest prototype", "Parts for one prototype of our vest that lets a drone signal the dog to stop."),
+    "x_puppy": ("A future mine detection puppy", "A working-line puppy that starts training in Finland to find landmines in Ukraine."),
+    "c_support": ("Supporter", "Two field training days. Your logo on our partners page and a ready Christmas e-card with your logo for your clients."),
+    "c_partner": ("Partner", "A future mine detection puppy named together with your team, everything in Supporter, and photo updates on the puppy's progress."),
+    "c_lead": ("Lead partner", "A puppy plus food and vaccinations for our first group of dogs, a thank-you post on our social media and a short video for your staff."),
+  },
+  how_h="How it works",
+  steps=["Choose a gift and fill in the form.",
+         "You get the invoice at once — on screen and by email. Pay by bank transfer to our Holvi account (IBAN, reference, QR code) or in crypto.",
+         "When the payment arrives, we send a personal Christmas e-card — to you or straight to the person you are giving it to — within 1 working day."],
+  deadline="To have the e-card by Christmas Eve, order and pay by 22 December.",
+  f_gift="Gift", f_qty="Quantity", f_name="Your name", f_email="Email", f_phone="Phone or WhatsApp (optional)",
+  f_rec="Who is the gift for? (name on the e-card, optional)", f_greet="Greeting for the e-card (optional)",
+  f_pay="Payment method", pay_bank="Bank transfer (SEPA)",
+  f_consent="I agree that Sydän Ukrainalle ry uses my details to send the invoice and the e-card.",
+  f_submit="Get the invoice", total="Total",
+  after_pay="After your payment arrives, we send the e-card within 1 working day.",
+  comp_h="For companies: a Christmas greeting with meaning",
+  comp_p="Replace client gifts and Christmas cards with a service package from our mine detection dog programme.",
+  comp_pick="Choose this package",
+  matching="You can also match what your employees give — we prepare the internal announcement for you.",
+  book="Book a 15-minute call",
+  faq_h="Questions",
+  faq=[("Is this a donation?", "No. You buy a service from Sydän Ukrainalle ry: the item named on your invoice for our dog programme, with a personal Christmas e-card. The association is not VAT-registered, so prices include no VAT."),
+       ("When does the e-card arrive?", "Within 1 working day after your payment reaches our account. A SEPA transfer usually takes 1–2 banking days."),
+       ("Can I pay from outside Europe?", "Yes: by an international bank transfer to our IBAN or in crypto (Bitcoin, USDT, USDC, ETH, BNB). Choose the method in the form."),
+       ("What is the money used for?", "Food, vet care, training and equipment for the dogs at our training base near Iisalmi, Finland. Dogs trained by GMAH are meant for humanitarian demining in Ukraine.")],
+  footer="Global Mine Action Hub is a program run within Sydän Ukrainalle ry, a registered Finnish non-profit association (Y-tunnus 3543515-1).",
+  privacy="Privacy policy", privacy_url="/privacy/",
+),
+"fi": dict(
+  seo_title="Joululahjat, jotka auttavat löytämään miinoja | GMAH",
+  desc="Anna joululahja alkaen 5 €: päivän ruoat, koulutus tai kokonainen pentu miinakoiraohjelmaan. Henkilökohtainen e-joulukortti sisältyy.",
+  og_title="Joululahjat, jotka auttavat raivaamaan Ukrainan pellot",
+  keywords="aineeton joululahja, hyväntekeväisyys joululahja, joululahja koiraihmiselle, miinakoirat, miinanraivaus Ukraina, yrityksen joulutervehdys",
+  nav_btn="Valitse lahja", home="← Etusivu", kicker="Joulu 2026",
+  h1="Joululahjat, jotka auttavat raivaamaan Ukrainan pellot",
+  lead="Osta lahjapalvelu miinakoiraohjelmastamme – päivän ruoista 5 eurolla tulevaan miinakoiranpentuun. Lähetämme henkilökohtaisen e-joulukortin sinulle tai lahjan saajalle.",
+  cta1="Valitse lahja", cta2="Yrityksille",
+  facts=[("Alkaen 5 €", "päivän ruoat työkoiralle"), ("1 arkipäivä", "e-kortti maksusi saavuttua"), ("Rekisteröity yhdistys", "Sydän Ukrainalle ry, Y-tunnus 3543515-1")],
+  img_alt="Malinois-pentu koulutuksessa",
+  gifts_h="Valitse lahja", gifts_p="Jokainen lahja on konkreettinen asia koiraohjelmassamme. Hinnoissa ei ole arvonlisäveroa.",
+  pick="Valitse tämä lahja",
+  items={
+    "x_day": ("Päivän ruoat", "Yhden päivän ruoat koulutuksessa olevalle miinakoiralle. Voit valita useamman päivän."),
+    "x_treats": ("Palkkaherkut viikoksi", "Herkut, jotka koira ansaitsee jokaisesta oikeasta löydöstä viikon koulutuksen aikana."),
+    "x_toys": ("Lelut ja hajusarja", "Palkkalelut ja turvalliset hajukoulutusvälineet pennun ensimmäisiin etsintätunteihin."),
+    "x_month": ("Kuukauden ruoat", "Kuukauden laadukkaat ruoat koulutuksessa olevalle työkoiralle."),
+    "x_vacc": ("Pennun rokotukset", "Yhden pennun rokotukset ja eläinlääkärintarkastus."),
+    "x_train": ("Maastokoulutuspäivä", "Kokonainen koulutuspäivä maastossa koira–ohjaaja-parille."),
+    "x_vest": ("Älyliivin prototyyppi", "Osat yhteen liiviprototyyppiin, jonka avulla drooni voi antaa koiralle pysähtymismerkin."),
+    "x_puppy": ("Tuleva miinakoiranpentu", "Käyttölinjainen pentu, joka aloittaa koulutuksen Suomessa löytääkseen miinoja Ukrainassa."),
+    "c_support": ("Tukija", "Kaksi maastokoulutuspäivää. Logonne kumppanisivullemme ja valmis e-joulukortti logollanne asiakkaillenne."),
+    "c_partner": ("Kumppani", "Tuleva miinakoiranpentu, jolle annatte nimen yhdessä tiiminne kanssa, kaikki Tukija-paketin edut sekä kuvapäivitykset pennun edistymisestä."),
+    "c_lead": ("Pääkumppani", "Pentu sekä ruoka ja rokotukset ensimmäiselle koiraryhmällemme, kiitosjulkaisu somessa ja lyhyt video henkilöstöllenne."),
+  },
+  how_h="Näin se toimii",
+  steps=["Valitse lahja ja täytä lomake.",
+         "Saat laskun heti näytölle ja sähköpostiin. Maksa tilisiirrolla Holvi-tilillemme (IBAN, viitenumero, QR-koodi) tai kryptovaluutalla.",
+         "Kun maksu on saapunut, lähetämme henkilökohtaisen e-joulukortin sinulle tai suoraan lahjan saajalle yhden arkipäivän kuluessa."],
+  deadline="Jotta e-kortti ehtii jouluaatoksi, tilaa ja maksa viimeistään 22.12.",
+  f_gift="Lahja", f_qty="Määrä", f_name="Nimesi", f_email="Sähköposti", f_phone="Puhelin tai WhatsApp (vapaaehtoinen)",
+  f_rec="Kenelle lahja on? (nimi e-korttiin, vapaaehtoinen)", f_greet="Tervehdys e-korttiin (vapaaehtoinen)",
+  f_pay="Maksutapa", pay_bank="Tilisiirto (SEPA)",
+  f_consent="Hyväksyn, että Sydän Ukrainalle ry käyttää tietojani laskun ja e-kortin lähettämiseen.",
+  f_submit="Hae lasku", total="Yhteensä",
+  after_pay="Kun maksusi on saapunut, lähetämme e-kortin yhden arkipäivän kuluessa.",
+  comp_h="Yrityksille: joulutervehdys, jolla on merkitys",
+  comp_p="Korvaa asiakaslahjat ja joulukortit palvelupaketilla miinakoiraohjelmastamme.",
+  comp_pick="Valitse tämä paketti",
+  matching="Voitte myös tuplata henkilöstönne lahjat – valmistelemme sisäisen tiedotteen puolestanne.",
+  book="Varaa 15 minuutin puhelu",
+  faq_h="Kysymyksiä",
+  faq=[("Onko tämä lahjoitus?", "Ei. Ostat palvelun Sydän Ukrainalle ry:ltä: laskussa nimetyn kohteen koiraohjelmaamme sekä henkilökohtaisen e-joulukortin. Yhdistys ei ole alv-rekisterissä, joten hinnoissa ei ole arvonlisäveroa."),
+       ("Milloin e-kortti tulee?", "Yhden arkipäivän kuluessa siitä, kun maksusi on tilillämme. SEPA-tilisiirto kestää yleensä 1–2 pankkipäivää."),
+       ("Voinko maksaa ulkomailta?", "Kyllä: kansainvälisellä tilisiirrolla IBAN-tilillemme tai kryptovaluutalla (Bitcoin, USDT, USDC, ETH, BNB). Valitse maksutapa lomakkeessa."),
+       ("Mihin rahat käytetään?", "Koirien ruokaan, eläinlääkäriin, koulutukseen ja varusteisiin koulutustukikohdassamme Iisalmen lähellä. GMAH:n kouluttamat koirat on tarkoitettu humanitaariseen miinanraivaukseen Ukrainassa.")],
+  footer="Global Mine Action Hub on Sydän Ukrainalle ry:n ohjelma. Sydän Ukrainalle ry on rekisteröity suomalainen yleishyödyllinen yhdistys (Y-tunnus 3543515-1).",
+  privacy="Tietosuojaseloste", privacy_url="/fi/privacy/",
+),
+"uk": dict(
+  seo_title="Різдвяні подарунки, що допомагають шукати міни | GMAH",
+  desc="Різдвяний подарунок від 5 €: день харчування, тренування або ціле цуценя для собаки-міношукача. Персональна e-листівка в комплекті.",
+  og_title="Різдвяні подарунки, що допомагають очистити поля України",
+  keywords="різдвяний подарунок зі змістом, подарунок для собачника, собаки-міношукачі, гуманітарне розмінування, допомога Україні на Різдво",
+  nav_btn="Обрати подарунок", home="← Головна", kicker="Різдво 2026",
+  h1="Різдвяні подарунки, що допомагають очистити поля України",
+  lead="Придбайте подарунок-послугу нашої програми собак-міношукачів — від дня харчування за 5 € до майбутнього цуценяти-міношукача. Ми надішлемо персональну різдвяну e-листівку вам або тому, кому ви даруєте.",
+  cta1="Обрати подарунок", cta2="Для компаній",
+  facts=[("Від 5 €", "день харчування робочої собаки"), ("1 робочий день", "e-листівка після надходження оплати"), ("Зареєстрована асоціація", "Sydän Ukrainalle ry, Фінляндія, Y-tunnus 3543515-1")],
+  img_alt="Цуценя малінуа на тренуванні",
+  gifts_h="Оберіть подарунок", gifts_p="Кожен подарунок — конкретна річ у нашій програмі собак. Ціни без ПДВ.",
+  pick="Обрати цей подарунок",
+  items={
+    "x_day": ("День харчування", "Харчування на один день для собаки-міношукача, яка проходить навчання. Можна обрати кілька днів."),
+    "x_treats": ("Ласощі-нагороди на тиждень", "Ласощі, які собака заробляє за кожну правильну знахідку протягом тижня тренувань."),
+    "x_toys": ("Іграшки та набір запахів", "Іграшки-нагороди та безпечні засоби для навчання на запах для перших уроків пошуку цуценяти."),
+    "x_month": ("Місяць харчування", "Місяць якісного корму для робочої собаки, яка навчається."),
+    "x_vacc": ("Щеплення для цуценяти", "Повний комплект щеплень і ветеринарний огляд для одного цуценяти."),
+    "x_train": ("День польового тренування", "Повний день тренування в полі для команди «собака + кінолог»."),
+    "x_vest": ("Прототип розумного жилета", "Деталі для одного прототипу жилета, через який дрон подає собаці сигнал зупинитися."),
+    "x_puppy": ("Майбутнє цуценя-міношукач", "Цуценя робочої лінії, яке почне навчання у Фінляндії, щоб знаходити міни в Україні."),
+    "c_support": ("Прихильник", "Два дні польових тренувань. Ваш логотип на нашій сторінці партнерів і готова різдвяна e-листівка з вашим логотипом для ваших клієнтів."),
+    "c_partner": ("Партнер", "Майбутнє цуценя-міношукач, якому ви дасте ім'я разом зі своєю командою, усе з пакета «Прихильник» і фотозвіти про успіхи цуценяти."),
+    "c_lead": ("Головний партнер", "Цуценя, а також корм і щеплення для нашої першої групи собак, подяка в соцмережах і коротке відео для ваших працівників."),
+  },
+  how_h="Як це працює",
+  steps=["Оберіть подарунок і заповніть форму.",
+         "Рахунок ви отримаєте одразу — на екрані та на пошту. Оплатіть переказом на наш рахунок Holvi (IBAN, референс, QR-код) або криптовалютою.",
+         "Коли оплата надійде, протягом одного робочого дня ми надішлемо персональну різдвяну e-листівку вам або одразу тому, кому ви даруєте."],
+  deadline="Щоб e-листівка встигла до Святвечора, замовте й оплатіть до 22 грудня; до Різдва 7 січня — до 5 січня.",
+  f_gift="Подарунок", f_qty="Кількість", f_name="Ваше ім'я", f_email="Email", f_phone="Телефон або WhatsApp (необов'язково)",
+  f_rec="Кому подарунок? (ім'я на e-листівці, необов'язково)", f_greet="Привітання для e-листівки (необов'язково)",
+  f_pay="Спосіб оплати", pay_bank="Банківський переказ (SEPA)",
+  f_consent="Я погоджуюся, що Sydän Ukrainalle ry використає мої дані, щоб надіслати рахунок і e-листівку.",
+  f_submit="Отримати рахунок", total="Разом",
+  after_pay="Після надходження оплати ми надішлемо e-листівку протягом одного робочого дня.",
+  comp_h="Для компаній: різдвяне привітання зі змістом",
+  comp_p="Замініть подарунки клієнтам і різдвяні листівки пакетом послуг нашої програми собак-міношукачів.",
+  comp_pick="Обрати цей пакет",
+  matching="Ви також можете подвоїти подарунки своїх працівників — внутрішнє оголошення ми підготуємо за вас.",
+  book="Записатися на 15-хвилинний дзвінок",
+  faq_h="Запитання",
+  faq=[("Це пожертва?", "Ні. Ви купуєте послугу в Sydän Ukrainalle ry: зазначену в рахунку позицію для нашої програми собак і персональну різдвяну e-листівку. Асоціація не є платником ПДВ, тому ціни без ПДВ."),
+       ("Коли прийде e-листівка?", "Протягом одного робочого дня після того, як оплата надійде на наш рахунок. SEPA-переказ зазвичай іде 1–2 банківські дні."),
+       ("Чи можна оплатити з-за кордону?", "Так: міжнародним переказом на наш IBAN або криптовалютою (Bitcoin, USDT, USDC, ETH, BNB). Оберіть спосіб у формі."),
+       ("На що підуть гроші?", "На корм, ветеринарію, навчання та спорядження собак на нашій навчальній базі біля Ійсалмі у Фінляндії. Собаки, яких готує GMAH, призначені для гуманітарного розмінування в Україні.")],
+  footer="Global Mine Action Hub — програма асоціації Sydän Ukrainalle ry, зареєстрованої неприбуткової організації у Фінляндії (Y-tunnus 3543515-1).",
+  privacy="Політика конфіденційності", privacy_url="/uk/privacy/",
+),
+}
+
+def money(lang, n):
+    s = f"{n:,}".replace(",", " " if lang != "en" else ",")
+    return f"€{s}" if lang == "en" else f"{s} €"
+
+e = html.escape
+tpl = (ROOT / "dog-handler/index.html").read_text()
+css_base = re.search(r"<style>(.*?)</style>", tpl, re.S).group(1)
+brand = re.search(r'(<a class="brand".*?</a>)', tpl, re.S).group(1)
+home_css = re.search(r"<style>(.*?)</style>", (ROOT / "index.html").read_text(), re.S).group(1)
+inv_css = "\n".join(l for l in home_css.splitlines() if re.match(r"\s*(\.need|\.invoice|\.inv-actions|\.codes|@media print)", l))
+CSS = css_base + inv_css + """
+.hero .wrap.split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media (max-width:920px){.hero .wrap.split{grid-template-columns:1fr}}
+.hero-img{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.hero-img img{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.facts div{border-top:2px solid var(--orange);padding-top:10px}
+.facts b{display:block;font-family:Spectral,serif;font-size:1.25rem}
+.facts span{font-size:.9rem;color:var(--muted)}
+.kicker{display:inline-block;font-weight:600;color:var(--orange);letter-spacing:.04em;text-transform:uppercase;font-size:.85rem;margin-bottom:10px}
+.backhome{color:var(--muted);text-decoration:none;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:28px}
+.need{scroll-margin-top:90px}
+.need.company .price{font-size:1.35rem}
+.steps-list{counter-reset:s;list-style:none;padding:0;margin:24px 0;display:grid;gap:14px;max-width:760px}
+.steps-list li{counter-increment:s;padding-left:46px;position:relative}
+.steps-list li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--on-green);display:grid;place-items:center;font-weight:600}
+.deadline{padding:14px 18px;border-left:3px solid var(--orange);background:var(--surface);border-radius:0 8px 8px 0;max-width:760px}
+form.order{display:grid;gap:14px;max-width:620px;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.total{font-weight:600;font-size:1.1rem}
+.total b{color:var(--orange)}
+.hp{position:absolute;left:-9999px}
+.faq dl{max-width:760px}.faq dt{font-weight:600;margin-top:18px}.faq dd{margin:6px 0 0;color:var(--muted)}
+@media (max-width:720px){.facts{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+"""
+
+def inv_i18n(lang):
+    s = (ROOT / HOMES[lang].lstrip("/") / "index.html").read_text()
+    return re.search(r'<script type="application/json" id="inv-i18n">(.*?)</script>', s, re.S).group(1)
+
+def card(lang, key, t, company=False):
+    title, text = t["items"][key]
+    anchor = ANCHORS[lang].get(key, key.split("_")[1])
+    return (f'<button type="button" class="need{" company" if company else ""}" id="{anchor}" data-key="{key}">'
+            f'<h3>{e(title)}</h3><span class="price">{money(lang, PRICES[key])}</span>'
+            f'<p>{e(text)}</p><span class="pick">{e(t["comp_pick"] if company else t["pick"])} →</span></button>')
+
+def page(lang):
+    t = T[lang]; s = SEC[lang]; url = SITE + URLS[lang]
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in URLS.items())
+    alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{URLS["en"]}">\n'
+    langs = "".join(f'<a href="{URLS[l]}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{n}</a>'
+                    for l, n in (("en", "EN"), ("uk", "УКР"), ("fi", "FI")))
+    offers = [{"@type": "Offer", "name": T[lang]["items"][k][0], "price": str(PRICES[k]), "priceCurrency": "EUR",
+               "url": f"{url}#{ANCHORS[lang].get(k, k.split('_')[1])}"} for k in GIFTS + COMPANY]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["og_title"], "description": t["desc"],
+          "url": url, "inLanguage": lang,
+          "publisher": {"@type": "NGO", "name": "Sydän Ukrainalle ry", "url": SITE + "/"},
+          "mainEntity": {"@type": "OfferCatalog", "name": t["gifts_h"], "itemListElement": offers}}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
+    opts = "".join(f'<option value="{k}">{e(t["items"][k][0])} — {money(lang, PRICES[k])}</option>' for k in GIFTS)
+    copts = "".join(f'<option value="{k}">{e(t["items"][k][0])} — {money(lang, PRICES[k])}</option>' for k in COMPANY)
+    comp_label = {"en": "For companies", "fi": "Yrityksille", "uk": "Для компаній"}[lang]
+    gifts_label = t["gifts_h"]
+    L = json.dumps({"prices": PRICES, "lang": lang, "total": t["total"], "after": t["after_pay"]}, ensure_ascii=False)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(t["seo_title"])}</title>
+<meta name="description" content="{e(t["desc"])}">
+<meta name="keywords" content="{e(t["keywords"])}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#35503A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Global Mine Action Hub">
+<meta property="og:title" content="{e(t["og_title"])}">
+<meta property="og:description" content="{e(t["desc"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/img/malinois-puppy-1200.webp">
+<meta property="og:locale" content="{LOCALE[lang]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
+{alts}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
+<style>{CSS}</style>
+<script src="/js/consent.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    {brand.replace('href="/"', f'href="{HOMES[lang]}"', 1)}
+    <nav class="langs" aria-label="Language" style="margin-left:auto">{langs}</nav>
+    <a class="btn" href="#{s["gifts"]}">{e(t["nav_btn"])}</a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap split">
+    <div>
+      <a class="backhome" href="{HOMES[lang]}">{e(t["home"])}</a><br><br>
+      <span class="kicker">{e(t["kicker"])}</span>
+      <h1>{e(t["h1"])}</h1>
+      <p class="lead">{e(t["lead"])}</p>
+      <div class="actions"><a class="btn" href="#{s["gifts"]}">{e(t["cta1"])}</a><a class="btn ghost" href="#{s["companies"]}">{e(t["cta2"])}</a></div>
+      <div class="facts">{"".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in t["facts"])}</div>
+    </div>
+    <div class="hero-img"><img src="/img/malinois-puppy-1200.webp" srcset="/img/malinois-puppy-640.webp 640w, /img/malinois-puppy-1200.webp 1200w" sizes="(max-width:920px) 100vw, 560px" width="1200" height="800" alt="{e(t["img_alt"])}"></div>
+  </div>
+</section>
+
+<section id="{s["gifts"]}">
+  <div class="wrap">
+    <h2>{e(t["gifts_h"])}</h2>
+    <p class="lead">{e(t["gifts_p"])}</p>
+    <div class="grid">{"".join(card(lang, k, t) for k in GIFTS)}</div>
+  </div>
+</section>
+
+<section id="{s["how"]}">
+  <div class="wrap">
+    <h2>{e(t["how_h"])}</h2>
+    <ol class="steps-list">{"".join(f"<li>{e(x)}</li>" for x in t["steps"])}</ol>
+    <p class="deadline">{e(t["deadline"])}</p>
+    <form class="order" id="order" novalidate>
+      <div class="row2">
+        <label>{e(t["f_gift"])}<select id="o-type"><optgroup label="{e(gifts_label)}">{opts}</optgroup><optgroup label="{e(comp_label)}">{copts}</optgroup></select></label>
+        <label id="o-qty-row">{e(t["f_qty"])}<input id="o-qty" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+      </div>
+      <p class="total">{e(t["total"])}: <b id="o-total"></b></p>
+      <label>{e(t["f_name"])}<input id="o-name" autocomplete="name" required></label>
+      <label>{e(t["f_email"])}<input id="o-email" type="email" autocomplete="email" required></label>
+      <label>{e(t["f_phone"])}<input id="o-phone" type="tel" autocomplete="tel"></label>
+      <label>{e(t["f_rec"])}<input id="o-rec" maxlength="100"></label>
+      <label>{e(t["f_greet"])}<textarea id="o-greet" maxlength="300"></textarea></label>
+      <label>{e(t["f_pay"])}<select id="o-pay"><option value="bank">{e(t["pay_bank"])}</option><option value="btc">Bitcoin</option><option value="evm">USDT / USDC / ETH / BNB</option></select></label>
+      <label class="check"><input type="checkbox" id="o-consent"> {e(t["f_consent"])}</label>
+      <input class="hp" id="o-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">{e(t["f_submit"])}</button>
+      <p class="form-note" id="o-note" role="status"></p>
+    </form>
+    <div class="invoice" id="invoice" hidden></div>
+  </div>
+</section>
+
+<section id="{s["companies"]}">
+  <div class="wrap">
+    <h2>{e(t["comp_h"])}</h2>
+    <p class="lead">{e(t["comp_p"])}</p>
+    <div class="grid">{"".join(card(lang, k, t, True) for k in COMPANY)}</div>
+    <p style="margin-top:24px">{e(t["matching"])}</p>
+    <p><a class="btn ghost" href="{CALENDLY}" target="_blank" rel="noopener">{e(t["book"])}</a></p>
+  </div>
+</section>
+
+<section id="{s["faq"]}" class="faq">
+  <div class="wrap">
+    <h2>{e(t["faq_h"])}</h2>
+    <dl>{"".join(f"<dt>{e(q)}</dt><dd>{e(a)}</dd>" for q, a in t["faq"])}</dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>{e(t["footer"])}</p>
+    <p><a href="mailto:info@sydanukrainalle.org">info@sydanukrainalle.org</a> &nbsp; <a href="{HOMES[lang]}">sydanukrainalle.org</a> &nbsp; <a href="{t["privacy_url"]}">{e(t["privacy"])}</a></p>
+  </div>
+</footer>
+
+<script type="application/json" id="inv-i18n">{inv_i18n(lang)}</script>
+<script type="application/json" id="xm-i18n">{L}</script>
+<script src="/js/qrcode.js" defer></script><script src="/js/barcode128.min.js" defer></script>
+<script src="/js/christmas.js" defer></script>
+</body>
+</html>
+"""
+
+for lang in URLS:
+    out = ROOT / URLS[lang].strip("/") / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page(lang))
+    t = T[lang]
+    if len(t["seo_title"]) > 65: print("WARNING title", lang, len(t["seo_title"]))
+    if not 70 <= len(t["desc"]) <= 160: print("WARNING desc", lang, len(t["desc"]))
+    print("wrote", out.relative_to(ROOT.parent))

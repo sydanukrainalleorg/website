@@ -15,6 +15,21 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/"/>
   </url>
+  <url><loc>https://sydanukrainalle.org/christmas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/rizdvo/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/joulu/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/rizdvo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/rizdvo/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/joulu/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/joulu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/christmas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/rizdvo/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/joulu/"/>
+  </url>
   <url><loc>https://sydanukrainalle.org/dog-handler/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/dog-handler/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/kinolog/"/>
