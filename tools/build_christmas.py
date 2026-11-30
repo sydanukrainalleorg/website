@@ -50,7 +50,7 @@ T = {
   lead="Buy a gift service from our mine detection dog programme — from a day of food for €5 to a future mine detection puppy. We send a personal Christmas e-card to you or to the person you are giving it to.",
   cta1="Choose a gift", cta2="For companies",
   facts=[("From €5", "a day of food for a working dog"), ("1 working day", "e-card after your payment arrives"), ("Registered association", "Sydän Ukrainalle ry, Finland, Y-tunnus 3543515-1")],
-  img_alt="Malinois puppy in training",
+  img_alt="Malinois puppy in a basket with a red bow under a Christmas tree in the snow",
   gifts_h="Choose a gift", gifts_p="Every gift is a concrete thing in our dog programme. Prices include no VAT.",
   pick="Choose this gift",
   items={
@@ -106,7 +106,7 @@ T = {
   lead="Osta lahjapalvelu miinakoiraohjelmastamme – päivän ruoista 5 eurolla tulevaan miinakoiranpentuun. Lähetämme henkilökohtaisen e-joulukortin sinulle tai lahjan saajalle.",
   cta1="Valitse lahja", cta2="Yrityksille",
   facts=[("Alkaen 5 €", "päivän ruoat työkoiralle"), ("1 arkipäivä", "e-kortti maksusi saavuttua"), ("Rekisteröity yhdistys", "Sydän Ukrainalle ry, Y-tunnus 3543515-1")],
-  img_alt="Malinois-pentu koulutuksessa",
+  img_alt="Malinois-pentu korissa punaisen rusetin kanssa joulukuusen alla lumessa",
   gifts_h="Valitse lahja", gifts_p="Jokainen lahja on konkreettinen asia koiraohjelmassamme. Hinnoissa ei ole arvonlisäveroa.",
   pick="Valitse tämä lahja",
   items={
@@ -162,7 +162,7 @@ T = {
   lead="Придбайте подарунок-послугу нашої програми собак-міношукачів — від дня харчування за 5 € до майбутнього цуценяти-міношукача. Ми надішлемо персональну різдвяну e-листівку вам або тому, кому ви даруєте.",
   cta1="Обрати подарунок", cta2="Для компаній",
   facts=[("Від 5 €", "день харчування робочої собаки"), ("1 робочий день", "e-листівка після надходження оплати"), ("Зареєстрована асоціація", "Sydän Ukrainalle ry, Фінляндія, Y-tunnus 3543515-1")],
-  img_alt="Цуценя малінуа на тренуванні",
+  img_alt="Цуценя малінуа в кошику з червоним бантом під ялинкою на снігу",
   gifts_h="Оберіть подарунок", gifts_p="Кожен подарунок — конкретна річ у нашій програмі собак. Ціни без ПДВ.",
   pick="Обрати цей подарунок",
   items={
@@ -342,7 +342,7 @@ def page(lang):
 <meta property="og:title" content="{e(t["og_title"])}">
 <meta property="og:description" content="{e(t["desc"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/img/malinois-puppy-1200.webp">
+<meta property="og:image" content="{SITE}/img/christmas-malinois-puppy-1200.webp">
 <meta property="og:locale" content="{LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
@@ -376,7 +376,7 @@ def page(lang):
       <p class="countdown" id="countdown" hidden>{STAR}<span></span></p>
       <div class="facts">{"".join(f"<div><b>{e(a)}</b><span>{e(b)}</span></div>" for a, b in t["facts"])}</div>
     </div>
-    <div class="hero-img"><div class="photo-gift">{BOW}<img src="/img/malinois-puppy-1200.webp" srcset="/img/malinois-puppy-640.webp 640w, /img/malinois-puppy-1200.webp 1200w" sizes="(max-width:920px) 100vw, 560px" width="1200" height="800" alt="{e(t["img_alt"])}"><span class="tag">{e(t["greet"])}</span></div></div>
+    <div class="hero-img"><div class="photo-gift">{BOW}<img src="/img/christmas-malinois-puppy-1200.webp" srcset="/img/christmas-malinois-puppy-640.webp 640w, /img/christmas-malinois-puppy-1200.webp 1200w" sizes="(max-width:920px) 100vw, 560px" width="1200" height="800" alt="{e(t["img_alt"])}"><span class="tag">{e(t["greet"])}</span></div></div>
   </div>
 </section>
 
