@@ -19,6 +19,18 @@ The owner's goal: maximum visibility of the organisation in search engines. Appl
 10. **Publish**: commit, push to `main`, then check the live URLs. After publishing, ask Google to index the new URLs in Search Console (URL inspection → Request indexing) and submit them in Bing Webmaster Tools (URL Submission, 100 URLs/day) — both on account alxx.roi@gmail.com, via the browser.
 11. **Give the owner a full Russian translation** of every published text (he does not read Finnish and reads little English).
 
+## Payments (Stripe → Holvi) — keep all three flows working
+Online payment (card, Apple Pay, Google Pay, PayPal via Stripe Checkout) is the **first, default** option in every payment form; bank transfer (Holvi invoice/reference) and crypto stay as the second option.
+- Christmas gifts (`/christmas/`, `/fi/joulu/`, `/uk/rizdvo/`): one-off payment, `/api/notify` method `card` → `startCheckout` → e-card sent automatically.
+- "Support our work" (`#support` on the three home pages): one-off payment, same endpoint, cancel returns to `#support`.
+- Supporting membership (`#membership`): `/api/member` method `card` → `startMemberCheckout` → **Stripe subscription** (monthly/yearly). Members leave by email; the admin cancels in Stripe → Subscriptions.
+- Code: `src/stripe.js` (checkout, `/api/paid` thank-you pages, webhook `/api/stripe`), `src/worker.js` (`NEEDS`, `TIERS`, handlers). Payment methods are switched on only in Stripe → Settings → Payment methods, never listed in code. `STRIPE_SECRET_KEY` lives only in Cloudflare secrets.
+- Webhook events: checkout.session.completed, checkout.session.async_payment_succeeded, invoice.paid, invoice.payment_failed, customer.subscription.deleted. After changing the list or the key, open https://sydanukrainalle.org/api/stripe/setup once.
+- Every payment/renewal/failure/cancellation sends a Telegram message to the team (Russian).
+- Price change = `NEEDS`/`TIERS` in worker.js **and** the card texts and `<select>` options on all three home pages.
+- Support-need cards use `.need[data-key]`, membership cards `.need.tier[data-tier]` — never select plain `.need` in one form's script (that bug hid the payment methods until 03.12.2026).
+- After any payment change: create a live checkout session for each flow and open it to confirm the methods shown. Full notes for the owner: project doc `claude/GMAH-аккаунты-и-доступы.md`.
+
 ## Site-wide SEO that must stay in place
 - Home pages carry NGO + WebSite structured data between `<!-- org-ld:start -->` and `<!-- org-ld:end -->` (name, legal name, Y-tunnus, address, contacts, social profiles in `sameAs`). Keep it in sync with real contacts and social accounts.
 - Each page: one `<h1>`, unique `<title>` and meta description, canonical URL, hreflang EN/FI/UK + x-default, Open Graph tags.
