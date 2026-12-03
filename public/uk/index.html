@@ -712,19 +712,19 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
       <div>
         <p class="partner-box"><strong>Компаніям:</strong> партнерські пакети з вашим логотипом на формі кінологів і шлейках собак, на сайті та в соцмережах. Також дуже вітаємо допомогу продукцією та послугами (корм, ветеринарія, спорядження).</p>
         <h3>Як це працює</h3>
-        <ol class="steps"><li>Натисніть на потребу, яку хочете підтримати.</li><li>Оберіть банківський переказ або криптовалюту й одразу отримайте рахунок: на екрані та на пошту.</li><li>Сплатіть рахунок. Ми вкажемо вас на сайті й розповімо, чого досягла ваша підтримка.</li></ol>
+        <ol class="steps"><li>Натисніть на потребу, яку хочете підтримати.</li><li>Оплатіть одразу онлайн карткою, Apple Pay, Google Pay або PayPal. Або оберіть банківський переказ чи криптовалюту й одразу отримайте рахунок: на екрані та на пошту.</li><li>Після оплати ми вкажемо вас на сайті й розповімо, чого досягла ваша підтримка.</li></ol>
         <p class="legal">Sydän Ukrainalle ry — зареєстрована неприбуткова асоціація у Фінляндії (Y-tunnus 3543515-1).</p>
       </div>
       <div>
       <form class="callback" id="notify" novalidate>
         <div><label for="nt-type">Хочу підтримати</label><select id="nt-type"><option value="puppy">Цуценя малінуа (€2 500)</option><option value="scent">Набір для навчання на запах (€650)</option><option value="food">Корм для собаки (€420)</option><option value="vet">Ветеринарний догляд (€400)</option><option value="equip">Спорядження для собаки (€300)</option><option value="uniform">Форма для кінолога (€400)</option><option value="training">Навчання кінолога (€3 000)</option><option value="sim">Тренажер першої допомоги</option><option value="partner">Партнерство компанії</option><option value="inkind">Продукція або послуги</option></select></div>
-        <div id="nt-pay-row"><label for="nt-pay">Спосіб оплати</label><select id="nt-pay"><option value="bank">Банківський переказ (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
+        <div id="nt-pay-row"><label for="nt-pay">Спосіб оплати</label><select id="nt-pay"><option value="card">Картка, Apple Pay, Google Pay, PayPal</option><option value="bank">Банківський переказ (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
         <div><label for="nt-name">Ім’я</label><input id="nt-name" autocomplete="name" required></div>
         <div><label for="nt-email">Email</label><input id="nt-email" type="email" autocomplete="email" required></div>
         <div><label for="nt-phone">Телефон або WhatsApp (необов’язково)</label><input id="nt-phone" type="tel" autocomplete="tel"></div>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="nt-website">Website</label><input id="nt-website" tabindex="-1" autocomplete="off"></div>
         <label class="check"><input type="checkbox" id="nt-consent" required> <span>Я погоджуюся, що Sydän Ukrainalle ry збереже мої контакти, щоб надіслати рахунок і відповісти на запит. <a href="/uk/privacy/">Політика конфіденційності</a></span></label>
-        <button class="btn" type="submit">Отримати рахунок</button>
+        <button class="btn" type="submit" data-inv="Отримати рахунок" data-card="Оплатити онлайн">Оплатити онлайн</button>
         <p class="form-note" id="nt-note" aria-live="polite"></p>
       </form>
       <div class="invoice" id="invoice" hidden aria-live="polite"></div>
@@ -745,20 +745,20 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
       <div>
         <div class="about-box"><h3>Що означає підтримуюче членство</h3><p>Ви стаєте підтримуючим членом Sydän Ukrainalle ry — неприбуткової асоціації, зареєстрованої у Фінляндії. Підтримуючі члени не голосують і не беруть участі в управлінні асоціацією. Ви отримуєте новини про нашу роботу і можете бути присутніми на наших зборах. Вийти можна будь-коли одним листом.</p></div>
         <h3>Як це працює</h3>
-        <ol class="steps"><li>Оберіть рівень і заповніть форму.</li><li>Ви одразу отримуєте свій персональний референс і реквізити: на екрані та на пошту.</li><li>Налаштуйте в банку регулярний платіж із цим референсом. Це займає дві хвилини, і зупинити його можна будь-коли.</li><li>Правління підтверджує ваше членство, і ми надсилаємо вам вітального листа.</li></ol>
+        <ol class="steps"><li>Оберіть рівень і заповніть форму.</li><li>Оплатіть онлайн карткою, Apple Pay, Google Pay або PayPal: далі внесок списуватиметься автоматично щомісяця або раз на рік. Або оберіть банківський переказ чи криптовалюту й одразу отримайте свій референс і реквізити.</li><li>Для банківського переказу: налаштуйте в банку регулярний платіж із цим референсом. Це займає дві хвилини, і зупинити його можна будь-коли.</li><li>Правління підтверджує ваше членство, і ми надсилаємо вам вітального листа.</li></ol>
         <p class="legal">Sydän Ukrainalle ry — зареєстрована неприбуткова асоціація у Фінляндії (Y-tunnus 3543515-1). Без ПДВ: асоціація не є платником ПДВ.</p>
       </div>
       <div>
       <form class="callback" id="member-form" novalidate>
         <div><label for="mb-tier">Рівень членства</label><select id="mb-tier"><option value="basic">Підтримуючий член — €5 / міс</option><option value="supporter">Прихильник — €10 / міс</option><option value="godparent">Хрещений собаки — €25 / міс</option><option value="company">Компанія-член — €50 / міс</option></select></div>
         <div><label for="mb-period">Періодичність оплати</label><select id="mb-period"><option value="m">Щомісяця</option><option value="y">Раз на рік (12 × місячний внесок)</option></select></div>
-        <div><label for="mb-pay">Спосіб оплати</label><select id="mb-pay"><option value="bank">Банківський переказ (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
+        <div><label for="mb-pay">Спосіб оплати</label><select id="mb-pay"><option value="card">Картка, Apple Pay, Google Pay, PayPal</option><option value="bank">Банківський переказ (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
         <div><label for="mb-name">Ім’я або назва компанії</label><input id="mb-name" autocomplete="name" required></div>
         <div><label for="mb-email">Електронна пошта</label><input id="mb-email" type="email" autocomplete="email" required></div>
         <div><label for="mb-phone">Телефон або WhatsApp (необов’язково)</label><input id="mb-phone" type="tel" autocomplete="tel"></div>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="mb-website">Website</label><input id="mb-website" tabindex="-1" autocomplete="off"></div>
         <label class="check"><input type="checkbox" id="mb-consent" required> <span>Я погоджуюся, що Sydän Ukrainalle ry зберігатиме мої дані в реєстрі членів для обслуговування мого членства. <a href="/uk/privacy/">Політика конфіденційності</a></span></label>
-        <button class="btn" type="submit">Стати членом</button>
+        <button class="btn" type="submit" data-inv="Стати членом" data-card="Оплатити і вступити">Оплатити і вступити</button>
         <p class="form-note" id="mb-note" aria-live="polite"></p>
       </form>
       <div class="invoice" id="member-result" hidden aria-live="polite"></div>
@@ -1018,10 +1018,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
   var note=document.getElementById('nt-note'), btn=f.querySelector('button[type="submit"]');
   var sel=document.getElementById('nt-type'), payRow=document.getElementById('nt-pay-row');
   var PRICED={puppy:1,scent:1,food:1,vet:1,equip:1,uniform:1,training:1};
-  function syncPay(){payRow.style.display=PRICED[sel.value]?'':'none'}
+  var payEl=document.getElementById('nt-pay'), sbtn=document.querySelector('#notify button[type="submit"]');
+  function syncPay(){payRow.style.display=PRICED[sel.value]?'':'none';sbtn.textContent=(PRICED[sel.value]&&payEl.value==='card')?sbtn.dataset.card:sbtn.dataset.inv}
+  payEl.addEventListener('change',syncPay);
   sel.addEventListener('change',function(){syncPay();markCard()});
-  function markCard(){document.querySelectorAll('.need').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)})}
-  document.querySelectorAll('.need').forEach(function(c){c.addEventListener('click',function(){
+  function markCard(){document.querySelectorAll('.need[data-key]').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)})}
+  document.querySelectorAll('.need[data-key]').forEach(function(c){c.addEventListener('click',function(){
     sel.value=c.dataset.key;syncPay();markCard();
     f.scrollIntoView({behavior:'smooth',block:'start'});
     setTimeout(function(){document.getElementById('nt-name').focus({preventScroll:true})},450);
@@ -1099,6 +1101,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
     fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       name:name,email:email,type:sel.value,method:document.getElementById('nt-pay').value,phone:document.getElementById('nt-phone').value,consent:true,lang:document.documentElement.lang,website:document.getElementById('nt-website').value
     })}).then(function(r){return r.json().catch(function(){return {ok:false}})}).then(function(d){
+      if(d&&d.ok&&d.checkout){window.gmahConv&&gmahConv('sponsor_card');location.href=d.checkout;return}
       if(d&&d.ok&&d.invoice){note.textContent='';render(d.invoice,d.pay,d.mailed,name,email)}
       else if(d&&d.ok){note.className='form-note ok';note.textContent=T.noinv;f.reset();syncPay();markCard()}
       else{note.className='form-note err';note.textContent=T.e_gen}
@@ -1115,6 +1118,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
   var sel=document.getElementById('mb-tier');
   function mark(){document.querySelectorAll('.need.tier').forEach(function(c){c.classList.toggle('is-selected',c.dataset.tier===sel.value)})}
   sel.addEventListener('change',mark);
+  var mpay=document.getElementById('mb-pay');function mlabel(){btn.textContent=mpay.value==='card'?btn.dataset.card:btn.dataset.inv}mpay.addEventListener('change',mlabel);
   document.querySelectorAll('.need.tier').forEach(function(c){c.addEventListener('click',function(){
     sel.value=c.dataset.tier;mark();f.scrollIntoView({behavior:'smooth',block:'start'});
     setTimeout(function(){document.getElementById('mb-name').focus({preventScroll:true})},450);
@@ -1154,7 +1158,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
     box.appendChild(el('p','small',mailed?T.mailed:T.notmailed));
     var act=el('div','inv-actions');
     var pr=el('button','primary',T.print);pr.type='button';pr.onclick=function(){window.print()};act.appendChild(pr);
-    var back=el('button',null,T.again);back.type='button';back.onclick=function(){box.hidden=true;f.hidden=false;f.reset();mark();note.textContent=''};act.appendChild(back);
+    var back=el('button',null,T.again);back.type='button';back.onclick=function(){box.hidden=true;f.hidden=false;f.reset();mark();mlabel();note.textContent=''};act.appendChild(back);
     box.appendChild(act);
     f.hidden=true;box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -1170,6 +1174,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
     fetch('/api/member',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       tier:sel.value,period:v('mb-period'),method:v('mb-pay'),name:name,email:email,phone:v('mb-phone'),consent:true,lang:document.documentElement.lang,website:v('mb-website')
     })}).then(function(r){return r.json().catch(function(){return {ok:false}})}).then(function(d){
+      if(d&&d.ok&&d.checkout){window.gmahConv&&gmahConv('member_card');location.href=d.checkout;return}
       if(d&&d.ok&&d.member){window.gmahConv&&gmahConv('member');note.textContent='';render(d.member,d.pay,d.mailed,name,email)}
       else{note.className='form-note err';note.textContent=T.e_gen}
     }).catch(function(){note.className='form-note err';note.textContent=T.e_net})

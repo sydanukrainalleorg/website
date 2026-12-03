@@ -11,7 +11,7 @@ import { SYSTEM_PROMPT } from "./knowledge.js";
 import qrcode from "./qrcode.js";
 import { invoicePdf } from "./invoice-pdf.js";
 import { ecardButton, handleEcard } from "./ecard.js";
-import { startCheckout, handlePaid, handleStripeWebhook, handleStripeSetup } from "./stripe.js";
+import { startCheckout, startMemberCheckout, handlePaid, handleStripeWebhook, handleStripeSetup } from "./stripe.js";
 
 const CLAUDE_MODEL = "claude-haiku-5-5";
 const WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -189,7 +189,7 @@ const NEEDS = {
   c_partner: { gift: true, company: true, ru: "Компании: пакет «Партнёр» (именной щенок)", en: "Company Christmas package: Partner (a named puppy)", uk: "Різдвяний пакет для компаній: Партнер (іменне цуценя)", fi: "Yrityksen joulupaketti: Kumppani (nimetty pentu)", eur: 2500 },
   c_lead:    { gift: true, company: true, ru: "Компании: пакет «Главный партнёр»", en: "Company Christmas package: Lead partner", uk: "Різдвяний пакет для компаній: Головний партнер", fi: "Yrityksen joulupaketti: Pääkumppani", eur: 5000 },
 };
-const METHODS = { bank: "Банковский перевод", btc: "Bitcoin", evm: "USDT / USDC / ETH / BNB", card: "Карта (Stripe)" };
+const METHODS = { bank: "Банковский перевод", btc: "Bitcoin", evm: "USDT / USDC / ETH / BNB", card: "Карта / PayPal (Stripe)" };
 const PAY = {
   payee: "Sydän Ukrainalle ry", businessId: "3543515-1",
   address: "Längelmäentie 10 B 7, 35400 Längelmäki, Finland", email: "info@sydanukrainalle.org",
@@ -406,6 +406,16 @@ async function handleMember(request, env) {
     tier: clean(data.tier, 20), label: tier[lang] || tier.en,
     eur: tier.eur, period, amount: period === "y" ? tier.eur * 12 : tier.eur, method,
   };
+
+  if (method === "card") { // pay online: monthly / yearly Stripe subscription; the Telegram message follows the first payment (src/stripe.js)
+    try {
+      const r = await startMemberCheckout(env, { tier: m.tier, tierEn: tier.en, label: m.label, period, amount: m.amount, lang, no: m.no, name, email, phone, country: request.cf?.country || "—" });
+      return json(r, r.ok ? 200 : 503);
+    } catch (e) {
+      console.log("member checkout failed", e?.message || e);
+      return json({ ok: false, error: "checkout_failed" }, 502);
+    }
+  }
 
   let mailed = false;
   try { mailed = await emailMember(env, email, name, lang, m); } catch { mailed = false; }

@@ -714,19 +714,19 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
       <div>
         <p class="partner-box"><strong>Companies:</strong> partnership packages with your logo on handler uniforms and dog harnesses, on our website and social media. Products and services (food, vet care, equipment) are also very welcome.</p>
         <h3>How it works</h3>
-        <ol class="steps"><li>Click the need you want to sponsor.</li><li>Choose bank transfer or cryptocurrency and get your invoice right away: on screen and by email.</li><li>Pay the invoice. You are named on our website and receive updates on what your support achieved.</li></ol>
+        <ol class="steps"><li>Click the need you want to sponsor.</li><li>Pay online right away by card, Apple Pay, Google Pay or PayPal. Or choose bank transfer or cryptocurrency and get your invoice at once: on screen and by email.</li><li>Once paid, you are named on our website and receive updates on what your support achieved.</li></ol>
         <p class="legal">Sydän Ukrainalle ry is a registered non-profit association in Finland (business ID 3543515-1).</p>
       </div>
       <div>
       <form class="callback" id="notify" novalidate>
         <div><label for="nt-type">I would like to sponsor</label><select id="nt-type"><option value="puppy">Malinois puppy (€2,500)</option><option value="scent">Scent training kit (€650)</option><option value="food">Food for one dog (€420)</option><option value="vet">Vet care for one dog (€400)</option><option value="equip">Equipment for one dog (€300)</option><option value="uniform">Handler uniform (€400)</option><option value="training">Handler training (€3,000)</option><option value="sim">K9 first-aid simulator</option><option value="partner">Company partnership</option><option value="inkind">Products or services</option></select></div>
-        <div id="nt-pay-row"><label for="nt-pay">Payment method</label><select id="nt-pay"><option value="bank">Bank transfer (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
+        <div id="nt-pay-row"><label for="nt-pay">Payment method</label><select id="nt-pay"><option value="card">Card, Apple Pay, Google Pay, PayPal</option><option value="bank">Bank transfer (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
         <div><label for="nt-name">Name</label><input id="nt-name" autocomplete="name" required></div>
         <div><label for="nt-email">Email</label><input id="nt-email" type="email" autocomplete="email" required></div>
         <div><label for="nt-phone">Phone or WhatsApp (optional)</label><input id="nt-phone" type="tel" autocomplete="tel"></div>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="nt-website">Website</label><input id="nt-website" tabindex="-1" autocomplete="off"></div>
         <label class="check"><input type="checkbox" id="nt-consent" required> <span>I agree that Sydän Ukrainalle ry may store my contact details to send the invoice and reply to my request. <a href="/privacy/">Privacy policy</a></span></label>
-        <button class="btn" type="submit">Get invoice</button>
+        <button class="btn" type="submit" data-inv="Get invoice" data-card="Pay online">Pay online</button>
         <p class="form-note" id="nt-note" aria-live="polite"></p>
       </form>
       <div class="invoice" id="invoice" hidden aria-live="polite"></div>
@@ -747,20 +747,20 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
       <div>
         <div class="about-box"><h3>What supporting membership means</h3><p>You become a supporting member of Sydän Ukrainalle ry, a registered non-profit association in Finland. Supporting members do not vote and do not take part in running the association. You receive news about our work and are welcome at our meetings. You can leave at any time with one email.</p></div>
         <h3>How it works</h3>
-        <ol class="steps"><li>Choose a level and fill in the form.</li><li>You get your personal reference number and payment details right away: on screen and by email.</li><li>Set up a recurring payment (standing order) in your bank with this reference. It takes two minutes, and you can stop it at any time.</li><li>The board confirms your membership and we send you a welcome email.</li></ol>
+        <ol class="steps"><li>Choose a level and fill in the form.</li><li>Pay online by card, Apple Pay, Google Pay or PayPal: the fee is then charged automatically every month or year. Or choose bank transfer or cryptocurrency and get your personal reference number and payment details right away.</li><li>For bank transfer: set up a recurring payment (standing order) in your bank with this reference. It takes two minutes, and you can stop it at any time.</li><li>The board confirms your membership and we send you a welcome email.</li></ol>
         <p class="legal">Sydän Ukrainalle ry is a registered non-profit association in Finland (business ID 3543515-1). No VAT: the association is not VAT-registered.</p>
       </div>
       <div>
       <form class="callback" id="member-form" novalidate>
         <div><label for="mb-tier">Membership level</label><select id="mb-tier"><option value="basic">Supporting member — €5 / month</option><option value="supporter">Supporter — €10 / month</option><option value="godparent">Dog’s godparent — €25 / month</option><option value="company">Company member — €50 / month</option></select></div>
         <div><label for="mb-period">Payment interval</label><select id="mb-period"><option value="m">Monthly</option><option value="y">Yearly (12 × monthly fee)</option></select></div>
-        <div><label for="mb-pay">Payment method</label><select id="mb-pay"><option value="bank">Bank transfer (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
+        <div><label for="mb-pay">Payment method</label><select id="mb-pay"><option value="card">Card, Apple Pay, Google Pay, PayPal</option><option value="bank">Bank transfer (EUR)</option><option value="btc">Bitcoin (BTC)</option><option value="evm">USDT / USDC / ETH / BNB</option></select></div>
         <div><label for="mb-name">Name or company</label><input id="mb-name" autocomplete="name" required></div>
         <div><label for="mb-email">Email</label><input id="mb-email" type="email" autocomplete="email" required></div>
         <div><label for="mb-phone">Phone or WhatsApp (optional)</label><input id="mb-phone" type="tel" autocomplete="tel"></div>
         <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="mb-website">Website</label><input id="mb-website" tabindex="-1" autocomplete="off"></div>
         <label class="check"><input type="checkbox" id="mb-consent" required> <span>I agree that Sydän Ukrainalle ry may keep my details in its member register to manage my membership. <a href="/privacy/">Privacy policy</a></span></label>
-        <button class="btn" type="submit">Become a member</button>
+        <button class="btn" type="submit" data-inv="Become a member" data-card="Pay online and join">Pay online and join</button>
         <p class="form-note" id="mb-note" aria-live="polite"></p>
       </form>
       <div class="invoice" id="member-result" hidden aria-live="polite"></div>
@@ -1020,10 +1020,12 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
   var note=document.getElementById('nt-note'), btn=f.querySelector('button[type="submit"]');
   var sel=document.getElementById('nt-type'), payRow=document.getElementById('nt-pay-row');
   var PRICED={puppy:1,scent:1,food:1,vet:1,equip:1,uniform:1,training:1};
-  function syncPay(){payRow.style.display=PRICED[sel.value]?'':'none'}
+  var payEl=document.getElementById('nt-pay'), sbtn=document.querySelector('#notify button[type="submit"]');
+  function syncPay(){payRow.style.display=PRICED[sel.value]?'':'none';sbtn.textContent=(PRICED[sel.value]&&payEl.value==='card')?sbtn.dataset.card:sbtn.dataset.inv}
+  payEl.addEventListener('change',syncPay);
   sel.addEventListener('change',function(){syncPay();markCard()});
-  function markCard(){document.querySelectorAll('.need').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)})}
-  document.querySelectorAll('.need').forEach(function(c){c.addEventListener('click',function(){
+  function markCard(){document.querySelectorAll('.need[data-key]').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)})}
+  document.querySelectorAll('.need[data-key]').forEach(function(c){c.addEventListener('click',function(){
     sel.value=c.dataset.key;syncPay();markCard();
     f.scrollIntoView({behavior:'smooth',block:'start'});
     setTimeout(function(){document.getElementById('nt-name').focus({preventScroll:true})},450);
@@ -1101,6 +1103,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
     fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       name:name,email:email,type:sel.value,method:document.getElementById('nt-pay').value,phone:document.getElementById('nt-phone').value,consent:true,lang:document.documentElement.lang,website:document.getElementById('nt-website').value
     })}).then(function(r){return r.json().catch(function(){return {ok:false}})}).then(function(d){
+      if(d&&d.ok&&d.checkout){window.gmahConv&&gmahConv('sponsor_card');location.href=d.checkout;return}
       if(d&&d.ok&&d.invoice){note.textContent='';render(d.invoice,d.pay,d.mailed,name,email)}
       else if(d&&d.ok){note.className='form-note ok';note.textContent=T.noinv;f.reset();syncPay();markCard()}
       else{note.className='form-note err';note.textContent=T.e_gen}
@@ -1117,6 +1120,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
   var sel=document.getElementById('mb-tier');
   function mark(){document.querySelectorAll('.need.tier').forEach(function(c){c.classList.toggle('is-selected',c.dataset.tier===sel.value)})}
   sel.addEventListener('change',mark);
+  var mpay=document.getElementById('mb-pay');function mlabel(){btn.textContent=mpay.value==='card'?btn.dataset.card:btn.dataset.inv}mpay.addEventListener('change',mlabel);
   document.querySelectorAll('.need.tier').forEach(function(c){c.addEventListener('click',function(){
     sel.value=c.dataset.tier;mark();f.scrollIntoView({behavior:'smooth',block:'start'});
     setTimeout(function(){document.getElementById('mb-name').focus({preventScroll:true})},450);
@@ -1156,7 +1160,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
     box.appendChild(el('p','small',mailed?T.mailed:T.notmailed));
     var act=el('div','inv-actions');
     var pr=el('button','primary',T.print);pr.type='button';pr.onclick=function(){window.print()};act.appendChild(pr);
-    var back=el('button',null,T.again);back.type='button';back.onclick=function(){box.hidden=true;f.hidden=false;f.reset();mark();note.textContent=''};act.appendChild(back);
+    var back=el('button',null,T.again);back.type='button';back.onclick=function(){box.hidden=true;f.hidden=false;f.reset();mark();mlabel();note.textContent=''};act.appendChild(back);
     box.appendChild(act);
     f.hidden=true;box.hidden=false;box.scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -1172,6 +1176,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);f
     fetch('/api/member',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       tier:sel.value,period:v('mb-period'),method:v('mb-pay'),name:name,email:email,phone:v('mb-phone'),consent:true,lang:document.documentElement.lang,website:v('mb-website')
     })}).then(function(r){return r.json().catch(function(){return {ok:false}})}).then(function(d){
+      if(d&&d.ok&&d.checkout){window.gmahConv&&gmahConv('member_card');location.href=d.checkout;return}
       if(d&&d.ok&&d.member){window.gmahConv&&gmahConv('member');note.textContent='';render(d.member,d.pay,d.mailed,name,email)}
       else{note.className='form-note err';note.textContent=T.e_gen}
     }).catch(function(){note.className='form-note err';note.textContent=T.e_net})
