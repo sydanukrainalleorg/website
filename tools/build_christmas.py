@@ -8,6 +8,7 @@ QR code, virtual barcode), emails it as a PDF and notifies the team in Telegram.
 Run: python3 tools/build_christmas.py
 """
 import json, re, html
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
@@ -104,10 +105,11 @@ T = {
   f_consent="I agree that Sydän Ukrainalle ry uses my details to send the invoice and the card.",
   f_submit="Get the invoice", total="Total",
   after_pay="After your payment arrives, we send the card within 1 working day.",
-  comp_h="For companies: a Christmas greeting with meaning",
-  comp_p="Replace client gifts and Christmas cards with a service package from our mine detection dog programme.",
+  comp_h="For companies: Christmas cards for your clients and team",
+  comp_p="Instead of client gifts, send our Christmas cards to your clients, partners and staff — any design and value from the list above.",
   comp_pick="Choose this package",
-  matching="You can also match what your employees give — we prepare the internal announcement for you.",
+  matching="Send us the list of recipients and your greeting: we send every card for you and issue one invoice to your company.",
+  write="Write to us", subj="Christmas cards for our company",
   book="Book a 15-minute call",
   faq_h="Questions",
   faq=[("Is this a donation?", "No. You buy a Christmas e-card from Sydän Ukrainalle ry at the price shown. The money from the card goes to the dog programme item named under it. The association is not VAT-registered, so prices include no VAT."),
@@ -163,10 +165,11 @@ T = {
   f_consent="Hyväksyn, että Sydän Ukrainalle ry käyttää tietojani laskun ja kortin lähettämiseen.",
   f_submit="Hae lasku", total="Yhteensä",
   after_pay="Kun maksusi on saapunut, lähetämme kortin yhden arkipäivän kuluessa.",
-  comp_h="Yrityksille: joulutervehdys, jolla on merkitys",
-  comp_p="Korvaa asiakaslahjat ja joulukortit palvelupaketilla miinakoiraohjelmastamme.",
+  comp_h="Yrityksille: joulukortit asiakkaille ja henkilöstölle",
+  comp_p="Asiakaslahjojen sijaan lähetä joulukorttejamme asiakkaillesi, kumppaneillesi ja henkilöstöllesi – mikä tahansa yllä olevista kuvista ja hinnoista.",
   comp_pick="Valitse tämä paketti",
-  matching="Voitte myös tuplata henkilöstönne lahjat – valmistelemme sisäisen tiedotteen puolestanne.",
+  matching="Lähetä meille vastaanottajien lista ja tervehdyksesi: lähetämme jokaisen kortin puolestanne ja laskutamme yrityksenne yhdellä laskulla.",
+  write="Kirjoita meille", subj="Joulukortit yrityksellemme",
   book="Varaa 15 minuutin puhelu",
   faq_h="Kysymyksiä",
   faq=[("Onko tämä lahjoitus?", "Ei. Ostat Sydän Ukrainalle ry:ltä e-joulukortin ilmoitettuun hintaan. Kortin rahat käytetään sen alla mainittuun koiraohjelman kohteeseen. Yhdistys ei ole alv-rekisterissä, joten hinnoissa ei ole arvonlisäveroa."),
@@ -222,10 +225,11 @@ T = {
   f_consent="Я погоджуюся, що Sydän Ukrainalle ry використає мої дані, щоб надіслати рахунок і листівку.",
   f_submit="Отримати рахунок", total="Разом",
   after_pay="Після надходження оплати ми надішлемо листівку протягом одного робочого дня.",
-  comp_h="Для компаній: різдвяне привітання зі змістом",
-  comp_p="Замініть подарунки клієнтам і різдвяні листівки пакетом послуг нашої програми собак-міношукачів.",
+  comp_h="Для компаній: різдвяні листівки для клієнтів і команди",
+  comp_p="Замість подарунків клієнтам надішліть наші різдвяні листівки клієнтам, партнерам і працівникам — будь-який дизайн і ціну зі списку вище.",
   comp_pick="Обрати цей пакет",
-  matching="Ви також можете подвоїти подарунки своїх працівників — внутрішнє оголошення ми підготуємо за вас.",
+  matching="Надішліть нам список отримувачів і ваше привітання: ми розішлемо кожну листівку за вас і виставимо компанії один рахунок.",
+  write="Написати нам", subj="Різдвяні листівки для нашої компанії",
   book="Записатися на 15-хвилинний дзвінок",
   faq_h="Запитання",
   faq=[("Це пожертва?", "Ні. Ви купуєте в Sydän Ukrainalle ry різдвяну e-листівку за вказаною ціною. Кошти за листівку йдуть на позицію програми собак, зазначену під нею. Асоціація не є платником ПДВ, тому ціни без ПДВ."),
@@ -369,7 +373,7 @@ def page(lang):
     langs = "".join(f'<a href="{URLS[l]}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{n}</a>'
                     for l, n in (("en", "EN"), ("uk", "УКР"), ("fi", "FI")))
     offers = [{"@type": "Offer", "name": item_name(lang, k), "price": str(PRICES[k]), "priceCurrency": "EUR",
-               "url": f"{url}#{ANCHORS[lang].get(k, k.split('_')[1])}"} for k in GIFTS + COMPANY]
+               "url": f"{url}#{ANCHORS[lang].get(k, k.split('_')[1])}"} for k in GIFTS]
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["og_title"], "description": t["desc"],
           "url": url, "inLanguage": lang,
           "publisher": {"@type": "NGO", "name": "Sydän Ukrainalle ry", "url": SITE + "/"},
@@ -452,7 +456,7 @@ def page(lang):
     <p class="deadline">{e(t["deadline"])}</p>
     <form class="order" id="order" novalidate>
       <div class="row2">
-        <label>{e(t["f_gift"])}<select id="o-type"><optgroup label="{e(gifts_label)}">{opts}</optgroup><optgroup label="{e(comp_label)}">{copts}</optgroup></select></label>
+        <label>{e(t["f_gift"])}<select id="o-type">{opts}</select></label>
         <label id="o-qty-row" hidden>{e(t["f_qty"])}<input id="o-qty" type="number" min="1" max="1" value="1" inputmode="numeric"></label>
       </div>
       <p class="total">{e(t["total"])}: <b id="o-total"></b></p>
@@ -476,9 +480,8 @@ def page(lang):
   <div class="wrap">
     <h2 class="sec-title">{TREE}{e(t["comp_h"])}</h2>
     <p class="lead">{e(t["comp_p"])}</p>
-    <div class="grid">{"".join(card(lang, k, t, True) for k in COMPANY)}</div>
-    <p style="margin-top:24px">{e(t["matching"])}</p>
-    <p><a class="btn ghost" href="{CALENDLY}" target="_blank" rel="noopener">{e(t["book"])}</a></p>
+    <p style="margin-top:16px">{e(t["matching"])}</p>
+    <p class="actions"><a class="btn" href="mailto:info@sydanukrainalle.org?subject={quote(t["subj"])}">{e(t["write"])}</a> <a class="btn ghost" href="{CALENDLY}" target="_blank" rel="noopener">{e(t["book"])}</a></p>
   </div>
 </section>
 

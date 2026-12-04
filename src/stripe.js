@@ -1,4 +1,4 @@
-// Card / PayPal payments (Stripe Checkout): Christmas gifts, sponsored needs (#support) and supporting membership (subscriptions).
+// Card / PayPal payments (Stripe Checkout): Christmas cards and supporting membership (subscriptions).
 // Flow: /api/notify (method "card") → Stripe Checkout page → /api/paid (thank-you page) and /api/stripe (webhook).
 // After payment the e-card is sent automatically and the team gets a Telegram message.
 // Secret: STRIPE_SECRET_KEY (sk_test_… for testing, sk_live_… for real payments).

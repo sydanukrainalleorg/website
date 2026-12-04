@@ -90,7 +90,7 @@ export function invoicePdf(inv, who, pay, qrcode) {
   // bill to
   let y = H - 160;
   line(M, y + 14, W - M, y + 14);
-  text(M, y - 4, "SPONSOR / MAKSAJA", 8, true, ORANGE);
+  text(M, y - 4, "BUYER / OSTAJA", 8, true, ORANGE);
   text(M, y - 20, who.name, 11, true);
   text(M, y - 34, who.email, 9.5, false, MUTED);
 
