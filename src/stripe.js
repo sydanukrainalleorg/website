@@ -152,9 +152,9 @@ const STHANKS = {
 };
 
 const THANKS = {
-  en: { t: "Thank you!", paid: "Your payment has been received.", sent: (to) => `The Christmas e-card has been sent to ${to}. A receipt is on its way to your email.`, comp: "We will contact you within 1 working day about your company package.", wait: "We are confirming your payment. You will receive the e-card by email shortly.", back: "Back to Christmas gifts", share: "Tell your friends: every gift helps a mine detection dog get ready for work." },
-  fi: { t: "Kiitos!", paid: "Maksusi on vastaanotettu.", sent: (to) => `E-joulukortti on lähetetty osoitteeseen ${to}. Kuitti tulee sähköpostiisi.`, comp: "Otamme yhteyttä yrityspaketistasi yhden arkipäivän kuluessa.", wait: "Vahvistamme maksuasi. Saat e-kortin sähköpostiin pian.", back: "Takaisin joululahjoihin", share: "Kerro ystävillesi: jokainen lahja auttaa miinakoiraa valmistautumaan työhönsä." },
-  uk: { t: "Дякуємо!", paid: "Вашу оплату отримано.", sent: (to) => `Різдвяну e-листівку надіслано на ${to}. Квитанція надійде вам на пошту.`, comp: "Ми зв’яжемося з вами щодо пакета для компанії протягом одного робочого дня.", wait: "Ми підтверджуємо вашу оплату. E-листівка незабаром надійде на пошту.", back: "Повернутися до різдвяних подарунків", share: "Розкажіть друзям: кожен подарунок допомагає собаці-міношукачу підготуватися до роботи." },
+  en: { t: "Thank you!", paid: "Your payment has been received.", sent: (to) => `The Christmas e-card has been sent to ${to}. A receipt is on its way to your email.`, comp: "We will contact you within 1 working day about your company package.", wait: "We are confirming your payment. You will receive the e-card by email shortly.", back: "Back to Christmas cards", share: "Tell your friends: every card helps a mine detection dog get ready for work." },
+  fi: { t: "Kiitos!", paid: "Maksusi on vastaanotettu.", sent: (to) => `E-joulukortti on lähetetty osoitteeseen ${to}. Kuitti tulee sähköpostiisi.`, comp: "Otamme yhteyttä yrityspaketistasi yhden arkipäivän kuluessa.", wait: "Vahvistamme maksuasi. Saat e-kortin sähköpostiin pian.", back: "Takaisin joulukortteihin", share: "Kerro ystävillesi: jokainen kortti auttaa miinakoiraa valmistautumaan työhönsä." },
+  uk: { t: "Дякуємо!", paid: "Вашу оплату отримано.", sent: (to) => `Різдвяну e-листівку надіслано на ${to}. Квитанція надійде вам на пошту.`, comp: "Ми зв’яжемося з вами щодо пакета для компанії протягом одного робочого дня.", wait: "Ми підтверджуємо вашу оплату. E-листівка незабаром надійде на пошту.", back: "Повернутися до різдвяних листівок", share: "Розкажіть друзям: кожна листівка допомагає собаці-міношукачу підготуватися до роботи." },
 };
 const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
@@ -185,7 +185,7 @@ ${r.paid ? `<p style="font-size:18px;margin:0 0 10px"><b>${r.m.t === "member" ? 
   const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${t.t} — Global Mine Action Hub</title><script src="/js/consent.js"></script>${r.paid && r.live ? `<script>gtag('event','purchase',${JSON.stringify({ transaction_id: id, value: r.eur || 0, currency: "EUR", items: [{ item_id: String(r.m.k || "gift"), item_name: String(need.en || r.m.k || "Christmas gift"), quantity: Number(r.m.q) || 1 }] }).replace(/</g, "\\u003c")});</script>` : ""}</head>
 <body style="margin:0;background:#1F3526;font-family:Arial,sans-serif;color:#24302A">
 <div style="max-width:560px;margin:40px auto;background:#FBF8EF;border-radius:10px;overflow:hidden;border-top:6px solid #B3261E">
-<img src="/img/christmas-ecard-600.jpg" alt="" style="display:block;width:100%;height:auto">
+<img src="${need.card ? `/img/cards/${esc(r.m.k)}-600.jpg` : "/img/christmas-ecard-600.jpg"}" alt="" style="display:block;width:100%;height:auto">
 <div style="padding:24px 28px"><h1 style="margin:0 0 12px;color:#B3261E;font-family:Georgia,serif">🎄 ${t.t}</h1>
 ${r.paid ? `<p style="font-size:18px;margin:0 0 10px"><b>${t.paid}</b>${r.m.n ? ` (${esc(r.m.n)})` : ""}</p>` : ""}
 <p style="font-size:16px;line-height:1.5">${msg}</p>

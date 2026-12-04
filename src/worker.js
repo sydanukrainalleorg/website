@@ -10,7 +10,8 @@
 import { SYSTEM_PROMPT } from "./knowledge.js";
 import qrcode from "./qrcode.js";
 import { invoicePdf } from "./invoice-pdf.js";
-import { ecardButton, handleEcard } from "./ecard.js";
+import { ecardButton, handleEcard, handleCardView } from "./ecard.js";
+import { cardNeeds } from "./cards.js";
 import { startCheckout, startMemberCheckout, handlePaid, handleStripeWebhook, handleStripeSetup } from "./stripe.js";
 
 const CLAUDE_MODEL = "claude-haiku-5-5";
@@ -176,15 +177,8 @@ const NEEDS = {
   sim:      { ru: "Тренажёр первой помощи K9", en: "K9 first-aid training simulator", uk: "Тренажер першої допомоги собакам", fi: "Koiran ensiavun koulutussimulaattori", eur: null },
   partner:  { ru: "Партнёрство компании", en: "Company partnership", uk: "Партнерство компанії", fi: "Yrityskumppanuus", eur: null },
   inkind:   { ru: "Помощь продукцией или услугами", en: "Products or services", uk: "Продукція або послуги", fi: "Tuotteet tai palvelut", eur: null },
-  // Christmas 2026: gift services sold on /christmas/, /fi/joulu/, /uk/rizdvo/ (a service with a personal e-card, not a donation)
-  x_day:     { gift: true, ru: "Подарок: день корма для собаки-миноискателя", en: "Christmas gift: one day of food for a mine detection dog", uk: "Різдвяний подарунок: день харчування для собаки-міношукача", fi: "Joululahja: päivän ruoat miinakoiralle", eur: 5 },
-  x_treats:  { gift: true, ru: "Подарок: лакомства-награды на неделю тренировок", en: "Christmas gift: training rewards for a week", uk: "Різдвяний подарунок: ласощі-нагороди на тиждень тренувань", fi: "Joululahja: palkkaherkut viikon koulutukseen", eur: 10 },
-  x_toys:    { gift: true, ru: "Подарок: игрушки и набор для тренировок", en: "Christmas gift: training toys and scent kit", uk: "Різдвяний подарунок: іграшки та набір для тренувань", fi: "Joululahja: koulutuslelut ja hajusarja", eur: 25 },
-  x_month:   { gift: true, ru: "Подарок: месяц корма для собаки", en: "Christmas gift: a month of food for a detection dog", uk: "Різдвяний подарунок: місяць харчування для собаки", fi: "Joululahja: kuukauden ruoat miinakoiralle", eur: 80 },
-  x_vacc:    { gift: true, ru: "Подарок: прививки для щенка", en: "Christmas gift: vaccinations for a puppy", uk: "Різдвяний подарунок: щеплення для цуценяти", fi: "Joululahja: pennun rokotukset", eur: 120 },
-  x_train:   { gift: true, ru: "Подарок: день полевой тренировки", en: "Christmas gift: a day of field training", uk: "Різдвяний подарунок: день польового тренування", fi: "Joululahja: maastokoulutuspäivä", eur: 250 },
-  x_vest:    { gift: true, ru: "Подарок: прототип умного жилета", en: "Christmas gift: a smart vest prototype", uk: "Різдвяний подарунок: прототип розумного жилета", fi: "Joululahja: älyliivin prototyyppi", eur: 500 },
-  x_puppy:   { gift: true, ru: "Подарок: будущий щенок-миноискатель", en: "Christmas gift: a future mine detection puppy", uk: "Різдвяний подарунок: майбутнє цуценя-міношукач", fi: "Joululahja: tuleva miinakoiranpentu", eur: 2500 },
+  // Christmas 2026: Christmas e-cards of different values sold on /christmas/, /fi/joulu/, /uk/rizdvo/ (see src/cards.js)
+  ...cardNeeds(),
   c_support: { gift: true, company: true, ru: "Компании: пакет «Сторонник»", en: "Company Christmas package: Supporter", uk: "Різдвяний пакет для компаній: Прихильник", fi: "Yrityksen joulupaketti: Tukija", eur: 500 },
   c_partner: { gift: true, company: true, ru: "Компании: пакет «Партнёр» (именной щенок)", en: "Company Christmas package: Partner (a named puppy)", uk: "Різдвяний пакет для компаній: Партнер (іменне цуценя)", fi: "Yrityksen joulupaketti: Kumppani (nimetty pentu)", eur: 2500 },
   c_lead:    { gift: true, company: true, ru: "Компании: пакет «Главный партнёр»", en: "Company Christmas package: Lead partner", uk: "Різдвяний пакет для компаній: Головний партнер", fi: "Yrityksen joulupaketti: Pääkumppani", eur: 5000 },
@@ -259,7 +253,7 @@ async function handleNotify(request, env) {
   const lang = ["en", "uk", "fi"].includes(clean(data.lang, 5)) ? clean(data.lang, 5) : "en";
   const need = NEEDS[clean(data.type, 20)];
   const method = METHODS[clean(data.method, 10)] ? clean(data.method, 10) : "bank";
-  const qty = need && need.gift && !need.company ? Math.min(365, Math.max(1, parseInt(data.qty, 10) || 1)) : 1;
+  const qty = 1; // one card (or one company package) per order
   const recipient = clean(data.recipient, 100);
   const greeting = clean(data.greeting, 300);
   const recipientEmail = clean(data.recipient_email, 120);
@@ -306,7 +300,7 @@ async function handleNotify(request, env) {
   const LANGS = { en: "английский", uk: "украинский", fi: "финский" };
   const time = now.toLocaleString("ru-RU", { timeZone: "Europe/Helsinki" });
   const text =
-    (need.gift ? `🎄 Рождественский подарок — заказ с сайта sydanukrainalle.org\n\n` : `💛 Хочет поддержать проект — sydanukrainalle.org\n\n`) +
+    (need.gift ? `🎄 Рождественская открытка — заказ с сайта sydanukrainalle.org\n\n` : `💛 Хочет поддержать проект — sydanukrainalle.org\n\n`) +
     `Вариант: ${need.ru}${qty > 1 ? ` × ${qty}` : ""}${need.eur ? ` (€${need.eur * qty})` : ""}\n` +
     (need.gift ? `Получатель e-открытки: ${recipient || "сам покупатель"}${recipientEmail ? ` <${recipientEmail}>` : ""}\nПоздравление: ${greeting || "—"}\nНужно: после оплаты ${need.company ? "отправить e-открытку и выполнить пакет (логотип, пост, фотоотчёты)" : "нажать кнопку «Открытка» ниже"}\n` : "") +
     (inv ? `Счёт: ${inv.no}, оплата до ${inv.due}\nСпособ оплаты: ${METHODS[method]}\nРеференс: ${inv.ref}\nСчёт на почту: ${mailed ? "отправлен" : "не отправлен (почтовый сервис не подключён)"}\n` : `Без счёта: нужно связаться лично\n`) +
@@ -655,6 +649,7 @@ export default {
     if (url.pathname === "/api/chat") return handleChat(request, env);
     if (url.pathname === "/api/notify") return handleNotify(request, env);
     if (url.pathname === "/api/ecard") return handleEcard(request, env, NEEDS, PAY);
+    if (url.pathname === "/api/card") return handleCardView(request, env);
     if (url.pathname === "/api/paid") return handlePaid(request, env, NEEDS, PAY);
     if (url.pathname === "/api/stripe") return handleStripeWebhook(request, env, ctx, NEEDS, PAY);
     if (url.pathname === "/api/stripe/setup") return handleStripeSetup(request, env);

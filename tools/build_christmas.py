@@ -18,9 +18,34 @@ LOCALE = {"en": "en_GB", "fi": "fi_FI", "uk": "uk_UA"}
 CALENDLY = "https://calendly.com/aroi/gmah"
 
 GIFTS = ["x_day", "x_treats", "x_toys", "x_month", "x_vacc", "x_train", "x_vest", "x_puppy"]
-PRICES = {"x_day": 5, "x_treats": 10, "x_toys": 25, "x_month": 80, "x_vacc": 120, "x_train": 250,
+# Card prices — keep in sync with src/cards.js (eur) and its names/notes below
+PRICES = {"x_day": 5, "x_treats": 10, "x_toys": 25, "x_month": 50, "x_vacc": 100, "x_train": 250,
           "x_vest": 500, "x_puppy": 2500, "c_support": 500, "c_partner": 2500, "c_lead": 5000}
 COMPANY = ["c_support", "c_partner", "c_lead"]
+MUSIC_FROM = 25
+# card name and what the money buys (same texts as src/cards.js)
+CARDS = {
+  "x_day": ({"en": "Snowflake", "fi": "Lumihiutale", "uk": "Сніжинка"},
+            {"en": "a day of food for a mine detection dog in training", "fi": "päivän ruoat koulutuksessa olevalle miinakoiralle", "uk": "день харчування для собаки-міношукача, яка навчається"}),
+  "x_treats": ({"en": "Candle", "fi": "Kynttilä", "uk": "Свічка"},
+            {"en": "treats the dog earns for every correct find during a week of training", "fi": "palkkaherkut, jotka koira ansaitsee jokaisesta oikeasta löydöstä viikon koulutuksessa", "uk": "ласощі, які собака отримує за кожну правильну знахідку протягом тижня тренувань"}),
+  "x_toys": ({"en": "Star", "fi": "Tähti", "uk": "Зірка"},
+            {"en": "reward toys and safe scent training aids for a puppy's first search lessons", "fi": "palkkalelut ja turvalliset hajukoulutustarvikkeet pennun ensimmäisiin etsintätunteihin", "uk": "іграшки-нагороди та безпечні засоби для навчання на запах для перших уроків цуценяти"}),
+  "x_month": ({"en": "Christmas Tree", "fi": "Joulukuusi", "uk": "Ялинка"},
+            {"en": "three weeks of quality food for a working dog in training", "fi": "kolmen viikon laadukkaat ruoat koulutuksessa olevalle työkoiralle", "uk": "три тижні якісного корму для робочої собаки, яка навчається"}),
+  "x_vacc": ({"en": "Bells", "fi": "Kellot", "uk": "Дзвіночки"},
+            {"en": "vaccinations and a vet check for one puppy", "fi": "yhden pennun rokotukset ja eläinlääkärintarkastus", "uk": "щеплення та ветеринарний огляд для одного цуценяти"}),
+  "x_train": ({"en": "Northern Lights", "fi": "Revontulet", "uk": "Північне сяйво"},
+            {"en": "a full day of field training for a dog-and-handler team", "fi": "kokonainen maastokoulutuspäivä koira–ohjaaja-parille", "uk": "повний день польового тренування для пари «собака — кінолог»"}),
+  "x_vest": ({"en": "Golden", "fi": "Kultainen", "uk": "Золота"},
+            {"en": "parts for one prototype of our smart vest, which lets a drone signal the dog to stop", "fi": "osat yhteen älyliivimme prototyyppiin, jonka avulla drooni voi antaa koiralle pysähtymismerkin", "uk": "деталі для одного прототипу нашого розумного жилета, який дає дрону змогу подати собаці сигнал зупинитися"}),
+  "x_puppy": ({"en": "Puppy", "fi": "Pentu", "uk": "Цуценя"},
+            {"en": "a working-line puppy that starts training in Finland to find landmines in Ukraine", "fi": "työlinjainen pentu, joka aloittaa Suomessa koulutuksen löytääkseen miinoja Ukrainassa", "uk": "цуценя робочих ліній, яке починає навчання у Фінляндії, щоб шукати міни в Україні"}),
+}
+
+def card_title(key, lang):
+    n = CARDS[key][0][lang]
+    return {"en": f"“{n}” card", "fi": f"{n}-kortti", "uk": f"Листівка «{n}»"}[lang]
 # card anchors used by Google Ads sitelinks
 ANCHORS = {
     "en": {"x_day": "day", "x_month": "food", "x_puppy": "puppy"},
@@ -36,24 +61,25 @@ SEC = {  # section ids
 T = {
 "en": dict(
   f_rec_email="Recipient's email (optional — if empty, we send the e-card to you)",
-    festive='Give warmth, not things',
+    festive='A card that does good',
   greet='Merry Christmas!',
-  nudge='This Christmas, a small gift can mean a safer spring for a family in Ukraine.',
+  nudge='This Christmas, a card can mean a safer spring for a family in Ukraine.',
   count='{n} days until Christmas Eve',
   count1='1 day until Christmas Eve',
-  count0='Merry Christmas! Gifts are still open until 7 January.',
-  seo_title="Christmas Gifts That Help Find Landmines | GMAH",
-  desc="Give a Christmas gift from €5: a day of food, training or a whole puppy for a mine detection dog. A personal Christmas e-card is included.",
-  og_title="Christmas gifts that help clear Ukraine's fields",
-  keywords="charity christmas gifts, christmas gift for dog lovers, mine detection dogs, humanitarian demining Ukraine, gifts that give back",
-  nav_btn="Choose a gift", home="← Home", kicker="Christmas 2026",
-  h1="Christmas gifts that help clear Ukraine's fields",
-  lead="Buy a gift service from our mine detection dog programme — from a day of food for €5 to a future mine detection puppy. We send a personal Christmas e-card to you or to the person you are giving it to.",
-  cta1="Choose a gift", cta2="For companies",
-  facts=[("From €5", "a day of food for a working dog"), ("1 working day", "e-card after your payment arrives"), ("Registered association", "Sydän Ukrainalle ry, Finland, Y-tunnus 3543515-1")],
+  count0='Merry Christmas! Cards are still available until 7 January.',
+  seo_title="Christmas Cards That Help Find Landmines | GMAH",
+  desc="Send a Christmas e-card from €5: eight designs, musical cards from €25. The money buys food, training or a puppy for mine detection dogs.",
+  og_title="Christmas cards that help clear Ukraine's fields",
+  keywords="charity christmas cards, christmas e-card, musical christmas card, mine detection dogs, humanitarian demining Ukraine",
+  nav_btn="Choose a card", home="← Home", kicker="Christmas 2026",
+  h1="Christmas cards that help clear Ukraine's fields",
+  lead="Buy a Christmas e-card from €5 to €2,500. Every value has its own design, and from €25 the card is also an animated online card with the Ukrainian carol “Shchedryk”. We send it to you or straight to the person you choose — and the money buys concrete things for our mine detection dogs.",
+  cta1="Choose a card", cta2="For companies",
+  facts=[("From €5", "8 designs — one for each value"), ("♪ From €25", "an animated card with music"), ("Registered association", "Sydän Ukrainalle ry, Finland, Y-tunnus 3543515-1")],
   img_alt="Malinois puppy in a basket with a red bow under a Christmas tree in the snow",
-  gifts_h="Choose a gift", gifts_p="Every gift is a concrete thing in our dog programme. Prices include no VAT.",
-  pick="Choose this gift",
+  gifts_h="Choose a card", gifts_p="The price is the price of the card. The note under each card shows what we buy with the money. Prices include no VAT.",
+  pick="Choose this card", music_lbl="♪ Musical card", fn="* With the money from this card we buy",
+  card_alt="Christmas card design",
   items={
     "x_day": ("A day of food", "One day of food for a mine detection dog in training. You can choose several days."),
     "x_treats": ("Training rewards for a week", "Treats the dog earns for every correct find during a week of training."),
@@ -68,24 +94,25 @@ T = {
     "c_lead": ("Lead partner", "A puppy plus food and vaccinations for our first group of dogs, a thank-you post on our social media and a short video for your staff."),
   },
   how_h="How it works",
-  steps=["Choose a gift and fill in the form.",
-         "Pay online by card, Apple Pay or Google Pay — or get an invoice for a bank transfer to our Holvi account or a crypto payment.",
-         "After a card payment, the personal Christmas e-card goes out at once — to you or straight to the person you are giving it to. After a bank transfer, within 1 working day of the payment arriving."],
-  deadline="To have the e-card by Christmas Eve, order and pay by 22 December.",
-  f_gift="Gift", f_qty="Quantity", f_name="Your name", f_email="Email", f_phone="Phone or WhatsApp (optional)",
-  f_rec="Who is the gift for? (name on the e-card, optional)", f_greet="Greeting for the e-card (optional)",
-  f_pay="Payment method", pay_bank="Bank transfer (SEPA), invoice", pay_card="Card, Apple Pay, Google Pay", f_submit_card="Pay securely", redirecting="Opening the secure payment page…",
-  f_consent="I agree that Sydän Ukrainalle ry uses my details to send the invoice and the e-card.",
+  steps=["Choose a card and fill in the form: who it is for and your greeting.",
+         "Pay online by card, Apple Pay, Google Pay or PayPal — or get an invoice for a bank transfer to our Holvi account or a crypto payment.",
+         "After an online payment, the card goes out by email at once — to you or straight to the person you are giving it to. After a bank transfer, within 1 working day of the payment arriving."],
+  deadline="To have the card by Christmas Eve, order and pay by 22 December.",
+  f_gift="Card", f_qty="Quantity", f_name="Your name", f_email="Email", f_phone="Phone or WhatsApp (optional)",
+  f_rec="Who is the card for? (name on the card, optional)", f_greet="Your greeting on the card (optional)",
+  f_pay="Payment method", pay_bank="Bank transfer (SEPA), invoice", pay_card="Card, Apple Pay, Google Pay, PayPal", f_submit_card="Pay securely", redirecting="Opening the secure payment page…",
+  f_consent="I agree that Sydän Ukrainalle ry uses my details to send the invoice and the card.",
   f_submit="Get the invoice", total="Total",
-  after_pay="After your payment arrives, we send the e-card within 1 working day.",
+  after_pay="After your payment arrives, we send the card within 1 working day.",
   comp_h="For companies: a Christmas greeting with meaning",
   comp_p="Replace client gifts and Christmas cards with a service package from our mine detection dog programme.",
   comp_pick="Choose this package",
   matching="You can also match what your employees give — we prepare the internal announcement for you.",
   book="Book a 15-minute call",
   faq_h="Questions",
-  faq=[("Is this a donation?", "No. You buy a service from Sydän Ukrainalle ry: the item named on your invoice for our dog programme, with a personal Christmas e-card. The association is not VAT-registered, so prices include no VAT."),
-       ("When does the e-card arrive?", "Within 1 working day after your payment reaches our account. A SEPA transfer usually takes 1–2 banking days."),
+  faq=[("Is this a donation?", "No. You buy a Christmas e-card from Sydän Ukrainalle ry at the price shown. The money from the card goes to the dog programme item named under it. The association is not VAT-registered, so prices include no VAT."),
+       ("How are the cards different?", "Each value has its own design — from the Snowflake card at €5 to the Puppy card at €2,500. From €25, the email also opens an animated online card with the Ukrainian carol “Shchedryk” by Mykola Leontovych, known around the world as Carol of the Bells."),
+       ("When does the card arrive?", "Straight after an online payment. After a bank transfer, within 1 working day after the payment reaches our account; a SEPA transfer usually takes 1–2 banking days."),
        ("Can I pay from outside Europe?", "Yes: by an international bank transfer to our IBAN or in crypto (Bitcoin, USDT, USDC, ETH, BNB). Choose the method in the form."),
        ("What is the money used for?", "Food, vet care, training and equipment for the dogs at our training base near Iisalmi, Finland. Dogs trained by GMAH are meant for humanitarian demining in Ukraine.")],
   footer="Global Mine Action Hub is a program run within Sydän Ukrainalle ry, a registered Finnish non-profit association (Y-tunnus 3543515-1).",
@@ -93,24 +120,25 @@ T = {
 ),
 "fi": dict(
   f_rec_email="Lahjan saajan sähköposti (vapaaehtoinen – jos tyhjä, lähetämme e-kortin sinulle)",
-    festive='Anna lämpöä, älä tavaraa',
+    festive='Kortti, joka tekee hyvää',
   greet='Hyvää joulua!',
-  nudge='Tänä jouluna pieni lahja voi tarkoittaa turvallisempaa kevättä perheelle Ukrainassa.',
+  nudge='Tänä jouluna joulukortti voi tarkoittaa turvallisempaa kevättä perheelle Ukrainassa.',
   count='Jouluaattoon {n} päivää',
   count1='Jouluaattoon 1 päivä',
-  count0='Hyvää joulua! Lahjoja voi antaa vielä 7.1. asti.',
-  seo_title="Joululahjat, jotka auttavat löytämään miinoja | GMAH",
-  desc="Anna joululahja alkaen 5 €: päivän ruoat, koulutus tai kokonainen pentu miinakoiraohjelmaan. Henkilökohtainen e-joulukortti sisältyy.",
-  og_title="Joululahjat, jotka auttavat raivaamaan Ukrainan pellot",
-  keywords="aineeton joululahja, hyväntekeväisyys joululahja, joululahja koiraihmiselle, miinakoirat, miinanraivaus Ukraina, yrityksen joulutervehdys",
-  nav_btn="Valitse lahja", home="← Etusivu", kicker="Joulu 2026",
-  h1="Joululahjat, jotka auttavat raivaamaan Ukrainan pellot",
-  lead="Osta lahjapalvelu miinakoiraohjelmastamme – päivän ruoista 5 eurolla tulevaan miinakoiranpentuun. Lähetämme henkilökohtaisen e-joulukortin sinulle tai lahjan saajalle.",
-  cta1="Valitse lahja", cta2="Yrityksille",
-  facts=[("Alkaen 5 €", "päivän ruoat työkoiralle"), ("1 arkipäivä", "e-kortti maksusi saavuttua"), ("Rekisteröity yhdistys", "Sydän Ukrainalle ry, Y-tunnus 3543515-1")],
+  count0='Hyvää joulua! Kortteja voi ostaa vielä 7.1. asti.',
+  seo_title="Joulukortit, jotka auttavat löytämään miinoja | GMAH",
+  desc="Lähetä e-joulukortti alkaen 5 €: kahdeksan kuvaa, musiikkikortit alkaen 25 €. Rahoilla ostetaan miinakoirille ruokaa, koulutusta tai pentu.",
+  og_title="Joulukortit, jotka auttavat raivaamaan Ukrainan pellot",
+  keywords="hyväntekeväisyys joulukortti, sähköinen joulukortti, e-joulukortti, musiikkikortti, miinakoirat, miinanraivaus Ukraina",
+  nav_btn="Valitse kortti", home="← Etusivu", kicker="Joulu 2026",
+  h1="Joulukortit, jotka auttavat raivaamaan Ukrainan pellot",
+  lead="Osta e-joulukortti 5–2 500 eurolla. Jokaisella hinnalla on oma kuvansa, ja 25 eurosta alkaen kortti on myös animoitu verkkokortti ukrainalaisella joululaululla ”Štšedryk”. Lähetämme sen sinulle tai suoraan valitsemallesi henkilölle – ja rahoilla ostetaan konkreettisia asioita miinakoirillemme.",
+  cta1="Valitse kortti", cta2="Yrityksille",
+  facts=[("Alkaen 5 €", "8 kuvaa – oma jokaiselle hinnalle"), ("♪ Alkaen 25 €", "animoitu kortti musiikilla"), ("Rekisteröity yhdistys", "Sydän Ukrainalle ry, Y-tunnus 3543515-1")],
   img_alt="Malinois-pentu korissa punaisen rusetin kanssa joulukuusen alla lumessa",
-  gifts_h="Valitse lahja", gifts_p="Jokainen lahja on konkreettinen asia koiraohjelmassamme. Hinnoissa ei ole arvonlisäveroa.",
-  pick="Valitse tämä lahja",
+  gifts_h="Valitse kortti", gifts_p="Hinta on kortin hinta. Kortin alla kerrotaan, mitä rahoilla ostetaan. Hinnoissa ei ole arvonlisäveroa.",
+  pick="Valitse tämä kortti", music_lbl="♪ Musiikkikortti", fn="* Kortin rahoilla ostamme",
+  card_alt="Joulukortin kuva",
   items={
     "x_day": ("Päivän ruoat", "Yhden päivän ruoat koulutuksessa olevalle miinakoiralle. Voit valita useamman päivän."),
     "x_treats": ("Palkkaherkut viikoksi", "Herkut, jotka koira ansaitsee jokaisesta oikeasta löydöstä viikon koulutuksen aikana."),
@@ -125,24 +153,25 @@ T = {
     "c_lead": ("Pääkumppani", "Pentu sekä ruoka ja rokotukset ensimmäiselle koiraryhmällemme, kiitosjulkaisu somessa ja lyhyt video henkilöstöllenne."),
   },
   how_h="Näin se toimii",
-  steps=["Valitse lahja ja täytä lomake.",
-         "Maksa verkossa kortilla, Apple Paylla tai Google Paylla – tai hae lasku tilisiirtoa Holvi-tilillemme tai kryptomaksua varten.",
-         "Korttimaksun jälkeen henkilökohtainen e-joulukortti lähtee heti sinulle tai suoraan lahjan saajalle. Tilisiirron jälkeen yhden arkipäivän kuluessa maksun saapumisesta."],
-  deadline="Jotta e-kortti ehtii jouluaatoksi, tilaa ja maksa viimeistään 22.12.",
-  f_gift="Lahja", f_qty="Määrä", f_name="Nimesi", f_email="Sähköposti", f_phone="Puhelin tai WhatsApp (vapaaehtoinen)",
-  f_rec="Kenelle lahja on? (nimi e-korttiin, vapaaehtoinen)", f_greet="Tervehdys e-korttiin (vapaaehtoinen)",
-  f_pay="Maksutapa", pay_bank="Tilisiirto (SEPA), lasku", pay_card="Kortti, Apple Pay, Google Pay", f_submit_card="Maksa turvallisesti", redirecting="Avataan suojattu maksusivu…",
-  f_consent="Hyväksyn, että Sydän Ukrainalle ry käyttää tietojani laskun ja e-kortin lähettämiseen.",
+  steps=["Valitse kortti ja täytä lomake: kenelle kortti on ja tervehdyksesi.",
+         "Maksa verkossa kortilla, Apple Paylla, Google Paylla tai PayPalilla – tai hae lasku tilisiirtoa Holvi-tilillemme tai kryptomaksua varten.",
+         "Verkkomaksun jälkeen kortti lähtee sähköpostilla heti – sinulle tai suoraan saajalle. Tilisiirron jälkeen yhden arkipäivän kuluessa maksun saapumisesta."],
+  deadline="Jotta kortti ehtii jouluaatoksi, tilaa ja maksa viimeistään 22.12.",
+  f_gift="Kortti", f_qty="Määrä", f_name="Nimesi", f_email="Sähköposti", f_phone="Puhelin tai WhatsApp (vapaaehtoinen)",
+  f_rec="Kenelle kortti on? (nimi korttiin, vapaaehtoinen)", f_greet="Tervehdyksesi korttiin (vapaaehtoinen)",
+  f_pay="Maksutapa", pay_bank="Tilisiirto (SEPA), lasku", pay_card="Kortti, Apple Pay, Google Pay, PayPal", f_submit_card="Maksa turvallisesti", redirecting="Avataan suojattu maksusivu…",
+  f_consent="Hyväksyn, että Sydän Ukrainalle ry käyttää tietojani laskun ja kortin lähettämiseen.",
   f_submit="Hae lasku", total="Yhteensä",
-  after_pay="Kun maksusi on saapunut, lähetämme e-kortin yhden arkipäivän kuluessa.",
+  after_pay="Kun maksusi on saapunut, lähetämme kortin yhden arkipäivän kuluessa.",
   comp_h="Yrityksille: joulutervehdys, jolla on merkitys",
   comp_p="Korvaa asiakaslahjat ja joulukortit palvelupaketilla miinakoiraohjelmastamme.",
   comp_pick="Valitse tämä paketti",
   matching="Voitte myös tuplata henkilöstönne lahjat – valmistelemme sisäisen tiedotteen puolestanne.",
   book="Varaa 15 minuutin puhelu",
   faq_h="Kysymyksiä",
-  faq=[("Onko tämä lahjoitus?", "Ei. Ostat palvelun Sydän Ukrainalle ry:ltä: laskussa nimetyn kohteen koiraohjelmaamme sekä henkilökohtaisen e-joulukortin. Yhdistys ei ole alv-rekisterissä, joten hinnoissa ei ole arvonlisäveroa."),
-       ("Milloin e-kortti tulee?", "Yhden arkipäivän kuluessa siitä, kun maksusi on tilillämme. SEPA-tilisiirto kestää yleensä 1–2 pankkipäivää."),
+  faq=[("Onko tämä lahjoitus?", "Ei. Ostat Sydän Ukrainalle ry:ltä e-joulukortin ilmoitettuun hintaan. Kortin rahat käytetään sen alla mainittuun koiraohjelman kohteeseen. Yhdistys ei ole alv-rekisterissä, joten hinnoissa ei ole arvonlisäveroa."),
+       ("Miten kortit eroavat toisistaan?", "Jokaisella hinnalla on oma kuvansa – 5 euron Lumihiutale-kortista 2 500 euron Pentu-korttiin. 25 eurosta alkaen sähköpostista avautuu myös animoitu verkkokortti, jossa soi Mykola Leontovytšin ukrainalainen joululaulu ”Štšedryk”, maailmalla tunnettu nimellä Carol of the Bells."),
+       ("Milloin kortti tulee?", "Heti verkkomaksun jälkeen. Tilisiirrolla yhden arkipäivän kuluessa siitä, kun maksusi on tilillämme; SEPA-tilisiirto kestää yleensä 1–2 pankkipäivää."),
        ("Voinko maksaa ulkomailta?", "Kyllä: kansainvälisellä tilisiirrolla IBAN-tilillemme tai kryptovaluutalla (Bitcoin, USDT, USDC, ETH, BNB). Valitse maksutapa lomakkeessa."),
        ("Mihin rahat käytetään?", "Koirien ruokaan, eläinlääkäriin, koulutukseen ja varusteisiin koulutustukikohdassamme Iisalmen lähellä. GMAH:n kouluttamat koirat on tarkoitettu humanitaariseen miinanraivaukseen Ukrainassa.")],
   footer="Global Mine Action Hub on Sydän Ukrainalle ry:n ohjelma. Sydän Ukrainalle ry on rekisteröity suomalainen yleishyödyllinen yhdistys (Y-tunnus 3543515-1).",
@@ -150,24 +179,25 @@ T = {
 ),
 "uk": dict(
   f_rec_email="Email отримувача (необов'язково — якщо порожньо, надішлемо e-листівку вам)",
-    festive='Даруйте тепло, а не речі',
+    festive='Листівка, що робить добро',
   greet='З Різдвом!',
-  nudge='Цього Різдва маленький подарунок може означати безпечнішу весну для родини в Україні.',
+  nudge='Цього Різдва листівка може означати безпечнішу весну для родини в Україні.',
   count='Днів до Святвечора: {n}',
   count1='До Святвечора — 1 день',
-  count0='З Різдвом! Подарунки можна обрати до 7 січня.',
-  seo_title="Різдвяні подарунки, що допомагають шукати міни | GMAH",
-  desc="Різдвяний подарунок від 5 €: день харчування, тренування або ціле цуценя для собаки-міношукача. Персональна e-листівка в комплекті.",
-  og_title="Різдвяні подарунки, що допомагають очистити поля України",
-  keywords="різдвяний подарунок зі змістом, подарунок для собачника, собаки-міношукачі, гуманітарне розмінування, допомога Україні на Різдво",
-  nav_btn="Обрати подарунок", home="← Головна", kicker="Різдво 2026",
-  h1="Різдвяні подарунки, що допомагають очистити поля України",
-  lead="Придбайте подарунок-послугу нашої програми собак-міношукачів — від дня харчування за 5 € до майбутнього цуценяти-міношукача. Ми надішлемо персональну різдвяну e-листівку вам або тому, кому ви даруєте.",
-  cta1="Обрати подарунок", cta2="Для компаній",
-  facts=[("Від 5 €", "день харчування робочої собаки"), ("1 робочий день", "e-листівка після надходження оплати"), ("Зареєстрована асоціація", "Sydän Ukrainalle ry, Фінляндія, Y-tunnus 3543515-1")],
+  count0='З Різдвом! Листівки можна придбати до 7 січня.',
+  seo_title="Різдвяні листівки, що допомагають шукати міни | GMAH",
+  desc="Надішліть різдвяну e-листівку від 5 €: вісім дизайнів, музичні листівки від 25 €. Кошти — на корм, навчання чи цуценя для собак-міношукачів.",
+  og_title="Різдвяні листівки, що допомагають очистити поля України",
+  keywords="благодійна різдвяна листівка, електронна листівка з Різдвом, музична листівка, Щедрик, собаки-міношукачі, гуманітарне розмінування",
+  nav_btn="Обрати листівку", home="← Головна", kicker="Різдво 2026",
+  h1="Різдвяні листівки, що допомагають очистити поля України",
+  lead="Придбайте різдвяну e-листівку від 5 до 2 500 €. У кожної ціни свій дизайн, а від 25 € листівка ще й анімована, з «Щедриком» Миколи Леонтовича. Ми надішлемо її вам або одразу тому, кого ви оберете, — а за ці кошти купимо конкретні речі для наших собак-міношукачів.",
+  cta1="Обрати листівку", cta2="Для компаній",
+  facts=[("Від 5 €", "8 дизайнів — свій для кожної ціни"), ("♪ Від 25 €", "анімована листівка з музикою"), ("Зареєстрована асоціація", "Sydän Ukrainalle ry, Фінляндія, Y-tunnus 3543515-1")],
   img_alt="Цуценя малінуа в кошику з червоним бантом під ялинкою на снігу",
-  gifts_h="Оберіть подарунок", gifts_p="Кожен подарунок — конкретна річ у нашій програмі собак. Ціни без ПДВ.",
-  pick="Обрати цей подарунок",
+  gifts_h="Оберіть листівку", gifts_p="Ціна — це ціна листівки. Під кожною листівкою вказано, що ми купимо за ці кошти. Ціни без ПДВ.",
+  pick="Обрати цю листівку", music_lbl="♪ Музична листівка", fn="* За кошти з цієї листівки ми купимо",
+  card_alt="Дизайн різдвяної листівки",
   items={
     "x_day": ("День харчування", "Харчування на один день для собаки-міношукача, яка проходить навчання. Можна обрати кілька днів."),
     "x_treats": ("Ласощі-нагороди на тиждень", "Ласощі, які собака заробляє за кожну правильну знахідку протягом тижня тренувань."),
@@ -182,24 +212,25 @@ T = {
     "c_lead": ("Головний партнер", "Цуценя, а також корм і щеплення для нашої першої групи собак, подяка в соцмережах і коротке відео для ваших працівників."),
   },
   how_h="Як це працює",
-  steps=["Оберіть подарунок і заповніть форму.",
-         "Оплатіть онлайн карткою, Apple Pay або Google Pay — або отримайте рахунок для переказу на наш рахунок Holvi чи для криптоплатежу.",
-         "Після оплати карткою персональна різдвяна e-листівка надходить одразу — вам або тому, кому ви даруєте. Після банківського переказу — протягом одного робочого дня після надходження оплати."],
-  deadline="Щоб e-листівка встигла до Святвечора, замовте й оплатіть до 22 грудня; до Різдва 7 січня — до 5 січня.",
-  f_gift="Подарунок", f_qty="Кількість", f_name="Ваше ім'я", f_email="Email", f_phone="Телефон або WhatsApp (необов'язково)",
-  f_rec="Кому подарунок? (ім'я на e-листівці, необов'язково)", f_greet="Привітання для e-листівки (необов'язково)",
-  f_pay="Спосіб оплати", pay_bank="Банківський переказ (SEPA), рахунок", pay_card="Картка, Apple Pay, Google Pay", f_submit_card="Оплатити безпечно", redirecting="Відкриваємо захищену сторінку оплати…",
-  f_consent="Я погоджуюся, що Sydän Ukrainalle ry використає мої дані, щоб надіслати рахунок і e-листівку.",
+  steps=["Оберіть листівку і заповніть форму: кому вона і ваше привітання.",
+         "Оплатіть онлайн карткою, Apple Pay, Google Pay або PayPal — або отримайте рахунок для переказу на наш рахунок Holvi чи для криптоплатежу.",
+         "Після онлайн-оплати листівка одразу надходить на email — вам або тому, кому ви її даруєте. Після банківського переказу — протягом одного робочого дня після надходження оплати."],
+  deadline="Щоб листівка встигла до Святвечора, замовте й оплатіть до 22 грудня; до Різдва 7 січня — до 5 січня.",
+  f_gift="Листівка", f_qty="Кількість", f_name="Ваше ім'я", f_email="Email", f_phone="Телефон або WhatsApp (необов'язково)",
+  f_rec="Кому листівка? (ім'я на листівці, необов'язково)", f_greet="Ваше привітання на листівці (необов'язково)",
+  f_pay="Спосіб оплати", pay_bank="Банківський переказ (SEPA), рахунок", pay_card="Картка, Apple Pay, Google Pay, PayPal", f_submit_card="Оплатити безпечно", redirecting="Відкриваємо захищену сторінку оплати…",
+  f_consent="Я погоджуюся, що Sydän Ukrainalle ry використає мої дані, щоб надіслати рахунок і листівку.",
   f_submit="Отримати рахунок", total="Разом",
-  after_pay="Після надходження оплати ми надішлемо e-листівку протягом одного робочого дня.",
+  after_pay="Після надходження оплати ми надішлемо листівку протягом одного робочого дня.",
   comp_h="Для компаній: різдвяне привітання зі змістом",
   comp_p="Замініть подарунки клієнтам і різдвяні листівки пакетом послуг нашої програми собак-міношукачів.",
   comp_pick="Обрати цей пакет",
   matching="Ви також можете подвоїти подарунки своїх працівників — внутрішнє оголошення ми підготуємо за вас.",
   book="Записатися на 15-хвилинний дзвінок",
   faq_h="Запитання",
-  faq=[("Це пожертва?", "Ні. Ви купуєте послугу в Sydän Ukrainalle ry: зазначену в рахунку позицію для нашої програми собак і персональну різдвяну e-листівку. Асоціація не є платником ПДВ, тому ціни без ПДВ."),
-       ("Коли прийде e-листівка?", "Протягом одного робочого дня після того, як оплата надійде на наш рахунок. SEPA-переказ зазвичай іде 1–2 банківські дні."),
+  faq=[("Це пожертва?", "Ні. Ви купуєте в Sydän Ukrainalle ry різдвяну e-листівку за вказаною ціною. Кошти за листівку йдуть на позицію програми собак, зазначену під нею. Асоціація не є платником ПДВ, тому ціни без ПДВ."),
+       ("Чим відрізняються листівки?", "У кожної ціни свій дизайн — від «Сніжинки» за 5 € до «Цуценяти» за 2 500 €. Від 25 € з листа відкривається ще й анімована онлайн-листівка, у якій звучить «Щедрик» Миколи Леонтовича — у світі його знають як Carol of the Bells."),
+       ("Коли прийде листівка?", "Одразу після онлайн-оплати. Після банківського переказу — протягом одного робочого дня після надходження коштів на наш рахунок; SEPA-переказ зазвичай іде 1–2 банківські дні."),
        ("Чи можна оплатити з-за кордону?", "Так: міжнародним переказом на наш IBAN або криптовалютою (Bitcoin, USDT, USDC, ETH, BNB). Оберіть спосіб у формі."),
        ("На що підуть гроші?", "На корм, ветеринарію, навчання та спорядження собак на нашій навчальній базі біля Ійсалмі у Фінляндії. Собаки, яких готує GMAH, призначені для гуманітарного розмінування в Україні.")],
   footer="Global Mine Action Hub — програма асоціації Sydän Ukrainalle ry, зареєстрованої неприбуткової організації у Фінляндії (Y-tunnus 3543515-1).",
@@ -296,15 +327,37 @@ form.order{display:grid;gap:14px;max-width:620px;margin-top:28px;background:var(
 form.order{border-top:4px solid var(--xred)}
 form.order .btn{background:var(--xred);border-color:var(--xred)}
 .footer-garland{height:40px;background:inherit}
+/* ---------- Christmas cards (one design per price) ---------- */
+#gifts-sec .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.need.xcard{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border-top:0;transition:transform .2s,box-shadow .2s}
+.need.xcard .pic{position:relative;display:block;background:#1F3526}
+.need.xcard .pic img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.need.xcard .music{position:absolute;right:10px;bottom:10px;background:rgba(15,32,22,.82);color:#F4E3B0;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.need.xcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px 0}
+.need.xcard h3{margin:0;font-size:1.15rem}
+.need.xcard .price{color:var(--xred);font:600 1.4rem/1 Spectral,serif;white-space:nowrap}
+.need.xcard .fn{font-size:.85rem;color:var(--muted);margin:8px 16px 0;line-height:1.45}
+.need.xcard .pick{margin:auto 16px 16px;padding-top:12px}
+.need.xcard:hover,.need.xcard.is-selected{transform:translateY(-3px);box-shadow:0 0 0 2px var(--gold),0 14px 30px rgba(31,53,38,.18)}
 """
 
 def inv_i18n(lang):
     s = (ROOT / HOMES[lang].lstrip("/") / "index.html").read_text()
     return re.search(r'<script type="application/json" id="inv-i18n">(.*?)</script>', s, re.S).group(1)
 
+def item_name(lang, key):
+    return card_title(key, lang) if key in CARDS else T[lang]["items"][key][0]
+
 def card(lang, key, t, company=False):
-    title, text = t["items"][key]
     anchor = ANCHORS[lang].get(key, key.split("_")[1])
+    if key in CARDS:
+        music = f'<span class="music">{e(t["music_lbl"])}</span>' if PRICES[key] >= MUSIC_FROM else ""
+        return (f'<button type="button" class="need xcard" id="{anchor}" data-key="{key}">'
+                f'<span class="pic"><img src="/img/cards/{key}-640.webp" width="640" height="427" loading="lazy" alt="{e(t["card_alt"])}: {e(CARDS[key][0][lang])}">{music}</span>'
+                f'<span class="row"><h3>{e(card_title(key, lang))}</h3><span class="price">{money(lang, PRICES[key])}</span></span>'
+                f'<p class="fn">{e(t["fn"])}: {e(CARDS[key][1][lang])}.</p>'
+                f'<span class="pick">{e(t["pick"])} →</span></button>')
+    title, text = t["items"][key]
     return (f'<button type="button" class="need giftbox{" company" if company else ""}" id="{anchor}" data-key="{key}">{BOW}'
             f'<h3>{e(title)}</h3><span class="price">{money(lang, PRICES[key])}</span>'
             f'<p>{e(text)}</p><span class="pick">{e(t["comp_pick"] if company else t["pick"])} →</span></button>')
@@ -315,7 +368,7 @@ def page(lang):
     alts += f'<link rel="alternate" hreflang="x-default" href="{SITE}{URLS["en"]}">\n'
     langs = "".join(f'<a href="{URLS[l]}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == lang else ""}>{n}</a>'
                     for l, n in (("en", "EN"), ("uk", "УКР"), ("fi", "FI")))
-    offers = [{"@type": "Offer", "name": T[lang]["items"][k][0], "price": str(PRICES[k]), "priceCurrency": "EUR",
+    offers = [{"@type": "Offer", "name": item_name(lang, k), "price": str(PRICES[k]), "priceCurrency": "EUR",
                "url": f"{url}#{ANCHORS[lang].get(k, k.split('_')[1])}"} for k in GIFTS + COMPANY]
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": t["og_title"], "description": t["desc"],
           "url": url, "inLanguage": lang,
@@ -323,7 +376,7 @@ def page(lang):
           "mainEntity": {"@type": "OfferCatalog", "name": t["gifts_h"], "itemListElement": offers}}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
-    opts = "".join(f'<option value="{k}">{e(t["items"][k][0])} — {money(lang, PRICES[k])}</option>' for k in GIFTS)
+    opts = "".join(f'<option value="{k}">{e(item_name(lang, k))} — {money(lang, PRICES[k])}</option>' for k in GIFTS)
     copts = "".join(f'<option value="{k}">{e(t["items"][k][0])} — {money(lang, PRICES[k])}</option>' for k in COMPANY)
     comp_label = {"en": "For companies", "fi": "Yrityksille", "uk": "Для компаній"}[lang]
     gifts_label = t["gifts_h"]
@@ -400,7 +453,7 @@ def page(lang):
     <form class="order" id="order" novalidate>
       <div class="row2">
         <label>{e(t["f_gift"])}<select id="o-type"><optgroup label="{e(gifts_label)}">{opts}</optgroup><optgroup label="{e(comp_label)}">{copts}</optgroup></select></label>
-        <label id="o-qty-row">{e(t["f_qty"])}<input id="o-qty" type="number" min="1" max="365" value="1" inputmode="numeric"></label>
+        <label id="o-qty-row" hidden>{e(t["f_qty"])}<input id="o-qty" type="number" min="1" max="1" value="1" inputmode="numeric"></label>
       </div>
       <p class="total">{e(t["total"])}: <b id="o-total"></b></p>
       <label>{e(t["f_name"])}<input id="o-name" autocomplete="name" required></label>
