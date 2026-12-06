@@ -503,7 +503,7 @@ def page(lang):
 <script type="application/json" id="inv-i18n">{inv_i18n(lang)}</script>
 <script type="application/json" id="xm-i18n">{L}</script>
 <script src="/js/qrcode.js" defer></script><script src="/js/barcode128.min.js" defer></script>
-<script src="/js/christmas.js" defer></script>
+<script src="/js/christmas.js?v=20261206" defer></script>
 </body>
 </html>
 """

@@ -29,8 +29,8 @@
   qty.addEventListener('blur',function(){if(!isCompany(sel.value))qty.value=n()});
   qty.addEventListener('input',function(){var v=parseInt(qty.value,10);if(v>MAXQ)qty.value=MAXQ});
   function sync(){qtyRow.style.visibility=isCompany(sel.value)?'hidden':'visible';totalEl.textContent=money(X.prices[sel.value]*n());
-    document.querySelectorAll('.need').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)})}
-  sel.addEventListener('change',sync);qty.addEventListener('input',sync);
+    document.querySelectorAll('.need').forEach(function(c){c.classList.toggle('is-selected',c.dataset.key===sel.value)});if(typeof syncPay==='function')syncPay()}
+  sel.addEventListener('change',sync);sel.addEventListener('input',sync);qty.addEventListener('input',sync);
   var payEl=document.getElementById('o-pay');function syncPay(){btn.textContent=payEl.value==='card'?X.submit_card+' · '+totalEl.textContent:X.submit_inv}
   payEl.addEventListener('change',syncPay);sel.addEventListener('change',syncPay);qty.addEventListener('input',syncPay);
   function choose(key,scroll){sel.value=key;sync();if(scroll){f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){document.getElementById('o-name').focus({preventScroll:true})},450)}}
@@ -38,6 +38,8 @@
   var h=location.hash.slice(1), hc=h&&document.getElementById(h);
   if(hc&&hc.dataset&&hc.dataset.key)choose(hc.dataset.key,false);
   sync();syncPay();
+  // browsers restore the chosen card after reload/back from the payment page without firing change
+  window.addEventListener('pageshow',function(){sync()});window.addEventListener('load',function(){sync()});setTimeout(sync,300);
 
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function row(dl,k,v,cls){dl.appendChild(el('dt',null,k));dl.appendChild(el('dd',cls||null,v))}
