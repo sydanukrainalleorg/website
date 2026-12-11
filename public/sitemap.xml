@@ -64,23 +64,41 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/safeground/"/>
   </url>
 <!-- news:start -->
-  <url><loc>https://sydanukrainalle.org/news/</loc><lastmod>2026-11-24</lastmod>
+  <url><loc>https://sydanukrainalle.org/news/</loc><lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/"/>
   </url>
-  <url><loc>https://sydanukrainalle.org/uk/novyny/</loc><lastmod>2026-11-24</lastmod>
+  <url><loc>https://sydanukrainalle.org/uk/novyny/</loc><lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/"/>
   </url>
-  <url><loc>https://sydanukrainalle.org/fi/uutiset/</loc><lastmod>2026-11-24</lastmod>
+  <url><loc>https://sydanukrainalle.org/fi/uutiset/</loc><lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/novyny/military-working-dog-kennel-joint-base-andrews/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/uutiset/military-working-dog-kennel-joint-base-andrews/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/military-working-dog-kennel-joint-base-andrews/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/"/>
   </url>
   <url><loc>https://sydanukrainalle.org/news/safeground-demining-coverage-map/</loc><lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/safeground-demining-coverage-map/"/>
