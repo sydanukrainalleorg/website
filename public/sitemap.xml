@@ -64,23 +64,41 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/safeground/"/>
   </url>
 <!-- news:start -->
-  <url><loc>https://sydanukrainalle.org/news/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://sydanukrainalle.org/news/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/"/>
   </url>
-  <url><loc>https://sydanukrainalle.org/uk/novyny/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://sydanukrainalle.org/uk/novyny/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/"/>
   </url>
-  <url><loc>https://sydanukrainalle.org/fi/uutiset/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://sydanukrainalle.org/fi/uutiset/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/news/kobi-dog-star-of-iraq-detection-dogs/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/kobi-dog-star-of-iraq-detection-dogs/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/novyny/kobi-dog-star-of-iraq-detection-dogs/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/kobi-dog-star-of-iraq-detection-dogs/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/uutiset/kobi-dog-star-of-iraq-detection-dogs/</loc><lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/novyny/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/uutiset/kobi-dog-star-of-iraq-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/news/kobi-dog-star-of-iraq-detection-dogs/"/>
   </url>
   <url><loc>https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/</loc><lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/military-working-dog-kennel-joint-base-andrews/"/>
