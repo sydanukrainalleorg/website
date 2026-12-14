@@ -314,6 +314,10 @@ def build_item(it, lang, items=()):
     related = ""
     if others:
         related = f'<section class="related"><h2>{E(t["related"])}</h2><ul class="news-list">' + "".join(card(o, lang, heading="h3") for o in others) + "</ul></section>"
+    guide = {"en": ("/guide/", "Guide: landmines and demining — Ukraine, mine detection, dogs, mine safety →"),
+             "fi": ("/fi/opas/", "Opas: miinat ja miinanraivaus — Ukraina, miinojen etsintä, koirat, turvallisuus →"),
+             "uk": ("/uk/dovidnyk/", "Довідник: міни та розмінування — Україна, пошук мін, собаки, мінна безпека →")}[lang]
+    related += f'<p class="guide-link" style="margin-top:24px"><a href="{guide[0]}">{E(guide[1])}</a></p>'
     body = f"""<article class="news">
 <section class="hero" style="padding-bottom:0">
   <div class="wrap">

@@ -1,0 +1,499 @@
+{
+ "order": 7,
+ "published": "2026-12-14",
+ "image": "malinois-run",
+ "path": {
+  "en": "/mine-detection-dogs/",
+  "fi": "/fi/miinakoirat/",
+  "uk": "/uk/minno-rozshukovi-sobaky/"
+ },
+ "en": {
+  "nav": "Mine detection dogs",
+  "card": "How mine detection and technical survey dogs find explosives, the breeds, a working day and dogs in Ukraine since 2023.",
+  "seo_title": "Mine detection dogs: how they find landmines in Ukraine | GMAH",
+  "h1": "Mine detection dogs: how they find landmines in Ukraine",
+  "description": "How mine detection dogs and technical survey dogs find explosives by scent, how they work in Ukraine since 2023 and how to become a demining dog handler.",
+  "og_title": "Mine detection dogs: how they find landmines",
+  "keywords": [
+   "mine detection dogs",
+   "demining dogs",
+   "explosive detection dogs",
+   "technical survey dogs",
+   "Belgian Malinois"
+  ],
+  "image_alt": "A Belgian Malinois running across a field",
+  "lead": "A trained dog smells the explosive inside a mine. Together with its handler, it shows people where the danger is, so that land can go back to farmers and families faster. Here is how this works and how it is used in Ukraine.",
+  "facts": [
+   [
+    "By scent",
+    "the dog finds the explosive material, not the metal"
+   ],
+   [
+    "2 types",
+    "mine detection dogs and technical survey dogs"
+   ],
+   [
+    "30 min",
+    "work shifts, then a rest, at APOPO in Ukraine"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "what",
+    "h": "What a mine detection dog does",
+    "p": [
+     "A mine detection dog (MDD) searches the ground and finds explosive items with its sense of smell. Metal detectors react to every piece of metal, so dogs are especially useful where the ground is full of scrap metal and shell fragments, as in many areas of Ukraine. {src:norad}",
+     "A dog does not clear anything. It shows the handler where it smells explosive, and trained deminers then deal with the item. As one national standard puts it, the dog detects the presence of a hazard. {src:lmac}"
+    ]
+   },
+   {
+    "id": "types",
+    "h": "Two kinds of dogs",
+    "cards": [
+     [
+      "Mine detection dogs (MDD)",
+      "Search short lanes, usually about 10 m long. They open access lanes and help manual deminers work through a hazardous area."
+     ],
+     [
+      "Technical survey dogs (TSD)",
+      "Work in longer lanes of about 25 m and quickly confirm whether an area is contaminated or safe. Safe land can then go back to people sooner."
+     ]
+    ],
+    "note": "Source: {src:apopo}"
+   },
+   {
+    "id": "breeds",
+    "h": "Which dogs do this work",
+    "p": [
+     "Humanitarian demining programmes have mostly favoured Belgian Malinois and German Shepherds. Earlier, Labradors and spaniels were the usual explosive detection breeds. {src:evans2022}",
+     "In Ukraine, APOPO deploys specially trained Belgian Malinois for explosive detection over large areas. {src:undp_tsd}",
+     "A good detection dog needs speed, stamina and a strong drive to search. The dog and its handler work as one team for years."
+    ]
+   },
+   {
+    "id": "day",
+    "h": "A working day",
+    "steps": [
+     [
+      "Morning check",
+      "At APOPO in Ukraine the day starts at 7 a.m. in the kennels, followed by a capability test in the field."
+     ],
+     [
+      "Short shifts",
+      "Dogs work in 30-minute shifts with 10-minute breaks, and a longer break after two hours."
+     ],
+     [
+      "Search",
+      "The handler guides the dog across a marked lane and reads its signals. The team follows strict safety procedures."
+     ],
+     [
+      "Confirm",
+      "Deminers check every indication. Dogs are often used in pairs to increase confidence that nothing was missed."
+     ]
+    ],
+    "note": "Sources: {src:apopo}, {src:evans2022}"
+   },
+   {
+    "id": "ukraine",
+    "h": "Detection dogs in Ukraine",
+    "timeline": [
+     [
+      "Spring 2023",
+      "Norwegian People’s Aid (NPA) delivers 14 mine detection dogs: 6 for Ukraine’s State Emergency Service (SESU) and 8 for NPA. Dogs and handlers train from May to August 2023 in Romny, Sumy region. {src:norad}"
+     ],
+     [
+      "October 2023",
+      "SESU is accredited to deploy mine detection dogs. The dogs then find 40 items in five villages of Kharkiv region. {src:norad}"
+     ],
+     [
+      "November 2023",
+      "NPA becomes the first international organisation in Ukraine accredited for mine detection dogs. {src:norad}"
+     ],
+     [
+      "August 2024",
+      "APOPO starts work in Ukraine with 16 technical survey dogs, with MAG and with EU and UNDP support. By April 2025 it has 49 dogs and handlers in the country. {src:apopo}"
+     ],
+     [
+      "September 2025",
+      "UNDP, MAG and APOPO show the technical survey dog method to SESU in Mykolaiv region, with the aim of adding it to the national system. {src:undp_tsd}"
+     ],
+     [
+      "November 2026",
+      "Deminer dog handlers from Poltava region and their dogs pass SESU certification in Sumy. {url:/news/poltava-mine-detection-dogs-certified/|Our news}"
+     ]
+    ]
+   },
+   {
+    "id": "standards",
+    "h": "Rules and standards",
+    "p": [
+     "Animal detection is covered by the International Mine Action Standards (IMAS) on animal detection systems. In 2018 the IMAS Review Board approved a revised standard; it confirms that two separate searches by an animal detection unit can be enough to consider an area clear. {src:evans2022}",
+     "Dogs and handlers must be carefully selected, trained and accredited, and each country tests and certifies its teams. In Ukraine this is done under the national rules and SESU certification."
+    ]
+   },
+   {
+    "id": "gmah",
+    "h": "How Global Mine Action Hub works with dogs",
+    "cards": [
+     [
+      "Training",
+      "We train mine detection dogs, their handlers and instructors at our training ground near Iisalmi, North Savo, Finland. We work only with safe scent simulants, never with explosives."
+     ],
+     [
+      "Drone + dog team",
+      "Our field team is a drone operator and a dog handler with a dog in a smart vest with GPS and a radio stop signal. {url:/#technology|How the team works}"
+     ],
+     [
+      "Proof of search",
+      "The dog’s track becomes part of {url:/safeground/|SafeGround}, a map of searched land with 3–5 cm accuracy."
+     ]
+    ],
+    "honest": "We do not clear mines ourselves and we do not hire deminers. Clearance is done by accredited operators. We prepare people and dogs and recommend candidates to operators."
+   }
+  ],
+  "faq": [
+   [
+    "Can a dog clear a minefield?",
+    "No. The dog shows where it smells explosive. Trained deminers then deal with the item, and the land is released by the national authorities."
+   ],
+   [
+    "Why use dogs if there are metal detectors?",
+    "A metal detector reacts to every piece of metal. A dog reacts to the smell of explosive, which helps a lot on ground full of scrap metal and shell fragments."
+   ],
+   [
+    "Which breeds are used?",
+    "Mostly Belgian Malinois and German Shepherds. Earlier, Labradors and spaniels were common."
+   ],
+   [
+    "How can I become a demining dog handler?",
+    "Join our free talent pool. We help you prepare and recommend candidates to accredited operators, who make the hiring decision."
+   ]
+  ]
+ },
+ "fi": {
+  "nav": "Miinakoirat",
+  "card": "Miten miinakoirat ja teknisen selvityksen koirat löytävät räjähteet, rodut, työpäivä ja koirat Ukrainassa vuodesta 2023.",
+  "seo_title": "Miinakoirat: näin koirat löytävät miinoja Ukrainassa | GMAH",
+  "h1": "Miinakoirat: näin koirat löytävät miinoja Ukrainassa",
+  "description": "Miten miinakoirat ja teknisen selvityksen koirat löytävät räjähteet hajun avulla, miten niitä käytetään Ukrainassa ja miten ryhtyä koiranohjaajaksi.",
+  "og_title": "Miinakoirat: näin ne löytävät miinoja",
+  "keywords": [
+   "miinakoira",
+   "miinakoirat",
+   "räjähdekoira",
+   "koiranohjaaja",
+   "malinois"
+  ],
+  "image_alt": "Belgianpaimenkoira malinois juoksee pellolla",
+  "lead": "Koulutettu koira haistaa miinan sisällä olevan räjähteen. Yhdessä ohjaajansa kanssa se näyttää ihmisille, missä vaara on, jotta maa saadaan nopeammin takaisin viljelijöille ja perheille. Näin se toimii ja näin sitä käytetään Ukrainassa.",
+  "facts": [
+   [
+    "Hajulla",
+    "koira löytää räjähteen, ei metallia"
+   ],
+   [
+    "2 tyyppiä",
+    "miinakoirat ja teknisen selvityksen koirat"
+   ],
+   [
+    "30 min",
+    "työvuorot taukoineen APOPOlla Ukrainassa"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "what",
+    "h": "Mitä miinakoira tekee",
+    "p": [
+     "Miinakoira (MDD) etsii maastosta räjähteitä hajuaistinsa avulla. Metallinilmaisin reagoi jokaiseen metallinpalaan, joten koirista on erityistä hyötyä alueilla, joilla on paljon metalliromua ja kranaatinsirpaleita, kuten monin paikoin Ukrainassa. {src:norad}",
+     "Koira ei raivaa mitään. Se näyttää ohjaajalle, missä se haistaa räjähteen, ja koulutetut raivaajat käsittelevät esineen. Erään kansallisen standardin mukaan koira havaitsee vaaran olemassaolon. {src:lmac}"
+    ]
+   },
+   {
+    "id": "types",
+    "h": "Kahdenlaisia koiria",
+    "cards": [
+     [
+      "Miinakoirat (MDD)",
+      "Etsivät lyhyillä, yleensä noin 10 metrin kaistoilla. Ne avaavat kulkukaistoja ja auttavat käsin työskenteleviä raivaajia vaarallisella alueella."
+     ],
+     [
+      "Teknisen selvityksen koirat (TSD)",
+      "Työskentelevät noin 25 metrin kaistoilla ja vahvistavat nopeasti, onko alue saastunut vai turvallinen. Turvallinen maa palaa ihmisille nopeammin."
+     ]
+    ],
+    "note": "Lähde: {src:apopo}"
+   },
+   {
+    "id": "breeds",
+    "h": "Mitkä koirat tekevät tätä työtä",
+    "p": [
+     "Humanitaarisessa miinanraivauksessa on suosittu eniten belgianpaimenkoira malinoisia ja saksanpaimenkoiria. Aiemmin räjähdekoirina käytettiin yleisesti labradorinnoutajia ja spanieleita. {src:evans2022}",
+     "Ukrainassa APOPO käyttää erityiskoulutettuja malinoiseja räjähteiden etsintään laajoilla alueilla. {src:undp_tsd}",
+     "Hyvä etsintäkoira tarvitsee nopeutta, kestävyyttä ja vahvan etsintähalun. Koira ja ohjaaja työskentelevät samana parina vuosia."
+    ]
+   },
+   {
+    "id": "day",
+    "h": "Työpäivä",
+    "steps": [
+     [
+      "Aamun tarkistus",
+      "APOPOlla Ukrainassa päivä alkaa kello 7 kenneleissä, ja sen jälkeen koirien kunto testataan kentällä."
+     ],
+     [
+      "Lyhyet vuorot",
+      "Koirat työskentelevät 30 minuutin vuoroissa 10 minuutin tauoin ja pitävät pidemmän tauon kahden tunnin jälkeen."
+     ],
+     [
+      "Etsintä",
+      "Ohjaaja ohjaa koiraa merkityllä kaistalla ja lukee sen merkkejä. Ryhmä noudattaa tiukkoja turvallisuusmenettelyjä."
+     ],
+     [
+      "Varmistus",
+      "Raivaajat tarkistavat jokaisen ilmaisun. Koiria käytetään usein pareittain, jotta mikään ei jäisi huomaamatta."
+     ]
+    ],
+    "note": "Lähteet: {src:apopo}, {src:evans2022}"
+   },
+   {
+    "id": "ukraine",
+    "h": "Miinakoirat Ukrainassa",
+    "timeline": [
+     [
+      "Kevät 2023",
+      "Norjan kansanapu (NPA) toimittaa 14 miinakoiraa: 6 Ukrainan valtion pelastuspalvelulle (SESU) ja 8 NPA:lle. Koirat ja ohjaajat koulutetaan touko–elokuussa 2023 Romnyssa Sumyn alueella. {src:norad}"
+     ],
+     [
+      "Lokakuu 2023",
+      "SESU saa akkreditoinnin miinakoirien käyttöön. Koirat löytävät sen jälkeen 40 esinettä viidessä kylässä Harkovan alueella. {src:norad}"
+     ],
+     [
+      "Marraskuu 2023",
+      "NPA:sta tulee ensimmäinen kansainvälinen järjestö Ukrainassa, joka on akkreditoitu käyttämään miinakoiria. {src:norad}"
+     ],
+     [
+      "Elokuu 2024",
+      "APOPO aloittaa Ukrainassa 16 teknisen selvityksen koiralla yhdessä MAG:n kanssa EU:n ja UNDP:n tuella. Huhtikuussa 2025 maassa on 49 koiraa ohjaajineen. {src:apopo}"
+     ],
+     [
+      "Syyskuu 2025",
+      "UNDP, MAG ja APOPO esittelevät teknisen selvityksen koirien menetelmän SESU:lle Mykolajivin alueella tavoitteena liittää se kansalliseen järjestelmään. {src:undp_tsd}"
+     ],
+     [
+      "Marraskuu 2026",
+      "Poltavan alueen koiranohjaajat ja heidän koiransa läpäisevät SESU:n sertifioinnin Sumyssa. {url:/fi/uutiset/poltava-mine-detection-dogs-certified/|Uutisemme}"
+     ]
+    ]
+   },
+   {
+    "id": "standards",
+    "h": "Säännöt ja standardit",
+    "p": [
+     "Eläinten käyttöä havaitsemisessa säätelevät kansainväliset miinatoiminnan standardit (IMAS). IMAS-arviointilautakunta hyväksyi vuonna 2018 uudistetun standardin; sen mukaan kaksi erillistä eläinyksikön etsintää voi riittää alueen toteamiseen puhtaaksi. {src:evans2022}",
+     "Koirat ja ohjaajat on valittava, koulutettava ja akkreditoitava huolellisesti, ja jokainen maa testaa ja sertifioi ryhmänsä. Ukrainassa tämä tapahtuu kansallisten sääntöjen ja SESU:n sertifioinnin mukaan."
+    ]
+   },
+   {
+    "id": "gmah",
+    "h": "Miten Global Mine Action Hub työskentelee koirien kanssa",
+    "cards": [
+     [
+      "Koulutus",
+      "Koulutamme miinakoiria, niiden ohjaajia ja kouluttajia harjoitusalueellamme Iisalmen lähellä Pohjois-Savossa. Käytämme vain turvallisia hajujäljitteitä, emme koskaan räjähteitä."
+     ],
+     [
+      "Drooni + koira -partio",
+      "Kenttäpartiossamme on droonin ohjaaja ja koiranohjaaja koiran kanssa, jolla on GPS:llä ja radion pysähtymismerkillä varustettu älyliivi. {url:/fi/#technology|Näin partio toimii}"
+     ],
+     [
+      "Todiste etsinnästä",
+      "Koiran reitistä tulee osa {url:/fi/safeground/|SafeGroundia}, 3–5 cm:n tarkkuudella tehtyä karttaa tutkitusta maasta."
+     ]
+    ],
+    "honest": "Emme raivaa miinoja itse emmekä palkkaa raivaajia. Raivauksen tekevät akkreditoidut toimijat. Me valmistamme ihmisiä ja koiria ja suosittelemme ehdokkaita toimijoille."
+   }
+  ],
+  "faq": [
+   [
+    "Voiko koira raivata miinakentän?",
+    "Ei. Koira näyttää, missä se haistaa räjähteen. Koulutetut raivaajat käsittelevät esineen, ja maan vapauttavat kansalliset viranomaiset."
+   ],
+   [
+    "Miksi koiria, kun on metallinilmaisimia?",
+    "Metallinilmaisin reagoi jokaiseen metallinpalaan. Koira reagoi räjähteen hajuun, mikä auttaa paljon maassa, jossa on runsaasti romua ja sirpaleita."
+   ],
+   [
+    "Mitä rotuja käytetään?",
+    "Enimmäkseen belgianpaimenkoira malinoisia ja saksanpaimenkoiria. Aiemmin yleisiä olivat labradorinnoutajat ja spanielit."
+   ],
+   [
+    "Miten voin ryhtyä miinanraivauksen koiranohjaajaksi?",
+    "Liity maksuttomaan osaajapooliimme. Autamme valmistautumaan ja suosittelemme ehdokkaita akkreditoiduille toimijoille, jotka päättävät palkkauksesta."
+   ]
+  ]
+ },
+ "uk": {
+  "nav": "Мінно-розшукові собаки",
+  "card": "Як мінно-розшукові собаки та собаки технічного обстеження знаходять вибухівку, породи, робочий день і собаки в Україні з 2023 року.",
+  "seo_title": "Мінно-розшукові собаки: як вони знаходять міни в Україні | GMAH",
+  "h1": "Мінно-розшукові собаки: як вони знаходять міни в Україні",
+  "description": "Як мінно-розшукові собаки та собаки технічного обстеження знаходять вибухівку за запахом, як вони працюють в Україні з 2023 року і як стати кінологом.",
+  "og_title": "Мінно-розшукові собаки: як вони знаходять міни",
+  "keywords": [
+   "мінно-розшукова собака",
+   "собаки сапери",
+   "кінолог",
+   "собаки технічного обстеження",
+   "малінуа"
+  ],
+  "image_alt": "Бельгійська вівчарка малінуа біжить полем",
+  "lead": "Навчена собака відчуває запах вибухової речовини всередині міни. Разом із кінологом вона показує людям, де небезпека, щоб земля швидше повернулася до фермерів і родин. Ось як це працює і як застосовується в Україні.",
+  "facts": [
+   [
+    "За запахом",
+    "собака знаходить вибухову речовину, а не метал"
+   ],
+   [
+    "2 типи",
+    "мінно-розшукові собаки та собаки технічного обстеження"
+   ],
+   [
+    "30 хв",
+    "робочі зміни з перервами в APOPO в Україні"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "what",
+    "h": "Що робить мінно-розшукова собака",
+    "p": [
+     "Мінно-розшукова собака (MDD) обстежує ґрунт і знаходить вибухонебезпечні предмети за допомогою нюху. Металошукач реагує на кожен шматок металу, тому собаки особливо корисні там, де в землі багато металобрухту й уламків снарядів, як у багатьох районах України. {src:norad}",
+     "Собака нічого не розміновує. Вона показує кінологу, де відчуває запах вибухівки, а навчені сапери далі працюють із предметом. Як сказано в одному з національних стандартів, собака виявляє наявність небезпеки. {src:lmac}"
+    ]
+   },
+   {
+    "id": "types",
+    "h": "Два типи собак",
+    "cards": [
+     [
+      "Мінно-розшукові собаки (MDD)",
+      "Працюють на коротких смугах, зазвичай близько 10 м. Вони відкривають проходи й допомагають саперам, які працюють вручну, на небезпечній ділянці."
+     ],
+     [
+      "Собаки технічного обстеження (TSD)",
+      "Працюють на довших смугах близько 25 м і швидко підтверджують, чи забруднена ділянка, чи безпечна. Безпечна земля швидше повертається людям."
+     ]
+    ],
+    "note": "Джерело: {src:apopo}"
+   },
+   {
+    "id": "breeds",
+    "h": "Які собаки виконують цю роботу",
+    "p": [
+     "Програми гуманітарного розмінування найчастіше обирають бельгійських вівчарок малінуа та німецьких вівчарок. Раніше для пошуку вибухівки зазвичай використовували лабрадорів і спанієлів. {src:evans2022}",
+     "В Україні APOPO застосовує спеціально навчених малінуа для пошуку вибухівки на великих площах. {src:undp_tsd}",
+     "Хорошій пошуковій собаці потрібні швидкість, витривалість і сильне бажання шукати. Собака і кінолог працюють як одна команда роками."
+    ]
+   },
+   {
+    "id": "day",
+    "h": "Робочий день",
+    "steps": [
+     [
+      "Ранкова перевірка",
+      "В APOPO в Україні день починається о 7:00 у вольєрах, далі — перевірка працездатності собак у полі."
+     ],
+     [
+      "Короткі зміни",
+      "Собаки працюють змінами по 30 хвилин із 10-хвилинними перервами, а після двох годин — довша перерва."
+     ],
+     [
+      "Пошук",
+      "Кінолог веде собаку позначеною смугою і читає її сигнали. Команда дотримується суворих процедур безпеки."
+     ],
+     [
+      "Перевірка",
+      "Сапери перевіряють кожну вказівку собаки. Собак часто використовують парами, щоб нічого не пропустити."
+     ]
+    ],
+    "note": "Джерела: {src:apopo}, {src:evans2022}"
+   },
+   {
+    "id": "ukraine",
+    "h": "Мінно-розшукові собаки в Україні",
+    "timeline": [
+     [
+      "Весна 2023",
+      "Норвезька народна допомога (NPA) передає 14 мінно-розшукових собак: 6 для ДСНС і 8 для NPA. Собаки й кінологи навчаються з травня по серпень 2023 року в Ромнах на Сумщині. {src:norad}"
+     ],
+     [
+      "Жовтень 2023",
+      "ДСНС отримує акредитацію на застосування мінно-розшукових собак. Згодом собаки знаходять 40 предметів у п’яти селах Харківщини. {src:norad}"
+     ],
+     [
+      "Листопад 2023",
+      "NPA стає першою міжнародною організацією в Україні, акредитованою на роботу з мінно-розшуковими собаками. {src:norad}"
+     ],
+     [
+      "Серпень 2024",
+      "APOPO починає роботу в Україні з 16 собаками технічного обстеження разом із MAG за підтримки ЄС і ПРООН. У квітні 2025 року в країні вже 49 собак із кінологами. {src:apopo}"
+     ],
+     [
+      "Вересень 2025",
+      "ПРООН, MAG і APOPO показують ДСНС метод собак технічного обстеження на Миколаївщині, щоб додати його до національної системи. {src:undp_tsd}"
+     ],
+     [
+      "Листопад 2026",
+      "Сапери-кінологи з Полтавщини та їхні собаки проходять атестацію ДСНС у Сумах. {url:/uk/novyny/poltava-mine-detection-dogs-certified/|Наша новина}"
+     ]
+    ]
+   },
+   {
+    "id": "standards",
+    "h": "Правила і стандарти",
+    "p": [
+     "Застосування тварин для виявлення регулюють Міжнародні стандарти протимінної діяльності (IMAS) щодо систем виявлення із застосуванням тварин. У 2018 році Рада з перегляду IMAS затвердила оновлений стандарт: два окремі обстеження підрозділом із тваринами можуть бути достатніми, щоб вважати ділянку чистою. {src:evans2022}",
+     "Собак і кінологів ретельно відбирають, навчають і акредитують, а кожна країна перевіряє й атестує свої команди. В Україні це відбувається за національними правилами та через атестацію ДСНС."
+    ]
+   },
+   {
+    "id": "gmah",
+    "h": "Як Global Mine Action Hub працює із собаками",
+    "cards": [
+     [
+      "Навчання",
+      "Ми готуємо мінно-розшукових собак, кінологів та інструкторів на нашому полігоні біля Ійсалмі, регіон Північне Саво, Фінляндія. Працюємо лише з безпечними імітаторами запаху, ніколи з вибухівкою."
+     ],
+     [
+      "Розрахунок «дрон + собака»",
+      "Наш польовий розрахунок — оператор дрона і кінолог із собакою в розумному жилеті з GPS і радіосигналом зупинки. {url:/uk/#technology|Як працює розрахунок}"
+     ],
+     [
+      "Доказ обстеження",
+      "Трек собаки стає частиною {url:/uk/safeground/|SafeGround} — карти обстеженої землі з точністю 3–5 см."
+     ]
+    ],
+    "honest": "Ми не розміновуємо самі й не наймаємо саперів. Розмінування виконують акредитовані оператори. Ми готуємо людей і собак та рекомендуємо кандидатів операторам."
+   }
+  ],
+  "faq": [
+   [
+    "Чи може собака розмінувати поле?",
+    "Ні. Собака показує, де відчуває запах вибухівки. Далі з предметом працюють навчені сапери, а землю звільняють національні органи."
+   ],
+   [
+    "Навіщо собаки, якщо є металошукачі?",
+    "Металошукач реагує на кожен шматок металу. Собака реагує на запах вибухівки, що дуже допомагає на землі, повній брухту й уламків."
+   ],
+   [
+    "Які породи використовують?",
+    "Переважно бельгійських вівчарок малінуа та німецьких вівчарок. Раніше часто використовували лабрадорів і спанієлів."
+   ],
+   [
+    "Як стати кінологом гуманітарного розмінування?",
+    "Вступіть до нашого безкоштовного кадрового резерву. Ми допомагаємо підготуватися й рекомендуємо кандидатів акредитованим операторам, які ухвалюють рішення про найм."
+   ]
+  ]
+ }
+}

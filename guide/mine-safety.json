@@ -1,0 +1,110 @@
+{
+ "order": 6,
+ "published": "2026-12-14",
+ "path": {"en": "/mine-safety/", "fi": "/fi/miinaturvallisuus/", "uk": "/uk/minna-bezpeka/"},
+ "en": {
+  "nav": "Mine safety",
+  "card": "What to do if you find a mine or a suspicious object, how mined areas are marked in Ukraine and where to find official maps.",
+  "seo_title": "Mine safety: what to do if you find a mine in Ukraine | GMAH",
+  "h1": "Mine safety: what to do if you find a mine or a suspicious object",
+  "description": "Found a mine or a suspicious object in Ukraine? Stop, do not touch, leave the same way, call 101. Official safety rules, warning signs and maps.",
+  "keywords": ["mine safety", "what to do if you find a mine", "landmine warning signs", "mine risk education", "Ukraine 101"],
+  "lead": "Most mine accidents can be prevented by a few simple rules. These are the official rules of Ukraine’s State Emergency Service (SESU) and UNICEF. Share them with family, colleagues and anyone travelling to Ukraine.",
+  "facts": [["101", "SESU rescue service in Ukraine"], ["112", "general emergency number"], ["2.3 million+", "people reached by mine safety lessons in Ukraine"]],
+  "cta": ["#rules", "Safety rules"],
+  "sections": [
+   {"id": "rules", "h": "If you see a mine or a suspicious object",
+    "steps": [["Stop", "Do not touch or move the object. Warn people nearby. {src:dsns_rules}"], ["Leave the same way", "Go back exactly the way you came, one at a time, keeping distance between people. {src:dsns_rules}"], ["Call 101", "Call the rescue service on 101, give the exact address and landmarks. 102 (police) and 112 also work. {src:dsns_rules} {src:undp_campaign}"], ["Wait for specialists", "Do not try to disarm, cover, pour water on, heat or blow up the object. {src:dsns_rules}"]],
+    "p2": ["Do not use your phone right next to the object: SESU warns that even a mobile phone can trigger detonation. Take a photo only from a safe distance. {src:dsns_rules} You can also report an object through the official eVorog chatbot with its location and a photo. {src:evorog}",
+           "Never follow someone into a dangerous area. Tell them to stand still and call 101. {src:dsns_rules} If you realise you are in a minefield yourself, do not move, call for help or call 101, and wait. {src:unicef_poster}"]},
+   {"id": "signs", "h": "How mined areas are marked",
+    "p": ["The official sign in Ukraine shows a skull and crossbones on a red background with yellow reflective stripes and the words «НЕБЕЗПЕЧНО, МІНИ!» and «DANGER MINES!». Temporary fencing uses two tapes, at about 25–50 cm and 1–1.5 m. {src:dsns_signs}"],
+    "cards": [["Improvised local markers", "Red cloth tied to a tree, crossed sticks, piles of stones, a bottle on a branch, painted trees. {src:dsns_signs}"], ["Natural clues", "Fresh mounds, holes or trampled grass; wires, rope or tape scraps (possible tripwires); abandoned military equipment. {src:dsns_signs}"], ["Places of fighting", "Craters, burnt areas and damaged buildings. {src:dsns_signs}"]]},
+   {"id": "objects", "h": "What dangerous objects look like",
+    "p": ["Mines can look like toys, plastic litter or ordinary metal scrap. The PFM-1 butterfly mine is small, green or brown and explodes under light pressure. Tripwires are thin and hard to see. {src:icrc_pfm} {src:dsns_rules} Pictures and descriptions: {page:landmine-types|Types of landmines}."]},
+   {"id": "maps", "h": "Official maps of dangerous areas",
+    "list": ["SESU interactive map «Demining of Ukraine». {src:dsns_map}", "Public map of the Mine Action Centre based on the national IMSMA database. {src:mar2026}", "National platform Demine Ukraine with statistics. {src:demine}"],
+    "p2": ["A map shows only known and suspected areas. An area not marked on a map is not automatically safe."]},
+   {"id": "education", "h": "Mine risk education",
+    "p": ["Explosive ordnance risk education teaches people how to recognise danger and change their behaviour. International standards set its principles: do no harm, respond to real needs and test messages with the audience. {src:imas1210}",
+          "In Ukraine more than 2.3 million people, including 760,000 children, have taken part in such programmes led by UNICEF. {src:unmas_ua} Nine in ten children know the core rule: «Don’t approach, don’t touch, call 101!» {src:unicef2025} Children’s lessons are available at bezpeka.info. {src:bezpeka_info}",
+          "Risk education is one of the five pillars of mine action. See {page:humanitarian-demining|Humanitarian demining}."]}
+  ],
+  "faq": [
+   ["What should I do if I find a mine?", "Stop, do not touch it, warn others, go back exactly the way you came and call 101 (or 112) from a safe distance. Wait for the specialists."],
+   ["What number do I call in Ukraine if I find an explosive object?", "101, the State Emergency Service. You can also call 102 or 112, or report through the eVorog chatbot."],
+   ["How are minefields marked in Ukraine?", "With a red sign with a skull and the words «НЕБЕЗПЕЧНО, МІНИ!», and with two-level tape fencing. Local people may also use red cloth, crossed sticks or piles of stones."],
+   ["What if someone is injured in a minefield?", "Do not run to them: there may be more mines. Tell them to stay still, call 101 and wait for rescuers."]
+  ]
+ },
+ "fi": {
+  "nav": "Miinaturvallisuus",
+  "card": "Mitä tehdä, jos löydät miinan tai epäilyttävän esineen, miten miinoitetut alueet merkitään Ukrainassa ja mistä löytää viralliset kartat.",
+  "seo_title": "Miinaturvallisuus: mitä tehdä, jos löydät miinan | GMAH",
+  "h1": "Miinaturvallisuus: mitä tehdä, jos löydät miinan tai epäilyttävän esineen",
+  "description": "Löysitkö miinan tai epäilyttävän esineen Ukrainassa? Pysähdy, älä koske, poistu samaa reittiä, soita 101. Viralliset ohjeet, varoitusmerkit ja kartat.",
+  "keywords": ["miinaturvallisuus", "mitä tehdä jos löytää miinan", "miinan varoitusmerkki", "räjähteet", "Ukraina 101"],
+  "lead": "Useimmat miinaonnettomuudet voidaan estää muutamalla yksinkertaisella säännöllä. Nämä ovat Ukrainan valtion pelastuspalvelun (SESU) ja UNICEFin viralliset ohjeet. Jaa ne perheelle, kollegoille ja kaikille Ukrainaan matkustaville.",
+  "facts": [["101", "pelastuspalvelu Ukrainassa"], ["112", "yleinen hätänumero"], ["yli 2,3 milj.", "ihmistä on osallistunut miinaturvallisuuden opetukseen Ukrainassa"]],
+  "cta": ["#rules", "Turvallisuusohjeet"],
+  "sections": [
+   {"id": "rules", "h": "Jos näet miinan tai epäilyttävän esineen",
+    "steps": [["Pysähdy", "Älä koske esineeseen äläkä siirrä sitä. Varoita lähellä olevia. {src:dsns_rules}"], ["Poistu samaa reittiä", "Palaa täsmälleen samaa reittiä kuin tulit, yksi kerrallaan ja välimatkaa pitäen. {src:dsns_rules}"], ["Soita 101", "Soita pelastuspalveluun numeroon 101 ja kerro tarkka osoite ja maamerkit. Myös 102 (poliisi) ja 112 toimivat. {src:dsns_rules} {src:undp_campaign}"], ["Odota asiantuntijoita", "Älä yritä purkaa, peittää, kastella, lämmittää tai räjäyttää esinettä. {src:dsns_rules}"]],
+    "p2": ["Älä käytä puhelinta aivan esineen vieressä: pelastuspalvelu varoittaa, että jopa matkapuhelin voi laukaista räjähdyksen. Ota kuva vain turvallisen etäisyyden päästä. {src:dsns_rules} Esineestä voi ilmoittaa myös virallisen eVorog-chatbotin kautta sijainnin ja kuvan kera. {src:evorog}",
+           "Älä koskaan seuraa toista vaaralliselle alueelle. Pyydä häntä pysymään paikallaan ja soita 101. {src:dsns_rules} Jos huomaat itse olevasi miinakentällä, älä liiku, huuda apua tai soita 101 ja odota. {src:unicef_poster}"]},
+   {"id": "signs", "h": "Miten miinoitetut alueet merkitään",
+    "p": ["Ukrainan virallisessa merkissä on pääkallo ja ristiluut punaisella pohjalla, keltaiset heijastavat raidat ja teksti «НЕБЕЗПЕЧНО, МІНИ!» sekä «DANGER MINES!». Tilapäisessä aitauksessa on kaksi nauhaa noin 25–50 cm:n ja 1–1,5 m:n korkeudella. {src:dsns_signs}"],
+    "cards": [["Paikalliset merkinnät", "Puuhun sidottu punainen kangas, ristiin asetetut kepit, kivikasat, oksaan ripustettu pullo, maalatut puut. {src:dsns_signs}"], ["Luonnon merkit", "Tuoreet kummut, kuopat tai tallattu ruoho; lankojen, köyden tai teipin pätkät (mahdollisia ansalankoja); hylätty sotakalusto. {src:dsns_signs}"], ["Taistelupaikat", "Kraaterit, palaneet alueet ja vaurioituneet rakennukset. {src:dsns_signs}"]]},
+   {"id": "objects", "h": "Miltä vaaralliset esineet näyttävät",
+    "p": ["Miinat voivat näyttää leluilta, muoviroskalta tai tavalliselta metalliromulta. PFM-1-perhosmiina on pieni, vihreä tai ruskea ja räjähtää kevyestä painalluksesta. Ansalangat ovat ohuita ja vaikeasti havaittavia. {src:icrc_pfm} {src:dsns_rules} Kuvaukset: {page:landmine-types|Miinatyypit}."]},
+   {"id": "maps", "h": "Viralliset kartat vaarallisista alueista",
+    "list": ["Pelastuspalvelun interaktiivinen kartta «Ukrainan miinanraivaus». {src:dsns_map}", "Miinatoimintakeskuksen julkinen kartta kansallisesta IMSMA-tietokannasta. {src:mar2026}", "Kansallinen Demine Ukraine -alusta tilastoineen. {src:demine}"],
+    "p2": ["Kartta näyttää vain tunnetut ja epäillyt alueet. Alue, jota ei ole merkitty karttaan, ei ole automaattisesti turvallinen."]},
+   {"id": "education", "h": "Miinariskikasvatus",
+    "p": ["Räjähderiskikasvatus opettaa tunnistamaan vaaran ja muuttamaan käyttäytymistä. Kansainväliset standardit määrittelevät sen periaatteet: älä aiheuta haittaa, vastaa todellisiin tarpeisiin ja testaa viestit kohdeyleisöllä. {src:imas1210}",
+          "Ukrainassa yli 2,3 miljoonaa ihmistä, heistä 760 000 lasta, on osallistunut UNICEFin johtamiin ohjelmiin. {src:unmas_ua} Yhdeksän kymmenestä lapsesta tietää perussäännön: «Älä mene lähelle, älä koske, soita 101!» {src:unicef2025} Lasten tunnit löytyvät sivustolta bezpeka.info. {src:bezpeka_info}",
+          "Riskikasvatus on yksi miinatoiminnan viidestä osa-alueesta. Katso {page:humanitarian-demining|Humanitaarinen miinanraivaus}."]}
+  ],
+  "faq": [
+   ["Mitä teen, jos löydän miinan?", "Pysähdy, älä koske, varoita muita, palaa täsmälleen samaa reittiä ja soita 101 (tai 112) turvallisen etäisyyden päästä. Odota asiantuntijoita."],
+   ["Mihin numeroon soitan Ukrainassa, jos löydän räjähteen?", "101, valtion pelastuspalvelu. Voit soittaa myös 102 tai 112 tai ilmoittaa eVorog-chatbotin kautta."],
+   ["Miten miinakentät merkitään Ukrainassa?", "Punaisella pääkallomerkillä ja tekstillä «НЕБЕЗПЕЧНО, МІНИ!» sekä kaksitasoisella nauha-aidalla. Paikalliset voivat käyttää myös punaista kangasta, ristikeppejä tai kivikasoja."],
+   ["Mitä teen, jos joku loukkaantuu miinakentällä?", "Älä juokse hänen luokseen: lähellä voi olla lisää miinoja. Pyydä häntä pysymään paikallaan, soita 101 ja odota pelastajia."]
+  ]
+ },
+ "uk": {
+  "nav": "Мінна безпека",
+  "card": "Що робити, якщо знайшли міну чи підозрілий предмет, як позначають заміновані території в Україні і де офіційні карти.",
+  "seo_title": "Мінна безпека: що робити, якщо знайшли міну | GMAH",
+  "h1": "Мінна безпека: що робити, якщо ви знайшли міну або підозрілий предмет",
+  "description": "Знайшли міну чи підозрілий предмет? Зупиніться, не торкайтеся, вийдіть тим самим шляхом, телефонуйте 101. Правила ДСНС, знаки мінної небезпеки і карти.",
+  "keywords": ["мінна безпека", "що робити якщо знайшов міну", "знаки мінної небезпеки", "правила мінної безпеки", "101"],
+  "lead": "Більшості нещасних випадків із мінами можна запобігти кількома простими правилами. Це офіційні правила ДСНС і ЮНІСЕФ. Поділіться ними з рідними, колегами й усіма, хто їде в Україну.",
+  "facts": [["101", "Служба порятунку ДСНС"], ["112", "єдиний номер екстреної допомоги"], ["понад 2,3 млн", "людей пройшли уроки мінної безпеки в Україні"]],
+  "cta": ["#rules", "Правила безпеки"],
+  "sections": [
+   {"id": "rules", "h": "Якщо ви побачили міну або підозрілий предмет",
+    "steps": [["Зупиніться", "Не торкайтеся предмета і не переміщуйте його. Попередьте людей поруч. {src:dsns_rules}"], ["Вийдіть тим самим шляхом", "Поверніться точно тим шляхом, яким прийшли, по одному, тримаючи дистанцію. {src:dsns_rules}"], ["Телефонуйте 101", "Зателефонуйте до Служби порятунку за номером 101, назвіть точну адресу й орієнтири. Також працюють 102 (поліція) і 112. {src:dsns_rules} {src:undp_campaign}"], ["Чекайте фахівців", "Не намагайтеся розібрати, накрити, полити, нагріти чи підірвати предмет. {src:dsns_rules}"]],
+    "p2": ["Не користуйтеся телефоном просто біля предмета: ДСНС попереджає, що навіть мобільний телефон може спровокувати детонацію. Фотографуйте лише з безпечної відстані. {src:dsns_rules} Повідомити про предмет із локацією і фото можна також через офіційний чат-бот «єВорог». {src:evorog}",
+           "Ніколи не йдіть за людиною в небезпечну зону. Скажіть їй стояти на місці й телефонуйте 101. {src:dsns_rules} Якщо ви зрозуміли, що самі опинилися на мінному полі, не рухайтеся, кличте на допомогу або телефонуйте 101 і чекайте. {src:unicef_poster}"]},
+   {"id": "signs", "h": "Знаки мінної небезпеки",
+    "p": ["Офіційний знак в Україні — череп і кістки на червоному тлі з жовтими світловідбивними смугами та написом «НЕБЕЗПЕЧНО, МІНИ!» і «DANGER MINES!». Тимчасове огородження — дві стрічки на висоті приблизно 25–50 см і 1–1,5 м. {src:dsns_signs}"],
+    "cards": [["Саморобні позначки місцевих", "Червона тканина на дереві, схрещені палиці, купки каміння, пляшка на гілці, пофарбовані дерева. {src:dsns_signs}"], ["Природні ознаки", "Свіжі горбки, ями чи прим’ята трава; дріт, мотузки чи шматки стрічки (можливі розтяжки); покинута військова техніка. {src:dsns_signs}"], ["Місця боїв", "Вирви, згарища та пошкоджені будівлі. {src:dsns_signs}"]]},
+   {"id": "objects", "h": "Як виглядають небезпечні предмети",
+    "p": ["Міни можуть бути схожими на іграшки, пластикове сміття чи звичайний металобрухт. «Пелюстка» ПФМ-1 — маленька, зелена чи коричнева і вибухає від легкого натискання. Розтяжки тонкі й ледь помітні. {src:icrc_pfm} {src:dsns_rules} Описи: {page:landmine-types|Види мін}."]},
+   {"id": "maps", "h": "Офіційні карти небезпечних територій",
+    "list": ["Інтерактивна карта ДСНС «Розмінування України». {src:dsns_map}", "Публічна карта Центру протимінної діяльності за даними національної бази IMSMA. {src:mar2026}", "Національна платформа «Розмінування України» зі статистикою. {src:demine}"],
+    "p2": ["Карта показує лише відомі й підозрілі ділянки. Те, що місце не позначене на карті, ще не означає, що воно безпечне."]},
+   {"id": "education", "h": "Навчання мінній безпеці",
+    "p": ["Навчання ризикам, пов’язаним із вибухонебезпечними предметами, вчить розпізнавати небезпеку й змінювати поведінку. Міжнародні стандарти визначають його принципи: не нашкодь, відповідай на реальні потреби, перевіряй повідомлення з аудиторією. {src:imas1210}",
+          "В Україні понад 2,3 млн людей, з них 760 000 дітей, взяли участь у програмах під керівництвом ЮНІСЕФ. {src:unmas_ua} Дев’ять із десяти дітей знають головне правило: «Не підходь, не торкайся, телефонуй 101!» {src:unicef2025} Уроки для дітей — на сайті bezpeka.info. {src:bezpeka_info}",
+          "Навчання ризикам — один із п’яти напрямів протимінної діяльності. Див. {page:humanitarian-demining|Гуманітарне розмінування}."]}
+  ],
+  "faq": [
+   ["Що робити, якщо знайшов міну?", "Зупинитися, не торкатися, попередити інших, повернутися точно тим самим шляхом і з безпечної відстані зателефонувати 101 (або 112). Чекати фахівців."],
+   ["Куди телефонувати, якщо знайшли вибухонебезпечний предмет?", "101 — ДСНС. Також можна телефонувати 102 або 112 чи повідомити через чат-бот «єВорог»."],
+   ["Як позначають мінні поля в Україні?", "Червоним знаком із черепом і написом «НЕБЕЗПЕЧНО, МІНИ!» та двоярусним стрічковим огородженням. Місцеві можуть позначати небезпеку червоною тканиною, схрещеними палицями чи купками каміння."],
+   ["Що робити, якщо людина поранена на мінному полі?", "Не біжіть до неї: поруч можуть бути інші міни. Скажіть їй не рухатися, телефонуйте 101 і чекайте рятувальників."]
+  ]
+ }
+}

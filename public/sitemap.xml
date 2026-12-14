@@ -63,24 +63,152 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/safeground/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/safeground/"/>
   </url>
+<!-- guide:start -->
+  <url><loc>https://sydanukrainalle.org/guide/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/opas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/dovidnyk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/guide/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/opas/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/opas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/dovidnyk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/guide/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/dovidnyk/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/opas/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/dovidnyk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/guide/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/landmines-in-ukraine/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmines-in-ukraine/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinat-ukrainassa/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/miny-v-ukraini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmines-in-ukraine/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/miinat-ukrainassa/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmines-in-ukraine/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinat-ukrainassa/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/miny-v-ukraini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmines-in-ukraine/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/miny-v-ukraini/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmines-in-ukraine/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinat-ukrainassa/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/miny-v-ukraini/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmines-in-ukraine/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/landmine-detection/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmine-detection/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinojen-etsinta/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/poshuk-min/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmine-detection/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/miinojen-etsinta/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmine-detection/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinojen-etsinta/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/poshuk-min/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmine-detection/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/poshuk-min/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmine-detection/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinojen-etsinta/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/poshuk-min/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmine-detection/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/humanitarian-demining/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/humanitarian-demining/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/humanitaarinen-miinanraivaus/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/humanitarne-rozminuvannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/humanitarian-demining/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/humanitaarinen-miinanraivaus/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/humanitarian-demining/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/humanitaarinen-miinanraivaus/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/humanitarne-rozminuvannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/humanitarian-demining/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/humanitarne-rozminuvannia/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/humanitarian-demining/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/humanitaarinen-miinanraivaus/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/humanitarne-rozminuvannia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/humanitarian-demining/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/landmines-around-the-world/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmines-around-the-world/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinat-maailmalla/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/miny-u-sviti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmines-around-the-world/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/miinat-maailmalla/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmines-around-the-world/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinat-maailmalla/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/miny-u-sviti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmines-around-the-world/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/miny-u-sviti/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/landmines-around-the-world/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinat-maailmalla/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/miny-u-sviti/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/landmines-around-the-world/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/types-of-landmines/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/types-of-landmines/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinatyypit/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/vydy-min/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/types-of-landmines/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/miinatyypit/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/types-of-landmines/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinatyypit/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/vydy-min/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/types-of-landmines/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/vydy-min/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/types-of-landmines/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinatyypit/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/vydy-min/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/types-of-landmines/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/mine-safety/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-safety/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinaturvallisuus/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minna-bezpeka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-safety/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/miinaturvallisuus/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-safety/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinaturvallisuus/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minna-bezpeka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-safety/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/minna-bezpeka/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-safety/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinaturvallisuus/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minna-bezpeka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-safety/"/>
+  </url>
   <url><loc>https://sydanukrainalle.org/mine-detection-dogs/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinakoirat/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
-  </url>
-  <url><loc>https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/</loc><lastmod>2026-12-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
-    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinakoirat/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
   </url>
   <url><loc>https://sydanukrainalle.org/fi/miinakoirat/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinakoirat/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
   </url>
+  <url><loc>https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinakoirat/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+  </url>
+<!-- guide:end -->
 <!-- news:start -->
   <url><loc>https://sydanukrainalle.org/news/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>

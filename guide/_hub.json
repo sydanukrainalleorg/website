@@ -1,0 +1,35 @@
+{
+ "en": {
+  "seo_title": "Landmines and demining guide: Ukraine and the world | GMAH",
+  "h1": "Landmines and demining: a guide",
+  "description": "A guide to landmines and humanitarian demining: Ukraine’s mined land, how mines are found, types of mines, mine safety, dogs and the Ottawa Treaty.",
+  "lead": "Clear answers about landmines, with the latest official figures and a link to the source for every fact. Written by Global Mine Action Hub, a Finnish non-profit that trains mine detection dogs and their handlers for humanitarian demining in Ukraine.",
+  "sections": [
+   {"id": "about", "h": "About this guide",
+    "p": ["We collect facts only from primary sources: Ukraine’s government and State Emergency Service, the UN, the International Mine Action Standards, GICHD, Landmine Monitor and mine action operators. Every page shows when it was last updated. If you see an error, write to info@sydanukrainalle.org.",
+          "We do not clear mines ourselves: clearance is done by accredited operators. We train mine detection dogs and handlers and develop detection technology. {url:/|About Global Mine Action Hub}"]}
+  ]
+ },
+ "fi": {
+  "seo_title": "Miinat ja miinanraivaus: opas Ukrainasta ja maailmasta | GMAH",
+  "h1": "Miinat ja miinanraivaus: opas",
+  "description": "Opas maamiinoihin ja humanitaariseen miinanraivaukseen: Ukrainan miinoitettu maa, miinojen etsintä, miinatyypit, turvallisuus, koirat ja Ottawan sopimus.",
+  "lead": "Selkeät vastaukset maamiinoista tuoreimpine virallisine lukuineen ja lähdelinkki jokaiseen faktaan. Oppaan on laatinut Global Mine Action Hub, suomalainen voittoa tavoittelematon yhdistys, joka kouluttaa miinakoiria ja niiden ohjaajia humanitaariseen miinanraivaukseen Ukrainassa.",
+  "sections": [
+   {"id": "about", "h": "Tietoa oppaasta",
+    "p": ["Keräämme faktat vain ensisijaisista lähteistä: Ukrainan hallitus ja pelastuspalvelu, YK, kansainväliset miinatoiminnan standardit, GICHD, Landmine Monitor ja miinatoiminnan toimijat. Jokaisella sivulla näkyy viimeisin päivitys. Jos huomaat virheen, kirjoita osoitteeseen info@sydanukrainalle.org.",
+          "Emme raivaa miinoja itse: raivauksen tekevät akkreditoidut toimijat. Koulutamme miinakoiria ja niiden ohjaajia ja kehitämme havaitsemisteknologiaa. {url:/fi/|Tietoa Global Mine Action Hubista}"]}
+  ]
+ },
+ "uk": {
+  "seo_title": "Міни та розмінування: довідник про Україну і світ | GMAH",
+  "h1": "Міни та розмінування: довідник",
+  "description": "Довідник про міни та гуманітарне розмінування: заміновані території України, пошук мін, види мін, мінна безпека, собаки та Оттавська конвенція.",
+  "lead": "Зрозумілі відповіді про міни з найновішими офіційними цифрами та посиланням на джерело для кожного факту. Підготував Global Mine Action Hub — фінська неприбуткова організація, яка готує мінно-розшукових собак і кінологів для гуманітарного розмінування України.",
+  "sections": [
+   {"id": "about", "h": "Про довідник",
+    "p": ["Ми беремо факти лише з першоджерел: уряд України і ДСНС, ООН, Міжнародні стандарти протимінної діяльності, GICHD, Landmine Monitor та оператори протимінної діяльності. На кожній сторінці вказано дату оновлення. Якщо помітили помилку, напишіть на info@sydanukrainalle.org.",
+          "Ми не розміновуємо самі: розмінування виконують акредитовані оператори. Ми готуємо мінно-розшукових собак і кінологів та розробляємо технології виявлення. {url:/uk/|Про Global Mine Action Hub}"]}
+  ]
+ }
+}

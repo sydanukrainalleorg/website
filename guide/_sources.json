@@ -1,0 +1,302 @@
+{
+ "apopo": {
+  "label": "APOPO, 23.04.2025",
+  "url": "https://apopo.org/herodogs-humanitarian-demining-ukraine-apopo/"
+ },
+ "norad": {
+  "label": "Norad, 29.04.2024",
+  "url": "https://www.norad.no/en/insight2/tematiske-omrader/the-nansen-support-programme-for-ukraine/results/mine-detection-dogs-for-the-state-emergency-services-of-ukraine-sesu/"
+ },
+ "undp_tsd": {
+  "label": "UNDP Ukraine, 12.09.2025",
+  "url": "https://www.undp.org/ukraine/press-releases/innovative-approaches-demining-undp-mag-and-apopo-introduce-technical-survey-dogs-sesu"
+ },
+ "evans2022": {
+  "label": "R. Evans (GICHD), JCWD 26, 2022",
+  "url": "https://www.jmu.edu/news/cisr/2022/10/261-2/05-261-evans-mdd.shtml"
+ },
+ "lmac": {
+  "label": "Lebanon Mine Action Center, NMAS 09.40, 2023",
+  "url": "https://lebmac.org/nmas-09-40/"
+ },
+ "ukrinform2026": {
+  "label": "Ukrinform, 11.12.2026 (Minister of Economy)",
+  "url": "https://www.ukrinform.ua/rubric-economy/4194361-v-ukraini-povernuli-u-vikoristanna-vze-ponad-45-tisac-km-zabrudnenih-vijnou-zemel.html"
+ },
+ "kmu2024": {
+  "label": "Cabinet of Ministers of Ukraine, 17.10.2024",
+  "url": "https://www.kmu.gov.ua/news/nasha-holovna-meta-aby-do-2033-roku-ukraina-bula-chystoiu-vid-minnoho-smittia-denys-shmyhal"
+ },
+ "rdna5": {
+  "label": "RDNA5: World Bank, Government of Ukraine, EU, UN, 02.2026",
+  "url": "https://ukraine.un.org/sites/default/files/2026-02/P514499-22f93f3a-4278-42bc-b907-db9553d12069.pdf"
+ },
+ "mineco_jun2026": {
+  "label": "Ministry of Economy of Ukraine, 27.06.2026",
+  "url": "https://me.gov.ua/News/Print/e80f39b3-4f02-4195-bae5-6b431af78e45?lang=en-GB"
+ },
+ "mineco_dec2025": {
+  "label": "Ministry of Economy of Ukraine, 30.12.2025",
+  "url": "https://me.gov.ua/News/Print/f7dc73aa-600c-4c31-9d01-67fd5d513ca8?lang=uk-UA"
+ },
+ "demine": {
+  "label": "Demine Ukraine national platform",
+  "url": "https://demine.gov.ua/"
+ },
+ "dsns2024": {
+  "label": "Ukrinform, 29.02.2024 (SESU)",
+  "url": "https://www.ukrinform.ua/rubric-society/3834018-v-ukraini-najbils-zaminovanimi-e-tri-oblasti-dsns.html"
+ },
+ "hi2026": {
+  "label": "Humanity & Inclusion, Ukraine factsheet 2026 (ReliefWeb)",
+  "url": "https://reliefweb.int/report/ukraine/landmines-use-contamination-and-civilian-harm-ukraine-factsheet-2026-enuk"
+ },
+ "mar2026": {
+  "label": "Mine Action Review, Clearing Cluster Munition Remnants 2026: Ukraine",
+  "url": "https://www.mineactionreview.org/assets/downloads/Clearing_CMR_2026_Ukraine.pdf"
+ },
+ "kmu_oct2026": {
+  "label": "Cabinet of Ministers of Ukraine, 13.11.2026",
+  "url": "https://www.kmu.gov.ua/news/minekonomiky-pidsumky-humanitarnoho-rozminuvannia-za-zhovten"
+ },
+ "kmu_comp2025": {
+  "label": "Cabinet of Ministers of Ukraine, 05.09.2025",
+  "url": "https://www.kmu.gov.ua/news/humanitarne-rozminuvannia-rik-vid-pershoho-auktsionu-za-prohramoiu-kompensatsii-vytrat"
+ },
+ "kmu_apr2026": {
+  "label": "Cabinet of Ministers of Ukraine, 10.04.2026",
+  "url": "https://www.kmu.gov.ua/news/humanitarne-rozminuvannia-rozpochavsia-pryiom-zaiavok-vid-ahrariiv-v-mezhakh-onovlenoi-prohramy"
+ },
+ "hrmmu2026": {
+  "label": "UN Human Rights Monitoring Mission in Ukraine, 02.2026",
+  "url": "https://reliefweb.int/report/ukraine/four-years-full-scale-invasion-ukraine-key-facts-and-findings-february-2026"
+ },
+ "mod_casualties": {
+  "label": "Ministry of Defence of Ukraine, 31.10.2026",
+  "url": "https://mod.gov.ua/en/news/russian-mines-in-ukraine-1757-casualties"
+ },
+ "mod_nov2026": {
+  "label": "Ministry of Defence of Ukraine, 07.12.2026",
+  "url": "https://mod.gov.ua/en/news/ukraine-demining-november-2026"
+ },
+ "strategy2024": {
+  "label": "Cabinet of Ministers of Ukraine, 28.06.2024",
+  "url": "https://www.kmu.gov.ua/en/news/uriad-skhvalyv-natsionalnu-stratehiiu-protyminnoi-diialnosti-ta-operatsiinyi-plan-ii-realizatsii-na-pershi-3-roky"
+ },
+ "hrw_ua2025": {
+  "label": "Human Rights Watch, 24.07.2025",
+  "url": "https://www.hrw.org/news/2025/07/24/ukraine-suspends-vital-mine-ban-treaty"
+ },
+ "lm2026": {
+  "label": "Landmine Monitor 2026",
+  "url": "https://the-monitor.org/reports/landmine-monitor-2026"
+ },
+ "hrw2026": {
+  "label": "Human Rights Watch, 24.11.2026",
+  "url": "https://hrw.org/news/2026/11/24/landmines-new-use-production-undermine-ban-treaty"
+ },
+ "jrc2003": {
+  "label": "EC Joint Research Centre, Metal Detector Handbook for Humanitarian Demining, 2003",
+  "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC26036/EUR%2020837%20EN.pdf"
+ },
+ "marsh2019": {
+  "label": "Marsh et al., Sensors, 2019",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6695582"
+ },
+ "evans2024": {
+  "label": "Evans, Temple, Nelson, JCWD 28.1, 2024",
+  "url": "https://www.jmu.edu/news/cisr/2024/03/28-1/07-281-evans.shtml"
+ },
+ "halo_mread": {
+  "label": "HALO Trust, 08.12.2024",
+  "url": "https://www.halotrust.org/us/news/game-changing-mine-detector/"
+ },
+ "gichd_mech": {
+  "label": "GICHD, A Handbook of Mechanical Demining, 2009",
+  "url": "https://gichd.org/fileadmin/uploads/gichd/Publications/MechDem-Handbook-2009.pdf"
+ },
+ "gichd_dc": {
+  "label": "GICHD, Detection and clearance",
+  "url": "https://www.gichd.org/our-response/operations-management/detection-and-clearance/"
+ },
+ "mod_gcs": {
+  "label": "Ministry of Defence of Ukraine, 03.03.2025",
+  "url": "https://mod.gov.ua/en/news/this-year-26-more-gcs-mechanized-demining-machines-will-be-delivered-to-ukraine"
+ },
+ "kmu_mv4": {
+  "label": "Government of Ukraine, 09.05.2024",
+  "url": "https://www.kmu.gov.ua/en/news/lehka-mashyna-dlia-rozminuvannia-mv-4-zibrana-ta-lokalizovana-v-ukraini-otrymala-sertyfikat-vidpovidnosti"
+ },
+ "apopo_rats": {
+  "label": "APOPO, HeroRATs",
+  "url": "https://apopo.org/herorats/why-herorats/"
+ },
+ "npa_gtc": {
+  "label": "Norwegian People's Aid, Global Training Centre",
+  "url": "https://npaid.org/mine-action-and-disarmament/land-release/global-training-centre"
+ },
+ "undp_uav": {
+  "label": "Crowther & Shepel, JCWD 28.3, 2024",
+  "url": "https://www.jmu.edu/news/cisr/2024/10/28-3/08-283-crowther.shtml"
+ },
+ "undp_mineseye": {
+  "label": "UNDP Ukraine, 21.06.2025",
+  "url": "https://www.undp.org/ukraine/press-releases/undp-equips-sesu-cutting-edge-ukrainian-aerial-detection-technology-accelerate-humanitarian-demining-operations"
+ },
+ "undp_ai": {
+  "label": "UNDP Ukraine, 30.07.2025",
+  "url": "https://www.undp.org/ukraine/press-releases/ai-demining-ukrainian-innovators-train-algorithms-detect-explosives-drone-images"
+ },
+ "bees2003": {
+  "label": "Bromenshenk et al., JCWD 7.3, 2003",
+  "url": "https://commons.lib.jmu.edu/cisr-journal/vol7/iss3/5"
+ },
+ "gichd_eff": {
+  "label": "GICHD, Operational Efficiency in Mine Action: Annexes, 2023",
+  "url": "https://www.gichd.org/fileadmin/uploads/gichd/migration/fileadmin/GICHD-resources/rec-documents/external-documents/GICHD_Op_Efficiency_Annexes_Final.pdf"
+ },
+ "imas0410": {
+  "label": "IMAS 04.10 Glossary",
+  "url": "https://www.mineactionstandards.org/standards/04-10/"
+ },
+ "imas0711": {
+  "label": "IMAS 07.11 Land release",
+  "url": "https://www.mineactionstandards.org/standards/07-11/"
+ },
+ "imas0810": {
+  "label": "IMAS 08.10 Non-technical survey",
+  "url": "https://www.mineactionstandards.org/standards/08-10/"
+ },
+ "imas0820": {
+  "label": "IMAS 08.20 Technical survey",
+  "url": "https://www.mineactionstandards.org/standards/08-20/"
+ },
+ "imas0910": {
+  "label": "IMAS 09.10 Clearance requirements",
+  "url": "https://www.mineactionstandards.org/standards/09-10/"
+ },
+ "imas1210": {
+  "label": "IMAS 12.10 Explosive ordnance risk education",
+  "url": "https://www.mineactionstandards.org/standards/12-10/"
+ },
+ "gichd_guide2014": {
+  "label": "GICHD, A Guide to Mine Action, 2014",
+  "url": "https://www.gichd.org/fileadmin/uploads/gichd/Media/GICHD-resources/rec-documents/Guide-to-mine-action-2014.pdf"
+ },
+ "nmac_law": {
+  "label": "Mine Action Centre of Ukraine, legal framework",
+  "url": "https://ua-nmac.org/uk/about/normative"
+ },
+ "nmac_cert": {
+  "label": "Mine Action Centre of Ukraine, how to become an operator",
+  "url": "https://ua-nmac.org/uk/articles/operators/2/yak-staty-operatorom"
+ },
+ "demine_diia": {
+  "label": "Demine Ukraine, 26.11.2024",
+  "url": "https://demine.gov.ua/news/operatory-protyminnoi-diialnosti-zmozhut-sertyfikuvatysia-cherez-portal-diia"
+ },
+ "mineco_cert2025": {
+  "label": "Ministry of Economy of Ukraine, 27.05.2025",
+  "url": "https://me.gov.ua/News/Print/ecb07f90-217e-44b0-9e94-e1f32b78c18e?lang=uk-UA"
+ },
+ "mod_dstu": {
+  "label": "Ministry of Defence of Ukraine, 20.01.2025",
+  "url": "https://mod.gov.ua/news/vikoristannya-bp-la-ta-suputnikovih-znimkiv-dlya-rozminuvannya-zatverdzheno-na-rivni-derzhstandartu"
+ },
+ "suspilne_halo": {
+  "label": "Suspilne Mykolaiv, 15.08.2024",
+  "url": "https://suspilne.media/mykolaiv/814323-kurs-z-rozminuvanna-vid-the-halo-trust-na-mikolaivsini-navcautsa-majbutni-demineri/"
+ },
+ "untc_apmbc": {
+  "label": "UN Treaty Collection, Mine Ban Convention",
+  "url": "https://treaties.un.org/doc/Publication/MTDSG/Volume%20II/Chapter%20XXVI/XXVI-5.en.xml"
+ },
+ "um_fi": {
+  "label": "Ministry for Foreign Affairs of Finland",
+  "url": "https://um.fi/current-affairs/-/asset_publisher/gc654PySnjTX/content/ottawan-jalkavakimiinasopimuksen-irtisanominen-tulee-voimaan"
+ },
+ "apmbc_fi": {
+  "label": "Anti-Personnel Mine Ban Convention: Finland",
+  "url": "https://www.apminebanconvention.org/en/membership/finland"
+ },
+ "yle2026": {
+  "label": "Yle News, 19.10.2026",
+  "url": "https://yle.fi/a/74-20252139"
+ },
+ "ccm_lt": {
+  "label": "Convention on Cluster Munitions, 13MSP Presidency, 2025",
+  "url": "https://www.clusterconvention.org/statement-of-the-13msp-presidency-on-lithuanias-effective-withdrawal-from-the-convention-on-cluster-munitions/"
+ },
+ "laos": {
+  "label": "Lao PDR report under the Convention on Cluster Munitions",
+  "url": "https://www.clusterconvention.org/wp-content/uploads/2024/06/Lao-PDR-Part-B-Detailed-Narrative-Lao-PDR-Final.pdf"
+ },
+ "croatia": {
+  "label": "Anti-Personnel Mine Ban Convention, 09.03.2026",
+  "url": "https://www.apminebanconvention.org/en/news/article/croatia-declares-mined-areas-safe-once-again"
+ },
+ "bih": {
+  "label": "Anti-Personnel Mine Ban Convention: Bosnia and Herzegovina",
+  "url": "https://www.apminebanconvention.org/en/membership/bosnia-and-herzegovina"
+ },
+ "cambodia": {
+  "label": "Anti-Personnel Mine Ban Convention: Cambodia",
+  "url": "https://www.apminebanconvention.org/en/membership/cambodia"
+ },
+ "moz": {
+  "label": "Arms Control Association, 10.2015",
+  "url": "https://armscontrol.org/act/2015-10/news-briefs/mozambique-declared-free-landmines"
+ },
+ "lapland": {
+  "label": "Finnish Military Museum, Engineers in the Lapland War",
+  "url": "https://infotaulu.museomilitaria.fi/en/lapland-war/engineers-during-the-lapland-war"
+ },
+ "dsns_rules": {
+  "label": "SESU safety portal, 04.01.2026",
+  "url": "https://bezpeka.dsns.gov.ua/materials/vybukhonebezpechni-predmety-ta-pravyla-povodzhennya-z-nymy"
+ },
+ "dsns_signs": {
+  "label": "SESU safety portal: warning signs",
+  "url": "https://bezpeka.dsns.gov.ua/materials/oznaky-nebezpechnykh-terytoriy-yikh-markuvannya-ta-systemy-poznachennya"
+ },
+ "dsns_types": {
+  "label": "SESU safety portal: types of mines",
+  "url": "https://bezpeka.dsns.gov.ua/materials/vydy-min-zahalnyy-ohlyad-ta-pravyla-bezpeky"
+ },
+ "icrc_pfm": {
+  "label": "ICRC leaflet on PFM-1, 2026",
+  "url": "https://blogs.icrc.org/app/uploads/sites/98/2026/06/PFM-Pryanyk_A5_ukr.pdf"
+ },
+ "unicef_poster": {
+  "label": "UNICEF Ukraine, mine safety poster",
+  "url": "https://www.unicef.org/ukraine/media/30821/file/A1_Mines%20Poster-2.pdf"
+ },
+ "unicef2025": {
+  "label": "UNICEF Ukraine, 21.01.2025",
+  "url": "https://www.unicef.org/ukraine/en/stories/fostering-culture-safety-among-children-and-youth-making-mine-safety-rules-known-children"
+ },
+ "undp_campaign": {
+  "label": "UNDP Ukraine, 08.07.2026",
+  "url": "https://www.undp.org/ukraine/press-releases/notice-changes-third-wave-mine-safety-information-campaign-launches-ukraine"
+ },
+ "evorog": {
+  "label": "Cabinet of Ministers of Ukraine, 10.08.2022",
+  "url": "https://www.kmu.gov.ua/news/znaishly-vybukhonebezpechni-predmety-povidomte-dsns-ukrainy-cherez-chatbot-ievoroh"
+ },
+ "dsns_map": {
+  "label": "SESU map «Demining of Ukraine»",
+  "url": "https://mine.dsns.gov.ua/"
+ },
+ "unmas_ua": {
+  "label": "UNMAS Ukraine",
+  "url": "https://unmas.org/en/ukraine"
+ },
+ "bezpeka_info": {
+  "label": "UNICEF Ukraine, 02.2023",
+  "url": "https://www.unicef.org/ukraine/en/press-releases/mine-safety-website"
+ },
+ "fimod2025": {
+  "label": "Finnish Ministry of Defence, 19.06.2025",
+  "url": "https://www.globalsecurity.org/military/library/news/2025/06/mil-250619-finmod01.htm"
+ }
+}

@@ -1,0 +1,352 @@
+{
+ "order": 5,
+ "published": "2026-12-14",
+ "path": {
+  "en": "/types-of-landmines/",
+  "fi": "/fi/miinatyypit/",
+  "uk": "/uk/vydy-min/"
+ },
+ "en": {
+  "nav": "Types of landmines",
+  "card": "Anti-personnel and anti-vehicle mines, the PFM-1 butterfly mine, tripwires, cluster submunitions and other unexploded ordnance.",
+  "seo_title": "Types of landmines: butterfly mine, PFM-1, tripwires, UXO | GMAH",
+  "h1": "Types of landmines and explosive ordnance: from the butterfly mine to UXO",
+  "description": "Anti-personnel mines, the PFM-1 butterfly mine, tripwires, anti-vehicle mines, cluster munitions and UXO: how to recognise them and why they are dangerous.",
+  "keywords": [
+   "types of landmines",
+   "butterfly mine",
+   "PFM-1",
+   "anti personnel mine",
+   "UXO",
+   "tripwire mine",
+   "cluster munitions"
+  ],
+  "lead": "Mines and unexploded ordnance come in many shapes: some look like toys or plastic litter, others are hidden by a thin wire in the grass. Knowing what they look like helps people stay away from them. Never touch any of these objects.",
+  "facts": [
+   [
+    "~30 m",
+    "deadly radius of a bounding tripwire mine"
+   ],
+   [
+    "smartphone-sized",
+    "the PFM-1 butterfly mine"
+   ],
+   [
+    "101 / 112",
+    "call if you see one in Ukraine"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "what-is",
+    "h": "What counts as explosive ordnance",
+    "p": [
+     "International standards use the term explosive ordnance for mines, cluster munitions, unexploded and abandoned ordnance, booby traps and improvised explosive devices. {src:imas0410} Unexploded ordnance (UXO) means shells, bombs, rockets and grenades that were fired or dropped but did not explode. They are still dangerous decades later."
+    ]
+   },
+   {
+    "id": "anti-personnel",
+    "h": "Anti-personnel mines",
+    "p": [
+     "Anti-personnel mines are designed to kill or injure people. They are often set off by stepping on them or by a tripwire. {src:dsns_types}"
+    ],
+    "cards": [
+     [
+      "Pressure mines",
+      "Buried or lying on the ground and set off by a person’s weight. Some contain almost no metal, like the PMA-2, which makes them hard to find with a detector. {src:jrc2003}"
+     ],
+     [
+      "Tripwire mines",
+      "Fragmentation mines set off when someone touches a thin wire. A bounding mine jumps to 90–110 cm before exploding and is deadly within about 30 m. {src:unicef_poster} Hand grenades are often used for tripwires too. {src:dsns_rules}"
+     ],
+     [
+      "Remotely scattered mines",
+      "Mines dropped from rockets, aircraft or drones land on the surface over large areas. {src:dsns_types}"
+     ]
+    ]
+   },
+   {
+    "id": "butterfly",
+    "h": "The PFM-1 butterfly mine",
+    "p": [
+     "The PFM-1, also called «butterfly» or «petal», is a small plastic anti-personnel mine, green or brown, about the size of a smartphone. It explodes under light pressure and is hard to see in grass or leaves. {src:icrc_pfm} {src:dsns_rules}",
+     "These mines are scattered in large numbers, so if you see one, there are probably others nearby. Some versions self-destruct after a time, but no one should rely on that. {src:icrc_pfm}"
+    ]
+   },
+   {
+    "id": "anti-vehicle",
+    "h": "Anti-vehicle mines",
+    "p": [
+     "Anti-vehicle (anti-tank) mines are larger and are designed to destroy vehicles. They are dangerous for tractors, cars and farm machinery. {src:dsns_rules}"
+    ]
+   },
+   {
+    "id": "cluster",
+    "h": "Cluster munitions",
+    "p": [
+     "Cluster munitions scatter dozens or hundreds of small submunitions over a wide area. Many fail to explode and stay live in the ground. {src:dsns_rules} The 9N235 submunition used in Smerch rockets, for example, has six metal petals at the tail. {src:unicef_poster}",
+     "In Ukraine the area contaminated by cluster munition remnants is largest in Kharkiv, Mykolaiv and Kherson regions. {src:mar2026}"
+    ]
+   },
+   {
+    "id": "uxo",
+    "h": "Shells, grenades, booby traps and improvised devices",
+    "list": [
+     "Mortar and artillery shells, rockets and aerial bombs that did not explode; their fuzes can be very sensitive. {src:dsns_rules}",
+     "Hand grenades and rifle grenades. {src:dsns_rules}",
+     "Booby traps disguised as toys, bags, books or other everyday items. {src:dsns_rules}",
+     "Improvised mines and explosive devices; worldwide they caused more casualties in 2025 than any other type. {src:lm2026}"
+    ],
+    "p2": [
+     "If you see any of these objects, stop, do not touch it, leave by the same way and call 101 or 112. Full rules: {page:mine-safety|What to do if you find a mine}."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "What is a butterfly mine?",
+    "The PFM-1 «butterfly» is a small plastic anti-personnel mine, green or brown, about the size of a smartphone. It explodes under light pressure and is scattered in large numbers."
+   ],
+   [
+    "What is UXO?",
+    "Unexploded ordnance: shells, bombs, rockets, grenades and submunitions that were fired or dropped but did not explode. They remain dangerous for decades."
+   ],
+   [
+    "How does a tripwire mine work?",
+    "A thin wire is stretched across a path; touching it sets off a fragmentation mine. A bounding mine jumps to about one metre before exploding."
+   ],
+   [
+    "What is the difference between anti-personnel and anti-vehicle mines?",
+    "Anti-personnel mines are made to kill or injure people and need little pressure. Anti-vehicle mines are larger and are made to destroy vehicles."
+   ]
+  ]
+ },
+ "fi": {
+  "nav": "Miinatyypit",
+  "card": "Jalkaväki- ja panssarimiinat, PFM-1 «perhosmiina», ansalangat, rypäleammusten tytärammukset ja muut räjähtämättömät ammukset.",
+  "seo_title": "Miinatyypit: jalkaväkimiina, perhosmiina, ansalanka | GMAH",
+  "h1": "Miina- ja räjähdetyypit: perhosmiinasta räjähtämättömiin ammuksiin",
+  "description": "Jalkaväkimiinat, PFM-1-perhosmiina, ansalangat, panssarimiinat, rypäleammukset ja räjähtämättömät ammukset: miten ne tunnistaa ja miksi ne ovat vaarallisia.",
+  "keywords": [
+   "jalkaväkimiina",
+   "maamiina",
+   "miinatyypit",
+   "perhosmiina",
+   "räjähteet",
+   "rypälepommi"
+  ],
+  "lead": "Miinoja ja räjähtämättömiä ammuksia on monenlaisia: jotkin näyttävät leluilta tai muoviroskalta, toiset piiloutuvat ohueen lankaan ruohikossa. Kun tietää, miltä ne näyttävät, osaa pysyä niistä kaukana. Älä koskaan koske näihin esineisiin.",
+  "facts": [
+   [
+    "~30 m",
+    "hyppäävän ansalankamiinan tappava säde"
+   ],
+   [
+    "älypuhelimen kokoinen",
+    "PFM-1-perhosmiina"
+   ],
+   [
+    "101 / 112",
+    "soita, jos näet sellaisen Ukrainassa"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "what-is",
+    "h": "Mitä räjähteillä tarkoitetaan",
+    "p": [
+     "Kansainväliset standardit käyttävät käsitettä räjähteet (explosive ordnance) miinoista, rypäleammuksista, räjähtämättömistä ja hylätyistä ammuksista, ansoista ja improvisoiduista räjähteistä. {src:imas0410} Räjähtämättömät ammukset (UXO) ovat kranaatteja, pommeja, raketteja ja käsikranaatteja, jotka ammuttiin tai pudotettiin mutta jotka eivät räjähtäneet. Ne ovat vaarallisia vielä vuosikymmenien päästä."
+    ]
+   },
+   {
+    "id": "anti-personnel",
+    "h": "Jalkaväkimiinat",
+    "p": [
+     "Jalkaväkimiinat on tarkoitettu tappamaan tai vammauttamaan ihmisiä. Ne laukeavat usein, kun niiden päälle astutaan tai ansalankaan kosketaan. {src:dsns_types}"
+    ],
+    "cards": [
+     [
+      "Painemiinat",
+      "Maahan haudattuja tai maassa olevia miinoja, jotka laukeavat ihmisen painosta. Joissakin ei ole juuri lainkaan metallia, kuten PMA-2:ssa, joten niitä on vaikea löytää ilmaisimella. {src:jrc2003}"
+     ],
+     [
+      "Ansalankamiinat",
+      "Sirpalemiinoja, jotka laukeavat, kun joku koskettaa ohutta lankaa. Hyppäävä miina ponnahtaa 90–110 cm:n korkeuteen ennen räjähdystä ja on tappava noin 30 metrin säteellä. {src:unicef_poster} Myös käsikranaatteja käytetään usein ansalangoissa. {src:dsns_rules}"
+     ],
+     [
+      "Kaukolevitetyt miinat",
+      "Raketeista, lentokoneista tai drooneista pudotettuja miinoja, jotka päätyvät maan pinnalle laajoille alueille. {src:dsns_types}"
+     ]
+    ]
+   },
+   {
+    "id": "butterfly",
+    "h": "PFM-1-perhosmiina",
+    "p": [
+     "PFM-1, jota kutsutaan myös perhoseksi tai terälehdeksi, on pieni vihreä tai ruskea muovinen jalkaväkimiina, suunnilleen älypuhelimen kokoinen. Se räjähtää kevyestä painalluksesta, ja sitä on vaikea nähdä ruohossa tai lehtien seassa. {src:icrc_pfm} {src:dsns_rules}",
+     "Näitä miinoja levitetään suuria määriä, joten jos näet yhden, lähellä on todennäköisesti muitakin. Jotkin versiot tuhoutuvat itsestään ajan kuluttua, mutta siihen ei pidä luottaa. {src:icrc_pfm}"
+    ]
+   },
+   {
+    "id": "anti-vehicle",
+    "h": "Panssarimiinat",
+    "p": [
+     "Panssari- eli ajoneuvomiinat ovat suurempia, ja ne on tarkoitettu tuhoamaan ajoneuvoja. Ne ovat vaarallisia traktoreille, autoille ja maatalouskoneille. {src:dsns_rules}"
+    ]
+   },
+   {
+    "id": "cluster",
+    "h": "Rypäleammukset",
+    "p": [
+     "Rypäleammus levittää kymmeniä tai satoja pieniä tytärammuksia laajalle alueelle. Monet eivät räjähdä ja jäävät maahan toimintakuntoisina. {src:dsns_rules} Esimerkiksi Smertš-raketeissa käytetyn 9N235-tytärammuksen pyrstössä on kuusi metallista terälehteä. {src:unicef_poster}",
+     "Ukrainassa rypäleammusten jäänteiden saastuttama alue on suurin Harkovan, Mykolajivin ja Hersonin alueilla. {src:mar2026}"
+    ]
+   },
+   {
+    "id": "uxo",
+    "h": "Kranaatit, käsikranaatit, ansat ja improvisoidut räjähteet",
+    "list": [
+     "Räjähtämättömät kranaatinheitin- ja tykistökranaatit, raketit ja lentopommit; niiden sytyttimet voivat olla hyvin herkkiä. {src:dsns_rules}",
+     "Käsikranaatit ja kiväärikranaatit. {src:dsns_rules}",
+     "Leluiksi, laukuiksi, kirjoiksi tai muiksi arkiesineiksi naamioidut ansat. {src:dsns_rules}",
+     "Improvisoidut miinat ja räjähteet; maailmanlaajuisesti ne aiheuttivat vuonna 2025 enemmän uhreja kuin mikään muu tyyppi. {src:lm2026}"
+    ],
+    "p2": [
+     "Jos näet minkä tahansa näistä esineistä, pysähdy, älä koske, poistu samaa reittiä ja soita 101 tai 112. Kaikki ohjeet: {page:mine-safety|Mitä tehdä, jos löydät miinan}."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Mikä on perhosmiina?",
+    "PFM-1-perhosmiina on pieni vihreä tai ruskea muovinen jalkaväkimiina, suunnilleen älypuhelimen kokoinen. Se räjähtää kevyestä painalluksesta, ja sitä levitetään suuria määriä."
+   ],
+   [
+    "Mitä ovat räjähtämättömät ammukset?",
+    "Kranaatteja, pommeja, raketteja, käsikranaatteja ja tytärammuksia, jotka ammuttiin tai pudotettiin mutta jotka eivät räjähtäneet. Ne ovat vaarallisia vuosikymmeniä."
+   ],
+   [
+    "Miten ansalankamiina toimii?",
+    "Polun poikki viritetään ohut lanka; siihen koskeminen laukaisee sirpalemiinan. Hyppäävä miina ponnahtaa noin metrin korkeuteen ennen räjähdystä."
+   ],
+   [
+    "Mikä ero on jalkaväki- ja panssarimiinalla?",
+    "Jalkaväkimiina on tehty tappamaan tai vammauttamaan ihmisiä, ja se laukeaa pienestä painosta. Panssarimiina on suurempi ja tarkoitettu tuhoamaan ajoneuvoja."
+   ]
+  ]
+ },
+ "uk": {
+  "nav": "Види мін",
+  "card": "Протипіхотні й протитранспортні міни, «Пелюстка» ПФМ-1, розтяжки, касетні суббоєприпаси та інші нерозірвані боєприпаси.",
+  "seo_title": "Види мін: «пелюстка» ПФМ-1, розтяжки, нерозірвані снаряди | GMAH",
+  "h1": "Види мін і вибухонебезпечних предметів: від «пелюстки» до нерозірваних снарядів",
+  "description": "Протипіхотні міни, «пелюстка» ПФМ-1, розтяжки, протитанкові міни, касетні боєприпаси та нерозірвані снаряди: як їх розпізнати і чому вони небезпечні.",
+  "keywords": [
+   "види мін",
+   "протипіхотна міна",
+   "пелюстка міна",
+   "ПФМ-1",
+   "розтяжка",
+   "касетні боєприпаси"
+  ],
+  "lead": "Міни й нерозірвані боєприпаси бувають різними: одні схожі на іграшки чи пластикове сміття, інші ховаються за тонким дротом у траві. Знаючи, як вони виглядають, легше триматися від них подалі. Ніколи не торкайтеся цих предметів.",
+  "facts": [
+   [
+    "~30 м",
+    "смертельний радіус вистрибувальної міни на розтяжці"
+   ],
+   [
+    "як смартфон",
+    "розмір міни «пелюстка» ПФМ-1"
+   ],
+   [
+    "101 / 112",
+    "телефонуйте, якщо побачили таку в Україні"
+   ]
+  ],
+  "sections": [
+   {
+    "id": "what-is",
+    "h": "Що таке вибухонебезпечні предмети",
+    "p": [
+     "Міжнародні стандарти називають вибухонебезпечними предметами міни, касетні боєприпаси, нерозірвані та покинуті боєприпаси, мінні пастки і саморобні вибухові пристрої. {src:imas0410} Нерозірвані боєприпаси — це снаряди, бомби, ракети й гранати, які вистрілили чи скинули, але вони не вибухнули. Вони небезпечні навіть через десятиліття."
+    ]
+   },
+   {
+    "id": "anti-personnel",
+    "h": "Протипіхотні міни",
+    "p": [
+     "Протипіхотні міни створені, щоб убивати або калічити людей. Найчастіше вони спрацьовують, коли на них наступають або зачіпають розтяжку. {src:dsns_types}"
+    ],
+    "cards": [
+     [
+      "Натискні міни",
+      "Закопані або лежать на землі й спрацьовують від ваги людини. Деякі майже не містять металу, як ПМА-2, тому їх важко знайти міношукачем. {src:jrc2003}"
+     ],
+     [
+      "Міни на розтяжках",
+      "Осколкові міни, що спрацьовують, коли хтось зачіпає тонкий дріт. Вистрибувальна міна підстрибує на 90–110 см перед вибухом і смертельна в радіусі близько 30 м. {src:unicef_poster} Для розтяжок часто використовують і ручні гранати. {src:dsns_rules}"
+     ],
+     [
+      "Міни дистанційного мінування",
+      "Міни, скинуті ракетами, літаками чи дронами, лежать на поверхні на великих площах. {src:dsns_types}"
+     ]
+    ]
+   },
+   {
+    "id": "butterfly",
+    "h": "Міна «Пелюстка» ПФМ-1",
+    "p": [
+     "ПФМ-1, яку називають «пелюсткою» або «метеликом», — невелика пластикова протипіхотна міна зеленого чи коричневого кольору, розміром приблизно зі смартфон. Вона вибухає від легкого натискання, і її важко помітити в траві чи листі. {src:icrc_pfm} {src:dsns_rules}",
+     "Такі міни розкидають у великій кількості, тож якщо ви побачили одну, поруч, імовірно, є й інші. Деякі модифікації самоліквідуються з часом, але покладатися на це не можна. {src:icrc_pfm}"
+    ]
+   },
+   {
+    "id": "anti-vehicle",
+    "h": "Протитранспортні міни",
+    "p": [
+     "Протитранспортні (протитанкові) міни більші й створені для знищення техніки. Вони небезпечні для тракторів, автомобілів і сільгосптехніки. {src:dsns_rules}"
+    ]
+   },
+   {
+    "id": "cluster",
+    "h": "Касетні боєприпаси",
+    "p": [
+     "Касетний боєприпас розкидає десятки або сотні малих суббоєприпасів на велику площу. Багато з них не вибухають і залишаються в землі боєздатними. {src:dsns_rules} Наприклад, суббоєприпас 9Н235 з ракет «Смерч» має шість металевих пелюсток на хвостовику. {src:unicef_poster}",
+     "В Україні найбільша площа, забруднена залишками касетних боєприпасів, — на Харківщині, Миколаївщині та Херсонщині. {src:mar2026}"
+    ]
+   },
+   {
+    "id": "uxo",
+    "h": "Снаряди, гранати, мінні пастки та саморобні пристрої",
+    "list": [
+     "Нерозірвані мінометні міни, артилерійські снаряди, ракети й авіабомби; їхні підривники можуть бути дуже чутливими. {src:dsns_rules}",
+     "Ручні та рушничні гранати. {src:dsns_rules}",
+     "Мінні пастки, замасковані під іграшки, сумки, книжки чи інші побутові речі. {src:dsns_rules}",
+     "Саморобні міни й вибухові пристрої; у світі у 2025 році вони спричинили більше жертв, ніж будь-який інший тип. {src:lm2026}"
+    ],
+    "p2": [
+     "Якщо ви побачили будь-який із цих предметів, зупиніться, не торкайтеся, вийдіть тим самим шляхом і телефонуйте 101 або 112. Усі правила: {page:mine-safety|Що робити, якщо знайшли міну}."
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "Що таке міна «пелюстка»?",
+    "ПФМ-1 «Пелюстка» — невелика пластикова протипіхотна міна зеленого чи коричневого кольору, розміром зі смартфон. Вона вибухає від легкого натискання і розкидається у великій кількості."
+   ],
+   [
+    "Що таке нерозірвані боєприпаси?",
+    "Снаряди, бомби, ракети, гранати й суббоєприпаси, які вистрілили чи скинули, але вони не вибухнули. Вони небезпечні десятиліттями."
+   ],
+   [
+    "Як працює міна на розтяжці?",
+    "Через стежку натягують тонкий дріт; дотик до нього підриває осколкову міну. Вистрибувальна міна підстрибує приблизно на метр перед вибухом."
+   ],
+   [
+    "Чим протипіхотна міна відрізняється від протитанкової?",
+    "Протипіхотна міна створена, щоб убивати чи калічити людей, і спрацьовує від невеликого тиску. Протитанкова більша і призначена для знищення техніки."
+   ]
+  ]
+ }
+}
