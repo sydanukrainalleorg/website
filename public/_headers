@@ -1,0 +1,7 @@
+# RSS feeds are for readers, not for the search index.
+/news/feed.xml
+  X-Robots-Tag: noindex
+/fi/uutiset/feed.xml
+  X-Robots-Tag: noindex
+/uk/novyny/feed.xml
+  X-Robots-Tag: noindex

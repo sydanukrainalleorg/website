@@ -645,6 +645,11 @@ async function handleTelegramSetup(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // SEO: one host only. www.sydanukrainalle.org → sydanukrainalle.org (permanent).
+    if (url.hostname === "www.sydanukrainalle.org" && (request.method === "GET" || request.method === "HEAD")) {
+      url.hostname = "sydanukrainalle.org";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/callback") return handleCallback(request, env);
     if (url.pathname === "/api/chat") return handleChat(request, env);
     if (url.pathname === "/api/notify") return handleNotify(request, env);

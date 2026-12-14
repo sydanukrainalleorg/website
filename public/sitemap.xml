@@ -63,6 +63,24 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/safeground/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/safeground/"/>
   </url>
+  <url><loc>https://sydanukrainalle.org/mine-detection-dogs/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinakoirat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinakoirat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+  </url>
+  <url><loc>https://sydanukrainalle.org/fi/miinakoirat/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://sydanukrainalle.org/uk/minno-rozshukovi-sobaky/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://sydanukrainalle.org/fi/miinakoirat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sydanukrainalle.org/mine-detection-dogs/"/>
+  </url>
 <!-- news:start -->
   <url><loc>https://sydanukrainalle.org/news/</loc><lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sydanukrainalle.org/news/"/>
