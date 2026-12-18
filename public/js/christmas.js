@@ -106,7 +106,7 @@
     btn.disabled=true;note.className='form-note';note.textContent=card?X.redirecting:T.sending;
     fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
       type:sel.value,qty:n(),name:name,email:email,phone:v('o-phone'),recipient:v('o-rec'),recipient_email:recEmail,greeting:v('o-greet'),
-      method:v('o-pay'),consent:true,lang:document.documentElement.lang,website:v('o-website')
+      method:v('o-pay'),consent:true,src:(function(){try{return JSON.parse(sessionStorage.getItem('gmah_src')||'null')}catch(e){return null}})(),lang:document.documentElement.lang,website:v('o-website')
     })}).then(function(r){return r.json().catch(function(){return {ok:false}})}).then(function(d){
       if(d&&d.ok&&d.checkout){window.gmahConv&&gmahConv('gift');location.href=d.checkout;return}
       if(d&&d.ok&&d.invoice){window.gmahConv&&gmahConv('gift');note.textContent='';render(d.invoice,d.pay,d.mailed,name,email)}

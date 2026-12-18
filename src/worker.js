@@ -237,6 +237,20 @@ ${attachments ? `<p>${t.pdf}</p>` : ""}
   return r.ok;
 }
 
+// Where the visitor came from (set by /js/consent.js on the first page of the visit). Russian, for Telegram.
+function srcText(o) {
+  if (!o || typeof o !== "object") return "неизвестно (страница без отметки источника)";
+  const v = (x) => clean(String(x ?? ""), 80);
+  const parts = [];
+  if (o.g) parts.push("Google Ads (клик по объявлению)");
+  if (o.f) parts.push("Facebook / Instagram");
+  if (v(o.s) || v(o.m) || v(o.c)) parts.push(`метка: ${[v(o.s), v(o.m), v(o.c)].filter(Boolean).join(" / ")}`);
+  if (v(o.r)) parts.push(`пришёл с сайта ${v(o.r)}`);
+  if (!parts.length) parts.push("прямой заход (ссылка из письма, мессенджера, закладки или набран адрес)");
+  if (v(o.l)) parts.push(`первая страница: ${v(o.l)}`);
+  return parts.join(" · ").slice(0, 450);
+}
+
 async function handleNotify(request, env) {
   if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
   let data;
@@ -257,6 +271,7 @@ async function handleNotify(request, env) {
   const recipient = clean(data.recipient, 100);
   const greeting = clean(data.greeting, 300);
   const recipientEmail = clean(data.recipient_email, 120);
+  const src = srcText(data.src);
   if (recipientEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) return json({ ok: false, error: "invalid" }, 400);
   if (!need || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || data.consent !== true) {
     return json({ ok: false, error: "invalid" }, 400);
@@ -283,7 +298,7 @@ async function handleNotify(request, env) {
   if (method === "card") { // pay online: the e-card and the Telegram message follow the payment (src/stripe.js)
     if (!inv) return json({ ok: false, error: "invalid" }, 400);
     try {
-      const r = await startCheckout(env, { need, key: clean(data.type, 20), qty, lang, no: inv.no, name, email, phone, recipient, recipientEmail, greeting, country: request.cf?.country || "—" });
+      const r = await startCheckout(env, { need, key: clean(data.type, 20), qty, lang, no: inv.no, name, email, phone, recipient, recipientEmail, greeting, country: request.cf?.country || "—", src });
       return json(r, r.ok ? 200 : 503);
     } catch (e) {
       console.log("checkout failed", e?.message || e);
@@ -307,6 +322,7 @@ async function handleNotify(request, env) {
     `\nEmail: ${email}\nИмя: ${name}\nТелефон / WhatsApp: ${phone}\n` +
     `Язык сайта: ${LANGS[lang]}\n` +
     `Страна посетителя: ${request.cf?.country || "—"}\n` +
+    `Откуда пришёл: ${src}\n` +
     `Время (Хельсинки): ${time}`;
 
   const msg = { chat_id: env.TELEGRAM_CHAT_ID, text };

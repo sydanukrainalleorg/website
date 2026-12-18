@@ -1,3 +1,7 @@
+// Order source: where this visit came from (first page of the visit). Kept in sessionStorage on the
+// visitor's device only and sent with an order form, so we know which channel brought the order.
+(function(){try{if(sessionStorage.getItem('gmah_src'))return;var q=new URLSearchParams(location.search),h='';try{h=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(h===location.hostname)h='';sessionStorage.setItem('gmah_src',JSON.stringify({r:h,s:q.get('utm_source')||'',m:q.get('utm_medium')||'',c:q.get('utm_campaign')||'',g:(q.get('gclid')||q.get('gbraid')||q.get('wbraid'))?1:0,f:q.get('fbclid')?1:0,l:location.pathname}))}catch(e){}})();
+
 /* GMAH: Google tag with Consent Mode v2 and a cookie banner.
    Nothing is stored and no ad cookies are set until the visitor clicks "Accept".
    Default for everyone: denied. The choice is kept in localStorage ("gmah-consent"). */

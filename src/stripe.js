@@ -41,7 +41,7 @@ const tg = (env, body) =>
 export async function startCheckout(env, o) {
   if (!env.STRIPE_SECRET_KEY) return { ok: false, error: "card_not_configured" };
   const page = SITE + (o.need.gift ? (PAGES[o.lang] || PAGES.en) : (HOME[o.lang] || HOME.en));
-  const meta = { k: o.key, q: o.qty, l: o.lang, r: o.recipient, re: o.recipientEmail, g: o.greeting, b: o.name, be: o.email, n: o.no, ph: o.phone, co: o.country };
+  const meta = { k: o.key, q: o.qty, l: o.lang, r: o.recipient, re: o.recipientEmail, g: o.greeting, b: o.name, be: o.email, n: o.no, ph: o.phone, co: o.country, src: o.src || "" };
   const s = await stripe(env, "POST", "checkout/sessions", {
     mode: "payment",
     locale: o.lang === "fi" ? "fi" : o.lang === "en" ? "en" : "auto",
@@ -62,7 +62,7 @@ export async function startCheckout(env, o) {
 export async function startMemberCheckout(env, o) {
   if (!env.STRIPE_SECRET_KEY) return { ok: false, error: "card_not_configured" };
   const page = SITE + (HOME[o.lang] || HOME.en);
-  const meta = { t: "member", k: o.tier, p: o.period, l: o.lang, b: o.name, be: o.email, n: o.no, ph: o.phone, co: o.country };
+  const meta = { t: "member", k: o.tier, p: o.period, l: o.lang, b: o.name, be: o.email, n: o.no, ph: o.phone, co: o.country, src: o.src || "" };
   const s = await stripe(env, "POST", "checkout/sessions", {
     mode: "subscription",
     locale: o.lang === "fi" ? "fi" : o.lang === "en" ? "en" : "auto",
@@ -106,7 +106,7 @@ async function fulfill(env, sessionId, needs, pay) {
         ? `E-открытка: ${card.ok ? `✅ отправлена автоматически на ${card.to}${card.copy ? ` (копия покупателю ${card.copy})` : ""}` : "❌ не отправилась — нажмите кнопку ниже"}\n` +
           `Получатель: ${c.r || "сам покупатель"}\nПоздравление: ${c.g || "—"}\n`
         : `Нужно: ${need.company ? "отправить e-открытку и выполнить пакет (логотип, пост, фотоотчёты)" : "связаться с покупателем"}\n`) +
-      `\nПокупатель: ${c.b || "—"}\nEmail: ${c.be || "—"}\nТелефон / WhatsApp: ${m.ph || "—"}\nСтрана посетителя: ${m.co || "—"}\n` +
+      `\nПокупатель: ${c.b || "—"}\nEmail: ${c.be || "—"}\nТелефон / WhatsApp: ${m.ph || "—"}\nСтрана посетителя: ${m.co || "—"}\nОткуда пришёл: ${m.src || "неизвестно"}\n` +
       `Время (Хельсинки): ${new Date().toLocaleString("ru-RU", { timeZone: "Europe/Helsinki" })}`;
     const body = { text };
     if (need.gift && !need.company && !card.ok && env.TELEGRAM_WEBHOOK_SECRET) {
@@ -131,7 +131,7 @@ async function fulfillMember(env, s, res) {
       `Уровень: ${TIER_RU[m.k] || m.k}\n` +
       `Оплата: ${m.p === "y" ? "раз в год" : "ежемесячно"}, первый платёж €${res.eur}, дальше списывается автоматически\n` +
       `Заявка: ${m.n || "—"}\n` +
-      `\nИмя / компания: ${m.b || "—"}\nEmail: ${m.be || "—"}\nТелефон / WhatsApp: ${m.ph || "—"}\nСтрана посетителя: ${m.co || "—"}\n` +
+      `\nИмя / компания: ${m.b || "—"}\nEmail: ${m.be || "—"}\nТелефон / WhatsApp: ${m.ph || "—"}\nСтрана посетителя: ${m.co || "—"}\nОткуда пришёл: ${m.src || "неизвестно"}\n` +
       `Время (Хельсинки): ${new Date().toLocaleString("ru-RU", { timeZone: "Europe/Helsinki" })}\n\n` +
       `Нужно: утвердить в правлении, внести в реестр членов, отправить приветственное письмо. Отменить подписку: Stripe → Subscriptions.`;
     await tg(env, { text });
