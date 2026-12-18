@@ -44,9 +44,9 @@ const ECARD_T = {
 };
 
 const VIEW_T = {
-  en: { title: "A Christmas card for you", tap: "Tap to open", to: "To", from: "From", music: "Music: “Shchedryk” by Mykola Leontovych (1916), known as Carol of the Bells", play: "▶ Play music", pause: "❚❚ Pause music" },
-  fi: { title: "Joulukortti sinulle", tap: "Avaa napauttamalla", to: "Kenelle", from: "Keneltä", music: "Musiikki: Mykola Leontovytš, ”Štšedryk” (1916), tunnetaan nimellä Carol of the Bells", play: "▶ Soita musiikki", pause: "❚❚ Tauko" },
-  uk: { title: "Різдвяна листівка для вас", tap: "Натисніть, щоб відкрити", to: "Кому", from: "Від", music: "Музика: Микола Леонтович, «Щедрик» (1916)", play: "▶ Увімкнути музику", pause: "❚❚ Пауза" },
+  en: { title: "A Christmas card for you", tap: "Tap to open", to: "To", from: "From", music: "Music: “Shchedryk” by Mykola Leontovych (1916), known as Carol of the Bells", play: "▶ Play music", pause: "❚❚ Pause music", shareH: "Share this card", wa: "Share on WhatsApp", copy: "Copy link", copied: "✓ Link copied", more: "Share…", shareText: "A Christmas card from Global Mine Action Hub 🎄" },
+  fi: { title: "Joulukortti sinulle", tap: "Avaa napauttamalla", to: "Kenelle", from: "Keneltä", music: "Musiikki: Mykola Leontovytš, ”Štšedryk” (1916), tunnetaan nimellä Carol of the Bells", play: "▶ Soita musiikki", pause: "❚❚ Tauko", shareH: "Jaa tämä kortti", wa: "Jaa WhatsAppissa", copy: "Kopioi linkki", copied: "✓ Linkki kopioitu", more: "Jaa…", shareText: "Joulukortti Global Mine Action Hubilta 🎄" },
+  uk: { title: "Різдвяна листівка для вас", tap: "Натисніть, щоб відкрити", to: "Кому", from: "Від", music: "Музика: Микола Леонтович, «Щедрик» (1916)", play: "▶ Увімкнути музику", pause: "❚❚ Пауза", shareH: "Поділитися листівкою", wa: "Поділитися у WhatsApp", copy: "Скопіювати посилання", copied: "✓ Посилання скопійовано", more: "Поділитися…", shareText: "Різдвяна листівка від Global Mine Action Hub 🎄" },
 };
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -73,6 +73,8 @@ async function viewLink(secret, c) {
   return `${SITE}/api/card?v=${v}&s=${await ecardSign(secret, "view:" + v)}`;
 }
 
+const waLink = (l, url) => `https://wa.me/?text=${encodeURIComponent((VIEW_T[l] || VIEW_T.en).shareText + "\n" + url)}`;
+
 const hasMusic = (k) => (CARDS[k]?.eur || 0) >= MUSIC_FROM;
 
 export function ecardHtml(c, needs, pay, view) {
@@ -89,7 +91,7 @@ ${view ? `<a href="${view}">` : ""}<img src="${SITE}/img/cards/${k}-600.jpg" wid
 <h1 style="margin:0 0 14px;font-size:28px;color:${col}">${esc(t.hi(c.r))}</h1>
 <p style="font-size:18px;line-height:1.5;margin:0 0 16px">${t.wish(buyer || "Global Mine Action Hub")}<sup>*</sup></p>
 ${c.g ? `<p style="font-size:18px;font-style:italic;border-left:3px solid #D4A23A;padding:4px 0 4px 14px;margin:0 0 18px">“${esc(c.g)}”<br><span style="font-size:14px;font-style:normal">— ${buyer}</span></p>` : ""}
-${view ? `<p style="text-align:center;margin:0 0 22px;font-family:Arial,sans-serif"><a href="${view}" style="display:inline-block;background:${col};color:#fff;text-decoration:none;padding:14px 24px;border-radius:30px;font-size:17px;font-weight:bold">${t.open}</a><br><span style="font-size:13px;color:#55604F">${t.openSub}</span></p>` : ""}
+${view ? `<p style="text-align:center;margin:0 0 22px;font-family:Arial,sans-serif"><a href="${view}" style="display:inline-block;background:${col};color:#fff;text-decoration:none;padding:14px 24px;border-radius:30px;font-size:17px;font-weight:bold">${t.open}</a><br><span style="font-size:13px;color:#55604F">${t.openSub}</span><br><a href="${waLink(l, view)}" style="display:inline-block;margin-top:10px;color:#1E7F4F;font-size:14px;font-weight:bold">💬 ${(VIEW_T[l] || VIEW_T.en).wa}</a></p>` : ""}
 <p style="font-size:15px;margin:0 0 20px;font-family:Arial,sans-serif">${t.sign}</p>
 <div style="border:2px dashed ${col};border-radius:8px;padding:14px 16px;margin:0 0 18px;text-align:center;font-family:Arial,sans-serif">
 <p style="font-size:17px;font-weight:bold;color:${col};margin:0 0 6px">🎄 ${t.ctaH}</p>
@@ -173,6 +175,7 @@ export function cardPage(c) {
   const buyer = esc(c.b || "Global Mine Action Hub");
   return `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${esc(vt.title)} — Global Mine Action Hub</title><meta name="theme-color" content="#0F2016"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Global Mine Action Hub"><meta property="og:title" content="${esc(vt.shareText)}"><meta property="og:description" content="${esc(c.b ? t.subj(c.b) : vt.title)}"><meta property="og:image" content="${SITE}/img/cards/${c.k}-600.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Spectral:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -211,6 +214,10 @@ main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 16px
 .cta{display:block;margin:22px auto 0;max-width:640px;background:rgba(244,240,227,.08);border:1px dashed #D4A23A;border-radius:12px;padding:18px;color:#F4F0E3}
 .cta b{display:block;font:600 1.3rem Spectral,serif;color:#E9C46A;margin-bottom:6px}
 .cta a{display:inline-block;margin-top:10px;background:#B3261E;color:#fff;text-decoration:none;padding:10px 20px;border-radius:6px;font-weight:600}
+.share{margin:22px auto 0;max-width:640px;text-align:center}
+.share b{display:block;font:600 1.15rem Spectral,serif;color:#E9C46A;margin-bottom:10px}
+.share a,.share button{display:inline-block;margin:4px;font:600 1rem "IBM Plex Sans",sans-serif;border:0;border-radius:30px;padding:11px 20px;cursor:pointer;text-decoration:none}
+.share .wa{background:#25D366;color:#0B2E17}.share .cp,.share .more{background:#F4F0E3;color:#24302A}
 footer{position:relative;z-index:1;text-align:center;font-size:.8rem;color:rgba(244,240,227,.6);padding:0 16px 30px}
 footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){.snow{display:none}.env .flap,.env .card,.msg{transition:none}}
@@ -236,6 +243,7 @@ ${c.g ? `<blockquote>“${esc(c.g)}”<br><span class="from">— ${buyer}</span>
 <p class="from">${t.sign}</p>
 <p class="note">${esc(t.note(cardTitle(c.k, l)))} ${esc(card.use[l] || card.use.en)}. ${esc(t.why)}</p>
 </section>
+<div class="share"><b>${esc(vt.shareH)}</b><a class="wa" id="wa" href="#" target="_blank" rel="noopener">💬 ${esc(vt.wa)}</a><button class="cp" id="cp" type="button" data-done="${esc(vt.copied)}">🔗 ${esc(vt.copy)}</button><button class="more" id="more" type="button" hidden>📤 ${esc(vt.more)}</button></div>
 <div class="cta"><b>🎄 ${esc(t.ctaH)}</b>${esc(t.cta)}<br><a href="${shop(l, "card")}">${esc(t.link)}</a></div>
 </main>
 <footer>Global Mine Action Hub · Sydän Ukrainalle ry (Y-tunnus 3543515-1) · <a href="/">sydanukrainalle.org</a></footer>
@@ -257,6 +265,16 @@ ${c.g ? `<blockquote>“${esc(c.g)}”<br><span class="from">— ${buyer}</span>
   });
   btn.addEventListener('click',function(){Shchedryk.playing()?Shchedryk.stop():Shchedryk.play();label()});
   Shchedryk.onend=label;
+  var link=location.href,txt=${JSON.stringify(vt.shareText).replace(/</g, '\\u003c')};
+  document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt+'\\n'+link);
+  var cp=document.getElementById('cp');
+  cp.addEventListener('click',function(){
+    function done(){cp.textContent=cp.dataset.done}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,function(){prompt('',link)})}
+    else{prompt('',link)}
+  });
+  var more=document.getElementById('more');
+  if(navigator.share){more.hidden=false;more.addEventListener('click',function(){navigator.share({title:document.title,text:txt,url:link}).catch(function(){})})}
 })();
 </script>
 </body></html>`;
