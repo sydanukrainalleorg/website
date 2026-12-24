@@ -247,7 +247,7 @@ ${c.g ? `<blockquote>“${esc(c.g)}”<br><span class="from">— ${buyer}</span>
 <div class="cta"><b>🎄 ${esc(t.ctaH)}</b>${esc(t.cta)}<br><a href="${shop(l, "card")}">${esc(t.link)}</a></div>
 </main>
 <footer>Global Mine Action Hub · Sydän Ukrainalle ry (Y-tunnus 3543515-1) · <a href="/">sydanukrainalle.org</a></footer>
-<script src="/js/shchedryk.js"></script>
+<script src="/js/shchedryk.js?v=20261224"></script>
 <script>
 (function(){
   var snow=document.querySelector('.snow');

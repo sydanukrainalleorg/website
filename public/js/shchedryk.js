@@ -1,6 +1,8 @@
 /* "Shchedryk" (Mykola Leontovych, 1916 — public domain; known in English as Carol of the Bells),
    played in the browser with the Web Audio API for the GMAH online Christmas cards (/api/card).
-   No audio file: bell-like FM synthesis + soft bass + a small generated reverb.
+   Plays /audio/shchedryk.mp3 (a recording of the synthesis below) through an <audio> element: iPhones mute
+   Web Audio when the ring switch is on silent, and in-app browsers may not start it. The file is preloaded
+   as a blob, so Safari does not need HTTP Range support. The live synthesis is only the last fallback.
    API: Shchedryk.play(), Shchedryk.stop(), Shchedryk.playing(), Shchedryk.onend = fn */
 (function () {
   var ctx = null, master = null, timer = null, on = false;
@@ -52,7 +54,7 @@
     return t + 3 - t0;
   }
 
-  function play() {
+  function synth() {
     if (on) return;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.9;
@@ -61,13 +63,39 @@
     master.connect(dry); master.connect(rv); rv.connect(wet); dry.connect(ctx.destination); wet.connect(ctx.destination);
     on = true;
     var len = score(ctx.currentTime + 0.15);
-    timer = setTimeout(function () { stop(); }, (len + 2.5) * 1000);
+    timer = setTimeout(function () { synthStop(); }, (len + 2.5) * 1000);
   }
-  function stop() {
+  function synthStop() {
     if (!on) return; on = false; clearTimeout(timer);
     try { master.gain.setTargetAtTime(0, ctx.currentTime, 0.15); var c = ctx; setTimeout(function () { c.close(); }, 600); } catch (e) {}
     if (typeof api.onend === 'function') api.onend();
   }
-  var api = { play: play, stop: stop, playing: function () { return on; }, onend: null };
+  // --- the recording ---
+  var SRC = '/audio/shchedryk.mp3', el = new Audio(), blobUrl = null, want = false, usingBlob = false;
+  el.preload = 'auto'; el.setAttribute('playsinline', '');
+  function changed() { if (typeof api.onend === 'function') api.onend(); }
+  var ready = (window.fetch ? fetch(SRC).then(function (r) { if (!r.ok) throw 0; return r.blob(); }) : Promise.reject())
+    .then(function (b) {
+      blobUrl = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }));
+      if (!want) { usingBlob = true; el.src = blobUrl; }
+    });
+  ready.catch(function () {});
+  function start() { var p = el.play(); return p && p.then ? p : Promise.resolve(); }
+  function play() {
+    if (want || on) return; want = true;
+    if (!el.src) el.src = SRC;            // tapped before the preload finished
+    start().catch(function () {
+      if (!want) return;
+      return ready.then(function () {
+        if (!want) return;
+        if (!usingBlob) { usingBlob = true; el.src = blobUrl; }
+        return start();
+      }).catch(function () { if (want) { want = false; synth(); changed(); } });
+    });
+  }
+  function stop() { want = false; el.pause(); synthStop(); changed(); }
+  el.addEventListener('ended', function () { want = false; changed(); });
+  el.addEventListener('pause', function () { if (want && !el.ended && !el.error && el.currentTime > 0) { want = false; changed(); } });
+  var api = { play: play, stop: stop, playing: function () { return want || on; }, onend: null };
   window.Shchedryk = api;
 })();
