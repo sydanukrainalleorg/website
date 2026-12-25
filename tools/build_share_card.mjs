@@ -1,5 +1,5 @@
 // Builds the free, public musical cards the association shares on WhatsApp:
-// /fi/joulu/kortti/ and /uk/rizdvo/lystivka/
+// /christmas/card/, /fi/joulu/kortti/ and /uk/rizdvo/lystivka/
 // Same page as the paid online cards (cardPage in src/ecard.js), but static, unsigned, with no
 // personal names and with a note that does not claim the card was paid for. Noindex.
 // Run: node tools/build_share_card.mjs
@@ -9,6 +9,13 @@ import { CARDS } from "../src/cards.js";
 
 const K = "x_toys", C = CARDS[K];
 const PAGES = {
+  en: {
+    path: "/christmas/card/", shop: "/christmas/", sec: "gifts",
+    title: "A Christmas card for you 🎄 Open it and listen",
+    desc: "Tap the envelope – the card opens and plays the Ukrainian carol “Shchedryk” (Carol of the Bells).",
+    h1: "Merry Christmas and a Happy New Year!",
+    note: `* The Star card, €${C.eur}. The price of this card buys ${C.use.en}. Our dogs are trained in Finland for humanitarian demining in Ukraine – so that families can safely return to their fields, schools and playgrounds.`,
+  },
   fi: {
     path: "/fi/joulu/kortti/", shop: "/fi/joulu/", sec: "lahjat",
     title: "Sinulle on joulukortti 🎄 Avaa ja kuuntele",
