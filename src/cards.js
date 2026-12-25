@@ -3,7 +3,7 @@
 // (public/img/cards/<key>-*.{webp,jpg}, drawn by tools/build_cards.py) and a note on what the money buys.
 // Prices here must match PRICES in tools/build_christmas.py.
 
-export const MUSIC_FROM = 25; // € — from this price the card also has an online animated version with music
+export const MUSIC_FROM = 5; // € — from this price (= every card since 25.12.2026) the card also has an online animated version with music
 
 export const CARDS = {
   x_day: { eur: 5, color: "#4E7FA8",

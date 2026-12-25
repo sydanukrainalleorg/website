@@ -23,7 +23,7 @@ GIFTS = ["x_day", "x_treats", "x_toys", "x_month", "x_vacc", "x_train", "x_vest"
 PRICES = {"x_day": 5, "x_treats": 10, "x_toys": 25, "x_month": 50, "x_vacc": 100, "x_train": 250,
           "x_vest": 500, "x_puppy": 2500, "c_support": 500, "c_partner": 2500, "c_lead": 5000}
 COMPANY = ["c_support", "c_partner", "c_lead"]
-MUSIC_FROM = 25
+MUSIC_FROM = 5
 # card name and what the money buys (same texts as src/cards.js)
 CARDS = {
   "x_day": ({"en": "Snowflake", "fi": "Lumihiutale", "uk": "Сніжинка"},
@@ -61,7 +61,8 @@ SEC = {  # section ids
 
 T = {
 "en": dict(
-  f_rec_email="Recipient's email (optional — if empty, we send the e-card to you)",
+  f_rec_email="Recipient's email (optional)",
+  f_rec_hint="Don't know the email? Leave it empty: the card comes to you, and you forward it on WhatsApp.",
     festive='A card that does good',
   greet='Merry Christmas!',
   nudge='This Christmas, a card can mean a safer spring for a family in Ukraine.',
@@ -69,14 +70,14 @@ T = {
   count1='1 day until Christmas Eve',
   count0='Merry Christmas! Cards are still available until 7 January.',
   seo_title="Christmas Cards That Help Find Landmines | GMAH",
-  desc="Send a Christmas e-card from €5: eight designs, musical cards from €25. The money buys food, training or a puppy for mine detection dogs.",
+  desc="Send a musical Christmas e-card from €5 by email or WhatsApp: eight designs. The money buys food, training or a puppy for mine detection dogs.",
   og_title="Christmas cards that help clear Ukraine's fields",
   keywords="charity christmas cards, christmas e-card, musical christmas card, mine detection dogs, humanitarian demining Ukraine",
   nav_btn="Choose a card", home="← Home", kicker="Christmas 2026",
   h1="Christmas cards that help clear Ukraine's fields",
-  lead="Buy a Christmas e-card from €5 to €2,500. Every value has its own design, and from €25 the card is also an animated online card with the Ukrainian carol “Shchedryk”. We send it to you or straight to the person you choose — and the money buys concrete things for our mine detection dogs.",
+  lead="Buy a Christmas e-card from €5 to €2,500. Every value has its own design, and every card is also an animated online card with the Ukrainian carol “Shchedryk”. We send it to you or straight to the person you choose — and the money buys concrete things for our mine detection dogs.",
   cta1="Choose a card", cta2="For companies",
-  facts=[("From €5", "8 designs — one for each value"), ("♪ From €25", "an animated card with music"), ("Registered association", "Sydän Ukrainalle ry, Finland, Y-tunnus 3543515-1")],
+  facts=[("From €5", "8 designs — one for each value"), ("♪ With music", "every card is animated and plays a carol"), ("Registered association", "Sydän Ukrainalle ry, Finland, Y-tunnus 3543515-1")],
   img_alt="Malinois puppy in a basket with a red bow under a Christmas tree in the snow",
   gifts_h="Choose a card", gifts_p="The price is the price of the card. The note under each card shows what we buy with the money. Prices include no VAT.",
   pick="Choose this card", music_lbl="♪ Musical card", fn="* With the money from this card we buy",
@@ -113,7 +114,8 @@ T = {
   book="Book a 15-minute call",
   faq_h="Questions",
   faq=[("Is this a donation?", "No. You buy a Christmas e-card from Sydän Ukrainalle ry at the price shown. The money from the card goes to the dog programme item named under it. The association is not VAT-registered, so prices include no VAT."),
-       ("How are the cards different?", "Each value has its own design — from the Snowflake card at €5 to the Puppy card at €2,500. From €25, the email also opens an animated online card with the Ukrainian carol “Shchedryk” by Mykola Leontovych, known around the world as Carol of the Bells."),
+       ("Can I send the card on WhatsApp?", "Yes. Leave the recipient's email empty and the card comes to your own email. Tap “Share on WhatsApp” in it and choose the person — they get a link to the animated card with your greeting and music."),
+       ("How are the cards different?", "Each value has its own design — from the Snowflake card at €5 to the Puppy card at €2,500. From the email, every card opens as an animated online card with the Ukrainian carol “Shchedryk” by Mykola Leontovych, known around the world as Carol of the Bells."),
        ("When does the card arrive?", "Straight after an online payment. After a bank transfer, within 1 working day after the payment reaches our account; a SEPA transfer usually takes 1–2 banking days."),
        ("Can I pay from outside Europe?", "Yes: by an international bank transfer to our IBAN or in crypto (Bitcoin, USDT, USDC, ETH, BNB). Choose the method in the form."),
        ("What is the money used for?", "Food, vet care, training and equipment for the dogs at our training base near Iisalmi, Finland. Dogs trained by GMAH are meant for humanitarian demining in Ukraine.")],
@@ -121,7 +123,8 @@ T = {
   privacy="Privacy policy", privacy_url="/privacy/",
 ),
 "fi": dict(
-  f_rec_email="Lahjan saajan sähköposti (vapaaehtoinen – jos tyhjä, lähetämme e-kortin sinulle)",
+  f_rec_email="Saajan sähköposti (vapaaehtoinen)",
+  f_rec_hint="Etkö tiedä sähköpostia? Jätä kenttä tyhjäksi: kortti tulee sinulle, ja voit välittää sen WhatsAppissa.",
     festive='Kortti, joka tekee hyvää',
   greet='Hyvää joulua!',
   nudge='Tänä jouluna joulukortti voi tarkoittaa turvallisempaa kevättä perheelle Ukrainassa.',
@@ -129,14 +132,14 @@ T = {
   count1='Jouluaattoon 1 päivä',
   count0='Hyvää joulua! Kortteja voi ostaa vielä 7.1. asti.',
   seo_title="Joulukortit, jotka auttavat löytämään miinoja | GMAH",
-  desc="Lähetä e-joulukortti alkaen 5 €: kahdeksan kuvaa, musiikkikortit alkaen 25 €. Rahoilla ostetaan miinakoirille ruokaa, koulutusta tai pentu.",
+  desc="Lähetä musiikillinen e-joulukortti alkaen 5 € sähköpostilla tai WhatsAppissa. Rahoilla ostetaan miinakoirille ruokaa, koulutusta tai pentu.",
   og_title="Joulukortit, jotka auttavat raivaamaan Ukrainan pellot",
   keywords="hyväntekeväisyys joulukortti, sähköinen joulukortti, e-joulukortti, musiikkikortti, miinakoirat, miinanraivaus Ukraina",
   nav_btn="Valitse kortti", home="← Etusivu", kicker="Joulu 2026",
   h1="Joulukortit, jotka auttavat raivaamaan Ukrainan pellot",
-  lead="Osta e-joulukortti 5–2 500 eurolla. Jokaisella hinnalla on oma kuvansa, ja 25 eurosta alkaen kortti on myös animoitu verkkokortti ukrainalaisella joululaululla ”Štšedryk”. Lähetämme sen sinulle tai suoraan valitsemallesi henkilölle – ja rahoilla ostetaan konkreettisia asioita miinakoirillemme.",
+  lead="Osta e-joulukortti 5–2 500 eurolla. Jokaisella hinnalla on oma kuvansa, ja jokainen kortti on myös animoitu verkkokortti ukrainalaisella joululaululla ”Štšedryk”. Lähetämme sen sinulle tai suoraan valitsemallesi henkilölle – ja rahoilla ostetaan konkreettisia asioita miinakoirillemme.",
   cta1="Valitse kortti", cta2="Yrityksille",
-  facts=[("Alkaen 5 €", "8 kuvaa – oma jokaiselle hinnalle"), ("♪ Alkaen 25 €", "animoitu kortti musiikilla"), ("Rekisteröity yhdistys", "Sydän Ukrainalle ry, Y-tunnus 3543515-1")],
+  facts=[("Alkaen 5 €", "8 kuvaa – oma jokaiselle hinnalle"), ("♪ Musiikilla", "jokainen kortti on animoitu ja soi"), ("Rekisteröity yhdistys", "Sydän Ukrainalle ry, Y-tunnus 3543515-1")],
   img_alt="Malinois-pentu korissa punaisen rusetin kanssa joulukuusen alla lumessa",
   gifts_h="Valitse kortti", gifts_p="Hinta on kortin hinta. Kortin alla kerrotaan, mitä rahoilla ostetaan. Hinnoissa ei ole arvonlisäveroa.",
   pick="Valitse tämä kortti", music_lbl="♪ Musiikkikortti", fn="* Kortin rahoilla ostamme",
@@ -173,7 +176,8 @@ T = {
   book="Varaa 15 minuutin puhelu",
   faq_h="Kysymyksiä",
   faq=[("Onko tämä lahjoitus?", "Ei. Ostat Sydän Ukrainalle ry:ltä e-joulukortin ilmoitettuun hintaan. Kortin rahat käytetään sen alla mainittuun koiraohjelman kohteeseen. Yhdistys ei ole alv-rekisterissä, joten hinnoissa ei ole arvonlisäveroa."),
-       ("Miten kortit eroavat toisistaan?", "Jokaisella hinnalla on oma kuvansa – 5 euron Lumihiutale-kortista 2 500 euron Pentu-korttiin. 25 eurosta alkaen sähköpostista avautuu myös animoitu verkkokortti, jossa soi Mykola Leontovytšin ukrainalainen joululaulu ”Štšedryk”, maailmalla tunnettu nimellä Carol of the Bells."),
+       ("Miten kortit eroavat toisistaan?", "Jokaisella hinnalla on oma kuvansa – 5 euron Lumihiutale-kortista 2 500 euron Pentu-korttiin. Jokainen kortti avautuu sähköpostista myös animoituna verkkokorttina, jossa soi Mykola Leontovytšin ukrainalainen joululaulu ”Štšedryk”, maailmalla tunnettu nimellä Carol of the Bells."),
+       ("Voinko lähettää kortin WhatsAppissa?", "Kyllä. Jätä saajan sähköposti tyhjäksi, niin kortti tulee omaan sähköpostiisi. Napauta viestissä ”Jaa WhatsAppissa” ja valitse henkilö – hän saa linkin animoituun korttiin, jossa on tervehdyksesi ja musiikki."),
        ("Milloin kortti tulee?", "Heti verkkomaksun jälkeen. Tilisiirrolla yhden arkipäivän kuluessa siitä, kun maksusi on tilillämme; SEPA-tilisiirto kestää yleensä 1–2 pankkipäivää."),
        ("Voinko maksaa ulkomailta?", "Kyllä: kansainvälisellä tilisiirrolla IBAN-tilillemme tai kryptovaluutalla (Bitcoin, USDT, USDC, ETH, BNB). Valitse maksutapa lomakkeessa."),
        ("Mihin rahat käytetään?", "Koirien ruokaan, eläinlääkäriin, koulutukseen ja varusteisiin koulutustukikohdassamme Iisalmen lähellä. GMAH:n kouluttamat koirat on tarkoitettu humanitaariseen miinanraivaukseen Ukrainassa.")],
@@ -181,7 +185,8 @@ T = {
   privacy="Tietosuojaseloste", privacy_url="/fi/privacy/",
 ),
 "uk": dict(
-  f_rec_email="Email отримувача (необов'язково — якщо порожньо, надішлемо e-листівку вам)",
+  f_rec_email="Email отримувача (необов'язково)",
+  f_rec_hint="Не знаєте email? Залиште поле порожнім: листівка прийде вам, і ви перешлете її у WhatsApp.",
     festive='Листівка, що робить добро',
   greet='З Різдвом!',
   nudge='Цього Різдва листівка може означати безпечнішу весну для родини в Україні.',
@@ -189,14 +194,14 @@ T = {
   count1='До Святвечора — 1 день',
   count0='З Різдвом! Листівки можна придбати до 7 січня.',
   seo_title="Різдвяні листівки, що допомагають шукати міни | GMAH",
-  desc="Надішліть різдвяну e-листівку від 5 €: вісім дизайнів, музичні листівки від 25 €. Кошти — на корм, навчання чи цуценя для собак-міношукачів.",
+  desc="Надішліть музичну різдвяну e-листівку від 5 € на email або у WhatsApp. Кошти — на корм, навчання чи цуценя для собак-міношукачів.",
   og_title="Різдвяні листівки, що допомагають очистити поля України",
   keywords="благодійна різдвяна листівка, електронна листівка з Різдвом, музична листівка, Щедрик, собаки-міношукачі, гуманітарне розмінування",
   nav_btn="Обрати листівку", home="← Головна", kicker="Різдво 2026",
   h1="Різдвяні листівки, що допомагають очистити поля України",
-  lead="Придбайте різдвяну e-листівку від 5 до 2 500 €. У кожної ціни свій дизайн, а від 25 € листівка ще й анімована, з «Щедриком» Миколи Леонтовича. Ми надішлемо її вам або одразу тому, кого ви оберете, — а за ці кошти купимо конкретні речі для наших собак-міношукачів.",
+  lead="Придбайте різдвяну e-листівку від 5 до 2 500 €. У кожної ціни свій дизайн, і кожна листівка анімована, з «Щедриком» Миколи Леонтовича. Ми надішлемо її вам або одразу тому, кого ви оберете, — а за ці кошти купимо конкретні речі для наших собак-міношукачів.",
   cta1="Обрати листівку", cta2="Для компаній",
-  facts=[("Від 5 €", "8 дизайнів — свій для кожної ціни"), ("♪ Від 25 €", "анімована листівка з музикою"), ("Зареєстрована асоціація", "Sydän Ukrainalle ry, Фінляндія, Y-tunnus 3543515-1")],
+  facts=[("Від 5 €", "8 дизайнів — свій для кожної ціни"), ("♪ З музикою", "кожна листівка анімована і звучить"), ("Зареєстрована асоціація", "Sydän Ukrainalle ry, Фінляндія, Y-tunnus 3543515-1")],
   img_alt="Цуценя малінуа в кошику з червоним бантом під ялинкою на снігу",
   gifts_h="Оберіть листівку", gifts_p="Ціна — це ціна листівки. Під кожною листівкою вказано, що ми купимо за ці кошти. Ціни без ПДВ.",
   pick="Обрати цю листівку", music_lbl="♪ Музична листівка", fn="* За кошти з цієї листівки ми купимо",
@@ -233,7 +238,8 @@ T = {
   book="Записатися на 15-хвилинний дзвінок",
   faq_h="Запитання",
   faq=[("Це пожертва?", "Ні. Ви купуєте в Sydän Ukrainalle ry різдвяну e-листівку за вказаною ціною. Кошти за листівку йдуть на позицію програми собак, зазначену під нею. Асоціація не є платником ПДВ, тому ціни без ПДВ."),
-       ("Чим відрізняються листівки?", "У кожної ціни свій дизайн — від «Сніжинки» за 5 € до «Цуценяти» за 2 500 €. Від 25 € з листа відкривається ще й анімована онлайн-листівка, у якій звучить «Щедрик» Миколи Леонтовича — у світі його знають як Carol of the Bells."),
+       ("Чим відрізняються листівки?", "У кожної ціни свій дизайн — від «Сніжинки» за 5 € до «Цуценяти» за 2 500 €. З листа кожна листівка відкривається як анімована онлайн-листівка, у якій звучить «Щедрик» Миколи Леонтовича — у світі його знають як Carol of the Bells."),
+       ("Чи можна надіслати листівку у WhatsApp?", "Так. Залиште email отримувача порожнім — листівка прийде на вашу пошту. Натисніть у листі «Поділитися у WhatsApp» і виберіть людину: вона отримає посилання на анімовану листівку з вашим привітанням і музикою."),
        ("Коли прийде листівка?", "Одразу після онлайн-оплати. Після банківського переказу — протягом одного робочого дня після надходження коштів на наш рахунок; SEPA-переказ зазвичай іде 1–2 банківські дні."),
        ("Чи можна оплатити з-за кордону?", "Так: міжнародним переказом на наш IBAN або криптовалютою (Bitcoin, USDT, USDC, ETH, BNB). Оберіть спосіб у формі."),
        ("На що підуть гроші?", "На корм, ветеринарію, навчання та спорядження собак на нашій навчальній базі біля Ійсалмі у Фінляндії. Собаки, яких готує GMAH, призначені для гуманітарного розмінування в Україні.")],
@@ -464,7 +470,7 @@ def page(lang):
       <label>{e(t["f_email"])}<input id="o-email" type="email" autocomplete="email" required></label>
       <label>{e(t["f_phone"])}<input id="o-phone" type="tel" autocomplete="tel"></label>
       <label>{e(t["f_rec"])}<input id="o-rec" maxlength="100"></label>
-      <label>{e(t["f_rec_email"])}<input id="o-rec-email" type="email" autocomplete="off" maxlength="120"></label>
+      <label>{e(t["f_rec_email"])}<input id="o-rec-email" type="email" autocomplete="off" maxlength="120" aria-describedby="o-rec-hint"><small id="o-rec-hint" style="display:block;margin-top:6px;font-weight:400;line-height:1.4">💬 {e(t["f_rec_hint"])}</small></label>
       <label>{e(t["f_greet"])}<textarea id="o-greet" maxlength="300"></textarea></label>
       <label>{e(t["f_pay"])}<select id="o-pay"><option value="card">{e(t["pay_card"])}</option><option value="bank">{e(t["pay_bank"])}</option><option value="btc">Bitcoin</option><option value="evm">USDT / USDC / ETH / BNB</option></select></label>
       <label class="check"><input type="checkbox" id="o-consent"> {e(t["f_consent"])}</label>
